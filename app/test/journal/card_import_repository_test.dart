@@ -92,26 +92,75 @@ void main() {
       expect(await repo.undo(), isFalse);
     });
 
-    test('смена итогом на днях карты удаляется — иначе вождение дважды; '
-        'вернуть — смена на месте', () async {
+    test(
+      'смена итогом на днях карты удаляется — иначе вождение дважды; '
+      'её страны и заметка — у смены с карты; вернуть — смена на месте',
+      () async {
+        await db
+            .into(db.manualShifts)
+            .insert(
+              ManualShiftsCompanion.insert(
+                startUtc: t(10, 6),
+                endUtc: Value(t(10, 16)),
+                drivingMinutes: 300,
+                restKind: RestKind.values.first,
+                startCountry: const Value('CH'),
+                endCountry: const Value('D'),
+                note: const Value('паром'),
+                utcOffsetMinutes: 60,
+                createdAt: now,
+                updatedAt: now,
+              ),
+            );
+        final shifts = await db.select(db.manualShifts).get();
+        await repo.import(cardDay, holder: me);
+        expect(await db.select(db.manualShifts).get(), isEmpty);
+        final meta = await db.select(db.shifts).getSingle();
+        expect(
+          (meta.startUtc, meta.startCountry, meta.endCountry, meta.note),
+          (t(10, 8), 'CH', 'D', 'паром'),
+        );
+        await repo.undo();
+        expect(await db.select(db.manualShifts).get(), shifts);
+        expect(await db.select(db.shifts).get(), isEmpty);
+      },
+    );
+
+    test('страны смены из записей переезжают на её новое начало, страна '
+        'начала — с карты; вернуть — строки как были', () async {
+      await addPeriod(t(10, 0), t(10, 9), DriverMode.rest);
+      await addPeriod(t(10, 9), t(10, 13), DriverMode.driving);
+      await addPeriod(t(10, 13), null, DriverMode.rest);
       await db
-          .into(db.manualShifts)
+          .into(db.shifts)
           .insert(
-            ManualShiftsCompanion.insert(
-              startUtc: t(10, 6),
-              endUtc: Value(t(10, 16)),
-              drivingMinutes: 300,
-              restKind: RestKind.values.first,
+            ShiftsCompanion.insert(
+              startUtc: t(10, 9),
+              startCountry: 'PL',
+              endCountry: const Value('PL'),
+              note: const Value('ожидание загрузки'),
               utcOffsetMinutes: 60,
-              createdAt: now,
-              updatedAt: now,
             ),
           );
-      final shifts = await db.select(db.manualShifts).get();
-      await repo.import(cardDay, holder: me);
-      expect(await db.select(db.manualShifts).get(), isEmpty);
+      final before = await db.select(db.shifts).get();
+      await repo.import(
+        cardDay,
+        holder: me,
+        places: [
+          (
+            at: DateTime.utc(2026, 11, 10, 7, 58),
+            kind: CardPlaceKind.begin,
+            country: 'D',
+          ),
+        ],
+      );
+      final meta = await db.select(db.shifts).getSingle();
+      expect(
+        (meta.startUtc, meta.startCountry, meta.endCountry, meta.note),
+        (t(10, 8), 'D', 'PL', 'ожидание загрузки'),
+      );
       await repo.undo();
-      expect(await db.select(db.manualShifts).get(), shifts);
+      expect(await db.select(db.shifts).get(), before);
     });
 
     test(
