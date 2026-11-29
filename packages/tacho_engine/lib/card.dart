@@ -5,3 +5,4 @@ library;
 
 export 'src/card/card_compare.dart';
 export 'src/card/card_file.dart';
+export 'src/card/card_places.dart';

@@ -3,6 +3,10 @@
 /// card data is Premium after Phase 5 (`docs/premium.md`): there will be a
 /// second `EntitlementService` check here besides the lock on the screen.
 ///
+/// The shifts' countries and notes move to the shifts worked out from the card
+/// (`card_shift_meta.dart`): otherwise they would be lost with the replaced
+/// entries and the shifts entered as totals.
+///
 /// One move can be undone: the entries it replaced are kept in the settings
 /// table as JSON, with their ids. The first move binds the log to the card's
 /// driver; another driver's card is not moved in.
@@ -16,7 +20,9 @@ import 'package:tacho_engine/tacho_engine.dart';
 import 'package:tachogo/data/db/app_database.dart';
 import 'package:tachogo/data/db/tables.dart';
 import 'package:tachogo/data/journal/period_store.dart';
+import 'package:tachogo/data/journal/shift_meta.dart';
 import 'package:tachogo/tachograph/card_merge.dart';
+import 'package:tachogo/tachograph/card_shift_meta.dart';
 
 /// How a move of the card into the log ended.
 enum CardImportOutcome {
@@ -46,10 +52,12 @@ class CardImportRepository {
 
   /// Перенести карту [card] в журнал. [holder] — чья карта: первый перенос
   /// привязывает журнал к водителю, карту другого водителя не переносим.
+  /// [places] — места карты: страны смен.
   Future<CardImportOutcome> import(
     List<CardPeriod> card, {
     CardHolder? holder,
     List<SpecificConditionRecord> conditions = const [],
+    List<CardPlace> places = const [],
   }) async {
     final outcome = await _db.transaction(() async {
       final owner = await _setting(ownerKey);
@@ -86,12 +94,21 @@ class CardImportRepository {
           _db.manualShifts,
         )..where((t) => t.id.isIn([for (final s in shifts) s.id]))).go();
       }
+      final meta = await _moveMeta(
+        before: before,
+        after: merge.after,
+        manual: shifts,
+        places: places,
+        now: now,
+      );
       await _put(
         undoKey,
         jsonEncode({
           'importedAt': now.toIso8601String(),
           'periods': [for (final r in replaced) _periodJson(r)],
           'manualShifts': [for (final s in shifts) _shiftJson(s)],
+          'shiftMeta': [for (final r in meta.replaced) _metaJson(r)],
+          'shiftMetaAdded': meta.added,
         }),
       );
       if (owner == null && key != null) await _put(ownerKey, key);
@@ -129,6 +146,19 @@ class CardImportRepository {
             .into(_db.manualShifts)
             .insertOnConflictUpdate(_shiftRow(s! as Map<String, Object?>));
       }
+      // Архив переноса до версии со странами смен этих ключей не имеет
+      final added = [
+        for (final id in json['shiftMetaAdded'] as List<Object?>? ?? const [])
+          id! as int,
+      ];
+      if (added.isNotEmpty) {
+        await (_db.delete(_db.shifts)..where((t) => t.id.isIn(added))).go();
+      }
+      for (final r in json['shiftMeta'] as List<Object?>? ?? const []) {
+        await _db
+            .into(_db.shifts)
+            .insertOnConflictUpdate(_metaRow(r! as Map<String, Object?>));
+      }
       await (_db.delete(
         _db.settings,
       )..where((t) => t.key.equals(undoKey))).go();
@@ -136,6 +166,89 @@ class CardImportRepository {
     });
     if (done) _onChanged?.call();
     return done;
+  }
+
+  /// Страны и заметки смен переезжают на смены после переноса
+  /// ([cardShiftMeta]): из строк смен журнала ([before]) и удалённых смен
+  /// итогом ([manual]). Строки смен, которых после переноса нет, удаляются.
+  /// Возвращает заменённые и удалённые строки и id добавленных — для
+  /// «Вернуть как было».
+  Future<({List<ShiftRow> replaced, List<int> added})> _moveMeta({
+    required List<ActivityPeriod> before,
+    required List<ActivityPeriod> after,
+    required List<ManualShiftRow> manual,
+    required List<CardPlace> places,
+    required DateTime now,
+  }) async {
+    final rows = await _db.select(_db.shifts).get();
+    final byStart = {for (final r in rows) r.startUtc: r};
+    final old = analyzeTimeline(before, now).shifts;
+    final fresh = analyzeTimeline(after, now).shifts;
+    final meta = cardShiftMeta(
+      shifts: fresh,
+      places: places,
+      now: now,
+      before: [
+        for (final s in old)
+          if (byStart[s.start] case final r?)
+            (start: s.start, end: s.end ?? now, meta: _metaOf(r)),
+        for (final m in manual)
+          (
+            start: m.startUtc,
+            end: m.endUtc ?? now,
+            meta: ShiftMeta(
+              startCountry: m.startCountry,
+              endCountry: m.endCountry,
+              note: m.note,
+            ),
+          ),
+      ],
+    );
+    final replaced = <ShiftRow>[];
+    final added = <int>[];
+    for (final MapEntry(key: start, value: m) in meta.entries) {
+      // Строки смены без страны начала не бывает
+      final country = m.startCountry;
+      if (country == null) continue;
+      final row = byStart[start];
+      if (row != null && _metaOf(row) == m) continue;
+      if (row != null) {
+        replaced.add(row);
+        await (_db.update(_db.shifts)..where((t) => t.id.equals(row.id))).write(
+          ShiftsCompanion(
+            startCountry: Value(country),
+            endCountry: Value(m.endCountry),
+            note: Value(m.note),
+          ),
+        );
+        continue;
+      }
+      added.add(
+        await _db
+            .into(_db.shifts)
+            .insert(
+              ShiftsCompanion.insert(
+                startUtc: start,
+                startCountry: country,
+                endCountry: Value(m.endCountry),
+                note: Value(m.note),
+                utcOffsetMinutes: start.toLocal().timeZoneOffset.inMinutes,
+              ),
+            ),
+      );
+    }
+    final starts = {for (final s in fresh) s.start};
+    final gone = [
+      for (final s in old)
+        if (!starts.contains(s.start)) ?byStart[s.start],
+    ];
+    if (gone.isNotEmpty) {
+      replaced.addAll(gone);
+      await (_db.delete(
+        _db.shifts,
+      )..where((t) => t.id.isIn([for (final r in gone) r.id]))).go();
+    }
+    return (replaced: replaced, added: added);
   }
 
   Future<String?> _setting(String key) async => (await (_db.select(
@@ -146,6 +259,32 @@ class CardImportRepository {
       .into(_db.settings)
       .insertOnConflictUpdate(SettingsCompanion.insert(key: key, value: value));
 }
+
+ShiftMeta _metaOf(ShiftRow r) => ShiftMeta(
+  startCountry: r.startCountry,
+  endCountry: r.endCountry,
+  note: r.note,
+);
+
+Map<String, Object?> _metaJson(ShiftRow r) => {
+  'id': r.id,
+  'start': _iso(r.startUtc),
+  'end': _iso(r.endUtc),
+  'startCountry': r.startCountry,
+  'endCountry': r.endCountry,
+  'offset': r.utcOffsetMinutes,
+  'note': r.note,
+};
+
+ShiftRow _metaRow(Map<String, Object?> j) => ShiftRow(
+  id: j['id']! as int,
+  startUtc: _utc(j['start'])!,
+  endUtc: _utc(j['end']),
+  startCountry: j['startCountry']! as String,
+  endCountry: j['endCountry'] as String?,
+  utcOffsetMinutes: j['offset']! as int,
+  note: j['note'] as String?,
+);
 
 String? _iso(DateTime? t) => t?.toUtc().toIso8601String();
 DateTime? _utc(Object? v) => v == null ? null : DateTime.parse(v as String);

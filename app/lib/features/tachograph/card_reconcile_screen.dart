@@ -144,7 +144,12 @@ class CardReconcileScreen extends ConsumerWidget {
     if (go != true) return;
     final outcome = await ref
         .read(cardImportRepositoryProvider)
-        .import(periods, holder: holder, conditions: card.conditions);
+        .import(
+          periods,
+          holder: holder,
+          conditions: card.conditions,
+          places: card.places,
+        );
     ref
       ..invalidate(cardReconcileProvider(path))
       ..invalidate(cardImportUndoProvider);

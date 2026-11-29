@@ -88,11 +88,32 @@ List<int> block(int fid, int appendix, List<int> data) {
   return [...out, ...data];
 }
 
+/// Место карты: время ('' — пустая запись), вид, NationNumeric.
+typedef Place = (String at, int type, int nation);
+
+/// EF Places: указатель (1 байт у первого поколения, 2 у второго) и
+/// записи по 10 байт, у второго поколения — ещё 11 байт места GNSS.
+List<int> placesData(int generation, List<Place> places) {
+  final out = <int>[];
+  if (generation == 1) {
+    out.add(0);
+  } else {
+    _u16(out, 0);
+  }
+  for (final (at, type, nation) in places) {
+    _u32(out, at.isEmpty ? 0 : utc(at).millisecondsSinceEpoch ~/ 1000);
+    out.addAll([type, nation, 0, 0, 0, 0]); // вид, страна, регион, пробег
+    if (generation == 2) out.addAll(List.filled(11, 0));
+  }
+  return out;
+}
+
 /// Выгрузка карты: служебные файлы с подписями и журнал режимов.
 Uint8List cardFile(
   Uint8List activity, {
   int generation = 1,
   List<(String, int)> conditions = const [],
+  List<Place> places = const [],
   String? lastDownload,
 }) {
   final data = generation == 1 ? 0 : 2;
@@ -115,6 +136,8 @@ Uint8List cardFile(
     ...block(0x0504, data, activity),
     ...block(0x0504, data + 1, List.filled(128, 0xEE)),
     ...block(0x0522, data, conditionsData),
+    if (places.isNotEmpty)
+      ...block(0x0506, data, placesData(generation, places)),
   ]);
 }
 
@@ -267,7 +290,65 @@ void main() {
 
     test('пустая карта — суток нет', () {
       final empty = Uint8List.fromList([0, 0, 0, 0, ...List.filled(64, 0)]);
-      expect(DriverCard.parse(cardFile(empty)).days, isEmpty);
+      final card = DriverCard.parse(cardFile(empty));
+      expect(card.days, isEmpty);
+      expect(card.places, isEmpty);
+    });
+
+    test('BT-24: места — страны начала и конца дня, оба поколения', () {
+      for (final generation in [1, 2]) {
+        final card = DriverCard.parse(
+          cardFile(
+            activityFile(shift),
+            generation: generation,
+            places: [
+              ('2026-09-21 16:30', 1, 0x0A), // конец, CH
+              ('', 0, 0x28), // пустая запись
+              ('2026-09-21 05:58', 0, 0x0D), // начало, D
+              ('2026-09-21 09:00', 2, 0x11), // начало, время введено — F
+              ('2026-09-21 10:00', 7, 0x28), // неизвестный вид
+              ('2026-09-21 17:00', 5, 0xFD), // конец, EC — не страна
+            ],
+          ),
+        );
+        expect(card.places, [
+          (
+            at: utc('2026-09-21 05:58'),
+            kind: CardPlaceKind.begin,
+            country: 'D',
+          ),
+          (
+            at: utc('2026-09-21 09:00'),
+            kind: CardPlaceKind.begin,
+            country: 'F',
+          ),
+          (at: utc('2026-09-21 16:30'), kind: CardPlaceKind.end, country: 'CH'),
+          (at: utc('2026-09-21 17:00'), kind: CardPlaceKind.end, country: null),
+        ], reason: 'поколение $generation');
+      }
+    });
+
+    test('места второго поколения важнее первого', () {
+      final bytes = Uint8List.fromList([
+        ...block(0x0504, 0, activityFile(shift)),
+        ...block(0x0506, 0, placesData(1, [('2026-09-21 05:58', 0, 0x0D)])),
+        ...block(0x0506, 1, [0xEE]),
+        ...block(0x0506, 2, placesData(2, [('2026-09-21 05:58', 0, 0x28)])),
+      ]);
+      expect(DriverCard.parse(bytes).places.single.country, 'PL');
+    });
+
+    test('коды стран тахографа: от A до TJ; нет данных и EC — нет', () {
+      expect(nationCode(0x00), isNull);
+      expect(nationCode(0x01), 'A');
+      expect(nationCode(0x0A), 'CH');
+      expect(nationCode(0x0D), 'D');
+      expect(nationCode(0x15), 'UK');
+      expect(nationCode(0x28), 'PL');
+      expect(nationCode(0x31), 'UA');
+      expect(nationCode(0x36), 'UZ');
+      expect(nationCode(0x37), 'TJ');
+      expect(nationCode(0xFD), isNull);
     });
 
     test('второе поколение важнее первого', () {
@@ -304,6 +385,57 @@ void main() {
         (utc('2026-09-21 16:30'), SpecificCondition.ferryBegin),
         (utc('2026-09-21 19:00'), SpecificCondition.ferryEnd),
       ]);
+    });
+  });
+
+  group('BT-24: страны смен по местам карты', () {
+    CardPlace place(String at, CardPlaceKind kind, String? country) =>
+        (at: utc(at), kind: kind, country: country);
+    const begin = CardPlaceKind.begin;
+    const end = CardPlaceKind.end;
+
+    test('начало — первое «начало» с вечера до конца смены, конец — '
+        'последний «конец» до следующей смены; страны в пути не в счёт', () {
+      // 21.09 06:00–14:45, отдых до 22.09 06:00, 22.09 06:00–10:00
+      final shifts = analyzeTimeline(
+        closedLog(utc('2026-09-21 06:00'), [
+          drive('4:00'),
+          rest(45),
+          drive('4:00'),
+          rest('15:15'),
+          drive('4:00'),
+          rest('20:00'),
+        ]),
+        utc('2026-09-24 00:00'),
+      ).shifts;
+      final places = [
+        place('2026-09-20 01:00', begin, 'PL'), // раньше суток до смены
+        place('2026-09-21 05:30', begin, null), // без страны
+        place('2026-09-21 05:58', begin, 'D'),
+        place('2026-09-21 09:00', begin, 'F'), // граница в пути
+        place('2026-09-21 12:00', end, 'F'), // карту вынули днём
+        place('2026-09-21 14:50', end, 'CH'),
+        place('2026-09-22 05:59', begin, 'CH'),
+        place('2026-09-22 10:05', end, 'PL'),
+      ];
+      expect(shiftPlaces(shifts, places), {
+        utc('2026-09-21 06:00'): (from: 'D', to: 'CH'),
+        utc('2026-09-22 06:00'): (from: 'CH', to: 'PL'),
+      });
+    });
+
+    test('идущая смена — начало без конца; смена без мест — нет', () {
+      final shifts = analyzeTimeline([
+        ...closedLog(utc('2026-09-21 06:00'), [drive('4:00'), rest('11:00')]),
+        ActivityPeriod(
+          mode: DriverMode.driving,
+          start: utc('2026-09-21 21:00'),
+        ),
+      ], utc('2026-09-21 23:00')).shifts;
+      expect(shifts, hasLength(2));
+      expect(shiftPlaces(shifts, [place('2026-09-21 20:58', begin, 'D')]), {
+        utc('2026-09-21 21:00'): (from: 'D', to: null),
+      });
     });
   });
 
