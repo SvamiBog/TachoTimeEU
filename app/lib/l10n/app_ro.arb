@@ -772,5 +772,7 @@
   "tachoImportUndo": "Revino la cum era",
   "tachoImportUndone": "Jurnalul a revenit la cum era.",
   "tachoImportForeign": "Este cardul altui șofer: jurnalul e legat de alt card. Comparația se poate vedea, dar nu se poate muta.",
-  "tachoReconcileImportNote": "Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului."
+  "tachoReconcileImportNote": "Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului.",
+  "iosLocationUsage": "TachoGo pornește singur „Conducere” când vehiculul pleacă și „Altă muncă” după oprire. Coordonatele nu se salvează și nu se trimit — e nevoie doar de viteză pentru a detecta mișcarea.",
+  "iosBluetoothUsage": "TachoGo se conectează la tahograf prin Bluetooth și citește de pe el activitatea, timpii și datele cardului de conducător auto. În tahograf nu se schimbă nimic."
 }

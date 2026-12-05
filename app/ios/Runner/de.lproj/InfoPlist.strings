@@ -1,0 +1,3 @@
+/* Создано tool/ios_strings.dart из lib/l10n — не править вручную. */
+"NSLocationWhenInUseUsageDescription" = "TachoGo schaltet von selbst auf „Lenken“, wenn das Fahrzeug losfährt, und nach dem Anhalten auf „Andere Arbeit“. Koordinaten werden weder gespeichert noch gesendet — nur die Geschwindigkeit dient zur Bewegungserkennung.";
+"NSBluetoothAlwaysUsageDescription" = "TachoGo verbindet sich per Bluetooth mit dem Fahrtenschreiber und liest Tätigkeit, Zeiten und Daten der Fahrerkarte aus. Am Fahrtenschreiber wird nichts verändert.";

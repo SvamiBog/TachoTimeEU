@@ -772,5 +772,7 @@
   "tachoImportUndo": "Rückgängig machen",
   "tachoImportUndone": "Das Protokoll ist wieder wie vorher.",
   "tachoImportForeign": "Das ist die Karte eines anderen Fahrers: Das Protokoll gehört zu einer anderen Karte. Den Abgleich ansehen geht, übernehmen nicht.",
-  "tachoReconcileImportNote": "Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge durch die Kartendaten."
+  "tachoReconcileImportNote": "Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge durch die Kartendaten.",
+  "iosLocationUsage": "TachoGo schaltet von selbst auf „Lenken“, wenn das Fahrzeug losfährt, und nach dem Anhalten auf „Andere Arbeit“. Koordinaten werden weder gespeichert noch gesendet — nur die Geschwindigkeit dient zur Bewegungserkennung.",
+  "iosBluetoothUsage": "TachoGo verbindet sich per Bluetooth mit dem Fahrtenschreiber und liest Tätigkeit, Zeiten und Daten der Fahrerkarte aus. Am Fahrtenschreiber wird nichts verändert."
 }

@@ -3041,4 +3041,12 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului.';
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo pornește singur „Conducere” când vehiculul pleacă și „Altă muncă” după oprire. Coordonatele nu se salvează și nu se trimit — e nevoie doar de viteză pentru a detecta mișcarea.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo se conectează la tahograf prin Bluetooth și citește de pe el activitatea, timpii și datele cardului de conducător auto. În tahograf nu se schimbă nimic.';
 }

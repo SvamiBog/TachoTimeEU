@@ -3028,4 +3028,12 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'De kaart gaat voor het logboek: die ziet de controleur. „Naar het logboek overzetten” vervangt de TachoGo-regels door de kaartgegevens.';
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo schakelt zelf naar ‘Rijden’ als het voertuig wegrijdt en naar ‘Ander werk’ na het stoppen. Coördinaten worden niet opgeslagen of verzonden — alleen de snelheid wordt gebruikt om beweging te herkennen.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo maakt via Bluetooth verbinding met de tachograaf en leest de activiteit, tijden en gegevens van de bestuurderskaart uit. Aan de tachograaf wordt niets veranderd.';
 }

@@ -772,5 +772,7 @@
   "tachoImportUndo": "Vrátiť, ako bolo",
   "tachoImportUndone": "Denník je späť, ako bol.",
   "tachoImportForeign": "Je to karta iného vodiča: denník patrí k inej karte. Porovnanie si pozrieť možno, preniesť nie.",
-  "tachoReconcileImportNote": "Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo údajmi z karty."
+  "tachoReconcileImportNote": "Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo údajmi z karty.",
+  "iosLocationUsage": "Aplikácia TachoGo sama zapne „Jazdu“, keď sa vozidlo rozbehne, a po zastavení „Inú prácu“. Súradnice sa neukladajú ani neodosielajú — na rozpoznanie pohybu stačí rýchlosť.",
+  "iosBluetoothUsage": "Aplikácia TachoGo sa pripojí k tachografu cez Bluetooth a číta z neho činnosť, časy a údaje z karty vodiča. V tachografe sa nič nemení."
 }

@@ -772,5 +772,7 @@
   "tachoImportUndo": "Rétablir comme avant",
   "tachoImportUndone": "Le journal est revenu à son état précédent.",
   "tachoImportForeign": "C’est la carte d’un autre conducteur : le journal est lié à une autre carte. La comparaison est visible, le transfert impossible.",
-  "tachoReconcileImportNote": "La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte."
+  "tachoReconcileImportNote": "La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte.",
+  "iosLocationUsage": "TachoGo passe de lui-même à « Conduite » quand le véhicule démarre et à « Autre travail » après l’arrêt. Les coordonnées ne sont ni enregistrées ni envoyées — seule la vitesse sert à détecter le mouvement.",
+  "iosBluetoothUsage": "TachoGo se connecte au tachygraphe en Bluetooth et lit l’activité, les temps et les données de la carte conducteur. Rien n’est modifié dans le tachygraphe."
 }

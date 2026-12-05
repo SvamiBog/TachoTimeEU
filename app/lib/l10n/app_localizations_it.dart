@@ -3026,4 +3026,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'La carta prevale sul registro: è quella che vede l’ispettore. «Trasferisci nel registro» sostituisce le voci di TachoGo con i dati della carta.';
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo attiva da solo «Guida» quando il veicolo parte e «Altre mansioni» dopo la sosta. Le coordinate non vengono salvate né inviate — serve solo la velocità per rilevare il movimento.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo si collega al tachigrafo via Bluetooth e legge l’attività, i tempi e i dati della carta del conducente. Nel tachigrafo non viene modificato nulla.';
 }

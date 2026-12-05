@@ -3045,4 +3045,12 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte.';
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo passe de lui-même à « Conduite » quand le véhicule démarre et à « Autre travail » après l’arrêt. Les coordonnées ne sont ni enregistrées ni envoyées — seule la vitesse sert à détecter le mouvement.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo se connecte au tachygraphe en Bluetooth et lit l’activité, les temps et les données de la carte conducteur. Rien n’est modifié dans le tachygraphe.';
 }
