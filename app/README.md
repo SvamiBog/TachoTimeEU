@@ -219,7 +219,7 @@ iOS-версия — после релиза (Фаза 8); до него — т�
 BYPASS_PERMISSION_LOCATION_ALWAYS=1 flutter build ios --debug --no-codesign --dart-define-from-file=env/dev.json
 ```
 
-Без `BYPASS_PERMISSION_LOCATION_ALWAYS=1` плагин `geolocator_apple` оставляет в приложении запрос геолокации «всегда», и App Store Connect присылает ITMS-90683 о недостающем тексте для него. Флаг читает `Package.swift` плагина: если сборка уже была без него, сначала `flutter clean`. В CI — job «Сборка iOS (вручную)», CI-08. Только iPhone (`TARGETED_DEVICE_FAMILY = 1`), иконка и сплэш — `docs/brand/README.md`.
+Без `BYPASS_PERMISSION_LOCATION_ALWAYS=1` плагин `geolocator_apple` оставляет в приложении запрос геолокации «всегда», и App Store Connect присылает ITMS-90683 о недостающем тексте для него. Флаг читает `Package.swift` плагина (Swift Package Manager поддерживает его с `geolocator_apple` 2.3.15, версию в `pubspec.lock` проверяет CI-07): если сборка уже была без него, сначала `flutter clean`. В CI — job «Сборка iOS (вручную)», CI-08. Только iPhone (`TARGETED_DEVICE_FAMILY = 1`), иконка и сплэш — `docs/brand/README.md`.
 
 ## Релиз Android
 

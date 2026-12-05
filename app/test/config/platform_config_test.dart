@@ -480,5 +480,20 @@ void main() {
       expect(job, contains("BYPASS_PERMISSION_LOCATION_ALWAYS: '1'"));
       expect(job, contains('requestAlwaysAuthorization'));
     });
+
+    test('geolocator_apple в pubspec.lock не старше 2.3.15 — с этой версии '
+        'флаг работает и при сборке через Swift Package Manager', () {
+      final lock = File('pubspec.lock').readAsStringSync();
+      final match = RegExp(
+        r'\n  geolocator_apple:\n[\s\S]*?\n    version: "(\d+)\.(\d+)\.(\d+)"',
+      ).firstMatch(lock);
+      expect(match, isNotNull);
+      final version = [for (var i = 1; i <= 3; i++) int.parse(match![i]!)];
+      final atLeast =
+          version[0] > 2 ||
+          (version[0] == 2 &&
+              (version[1] > 3 || (version[1] == 3 && version[2] >= 15)));
+      expect(atLeast, isTrue, reason: 'версия ${version.join('.')}');
+    });
   });
 }
