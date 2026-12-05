@@ -2986,5 +2986,13 @@
   "tachoReconcileImportNote": "Карта главнее журнала: её видит инспектор. «Перенести в журнал» заменит записи TachoGo данными карты.",
   "@tachoReconcileImportNote": {
     "description": "Пояснение под итогом сверки: карта главнее журнала; «Перенести в журнал» заменит записи данными карты"
+  },
+  "iosLocationUsage": "TachoGo сам включает «Вождение», когда машина поехала, и «Другую работу» после остановки. Координаты не сохраняются и не передаются — только скорость для определения движения.",
+  "@iosLocationUsage": {
+    "description": "iOS: системный запрос доступа к геолокации «при использовании» (Info.plist, NSLocationWhenInUseUsageDescription). После правки — dart tool/ios_strings.dart"
+  },
+  "iosBluetoothUsage": "TachoGo подключается к тахографу по Bluetooth и читает с него режим, время и данные карты водителя. В тахографе ничего не меняется.",
+  "@iosBluetoothUsage": {
+    "description": "iOS: системный запрос доступа к Bluetooth (Info.plist, NSBluetoothAlwaysUsageDescription): чтение тахографа. После правки — dart tool/ios_strings.dart"
   }
 }

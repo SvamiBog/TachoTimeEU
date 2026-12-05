@@ -3050,4 +3050,12 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta jest ważniejsza niż dziennik: to ją widzi kontroler. „Przenieś do dziennika” zastąpi wpisy TachoGo danymi karty.';
+
+  @override
+  String get iosLocationUsage =>
+      'Aplikacja TachoGo sama włącza „Jazdę”, gdy pojazd ruszy, i „Inną pracę” po zatrzymaniu. Współrzędne nie są zapisywane ani wysyłane — do wykrycia ruchu potrzebna jest tylko prędkość.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'Aplikacja TachoGo łączy się z tachografem przez Bluetooth i odczytuje z niego tryb, czas i dane karty kierowcy. W tachografie nic się nie zmienia.';
 }

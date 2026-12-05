@@ -3016,4 +3016,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'The card takes precedence over the log: it is what an inspector sees. “Move into the log” replaces the TachoGo entries with the card data.';
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo switches to “Driving” when the vehicle moves off and to “Other work” after it stops. Coordinates are not saved or sent — only the speed is used to detect movement.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo connects to the tachograph over Bluetooth and reads the activity, times and driver card data. Nothing in the tachograph is changed.';
 }

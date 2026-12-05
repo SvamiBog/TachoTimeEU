@@ -1,0 +1,3 @@
+/* Создано tool/ios_strings.dart из lib/l10n — не править вручную. */
+"NSLocationWhenInUseUsageDescription" = "TachoGo switches to “Driving” when the vehicle moves off and to “Other work” after it stops. Coordinates are not saved or sent — only the speed is used to detect movement.";
+"NSBluetoothAlwaysUsageDescription" = "TachoGo connects to the tachograph over Bluetooth and reads the activity, times and driver card data. Nothing in the tachograph is changed.";

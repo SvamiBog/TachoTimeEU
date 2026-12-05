@@ -1011,9 +1011,10 @@ jobs:
             exit 1
           fi
 
-  # iOS приостановлен до релиза v1.0 (решение 2026-09-27, docs/roadmap.md,
-  # Фаза 8): сборка не блокирует PR и не тратит время macOS. Запуск вручную
-  # (Actions → CI → Run workflow) — проверить, что iOS-часть ещё собирается.
+  # iOS-версия — после релиза v1.0 (решение 2026-09-27, docs/roadmap.md,
+  # Фаза 8); до релиза — только подготовка сборки (решение 2026-12-05).
+  # Сборка не блокирует PR и не тратит время macOS. Запуск вручную
+  # (Actions → CI → Run workflow) — проверить, что iOS-часть собирается.
   # Без подписи, в TestFlight не уходит.
   build-ios:
     name: Сборка iOS (вручную)
@@ -1032,4 +1033,25 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Debug-сборка без подписи (dev)
+        # Без флага geolocator_apple оставляет в приложении запрос
+        # геолокации «всегда», и App Store Connect требует для него текст
+        # (ITMS-90683), а «всегда» мы не просим (CI-07). Флаг читает
+        # Package.swift плагина при сборке.
+        env:
+          BYPASS_PERMISSION_LOCATION_ALWAYS: '1'
         run: flutter build ios --debug --no-codesign --dart-define-from-file=env/dev.json
+      - name: Проверка собранного приложения
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          # Тексты разрешений на всех языках вошли в сборку (tool/ios_strings.dart)
+          for arb in lib/l10n/app_*.arb; do
+            lang=$(basename "$arb" .arb); lang=${lang#app_}
+            if [ ! -f "$app/$lang.lproj/InfoPlist.strings" ]; then
+              echo "::error::В сборке нет $lang.lproj/InfoPlist.strings"
+              exit 1
+            fi
+          done
+          if grep -rl requestAlwaysAuthorization "$app"; then
+            echo "::error::В сборке есть requestAlwaysAuthorization: флаг BYPASS_PERMISSION_LOCATION_ALWAYS не сработал"
+            exit 1
+          fi

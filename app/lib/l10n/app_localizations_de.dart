@@ -3049,4 +3049,12 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge durch die Kartendaten.';
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo schaltet von selbst auf „Lenken“, wenn das Fahrzeug losfährt, und nach dem Anhalten auf „Andere Arbeit“. Koordinaten werden weder gespeichert noch gesendet — nur die Geschwindigkeit dient zur Bewegungserkennung.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo verbindet sich per Bluetooth mit dem Fahrtenschreiber und liest Tätigkeit, Zeiten und Daten der Fahrerkarte aus. Am Fahrtenschreiber wird nichts verändert.';
 }

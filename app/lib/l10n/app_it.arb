@@ -772,5 +772,7 @@
   "tachoImportUndo": "Ripristina com’era",
   "tachoImportUndone": "Il registro è tornato com’era.",
   "tachoImportForeign": "È la carta di un altro conducente: il registro è legato a un’altra carta. Il confronto si può vedere, trasferire no.",
-  "tachoReconcileImportNote": "La carta prevale sul registro: è quella che vede l’ispettore. «Trasferisci nel registro» sostituisce le voci di TachoGo con i dati della carta."
+  "tachoReconcileImportNote": "La carta prevale sul registro: è quella che vede l’ispettore. «Trasferisci nel registro» sostituisce le voci di TachoGo con i dati della carta.",
+  "iosLocationUsage": "TachoGo attiva da solo «Guida» quando il veicolo parte e «Altre mansioni» dopo la sosta. Le coordinate non vengono salvate né inviate — serve solo la velocità per rilevare il movimento.",
+  "iosBluetoothUsage": "TachoGo si collega al tachigrafo via Bluetooth e legge l’attività, i tempi e i dati della carta del conducente. Nel tachigrafo non viene modificato nulla."
 }

@@ -41,7 +41,7 @@
 | `mark/mark.svg`, `-dark.svg`, `-mono.svg` | Знак на светлом, на тёмном и одним цветом |
 | `icons/play-store-512.png` | Значок страницы в Google Play: квадрат без скругления, углы скругляет сам Play |
 | `icons/favicon.svg`, `favicon-32.png` | Значок сайта |
-| `icons/ios-1024.png`, `-dark.png`, `-tinted.png` | Иконки iOS: стандартная, тёмная и тонированная (iOS 18) — для iOS-версии, Фаза 8 |
+| `icons/ios-1024.png`, `-dark.png`, `-tinted.png` | Иконки iOS: стандартная, тёмная и тонированная (iOS 18) |
 
 ## Где используется
 
@@ -52,7 +52,9 @@
 | Иконка, Android 7 | `mipmap-*dpi/ic_launcher.png`, 48–192 px | Скруглённый квадрат Navy со знаком, отрисован из `mark/mark-dark.svg` |
 | Значок уведомлений | `drawable/ic_stat_tachogo.xml` | Белый знак 22 dp на холсте 24 dp: Android рисует значок по альфа-каналу. Уведомления о лимитах (`NotificationPlatform.smallIcon`) и сервиса автоопределения (`TrackingPlatform.notificationIcon`, meta-data в `AndroidManifest.xml`) |
 | Сплэш | `drawable/launch_background.xml`, `values-v31/styles.xml` | Знак на Navy, в светлой и тёмной теме одинаково; до Android 12 — окно запуска, с 12 — SplashScreen API |
+| Иконка iOS | `app/ios/Runner/Assets.xcassets/AppIcon.appiconset/` | Один размер 1024 px, остальные Xcode делает сам. Обычная — `icons/ios-1024.png` без альфа-канала (иначе App Store не примет сборку, ITMS-90717), тёмная и тонированная — копии `-dark.png` и `-tinted.png` с прозрачным фоном |
+| Сплэш iOS | `app/ios/Runner/Base.lproj/LaunchScreen.storyboard`, `Assets.xcassets/LaunchImage.imageset/` | Знак из `mark/mark-dark.svg` 132 pt (как 132 dp на Android) по центру на Navy |
 | Google Play | `icons/play-store-512.png` | Загружается в Play Console (`docs/beta/play-console.md`) |
 | Сайт | `site/favicon.svg`, `site/favicon-32.png`, `site/icon-512.png` | Значок вкладки на всех страницах; `icon-512.png` — копия `icons/play-store-512.png` для соцсетей и закладок. Знак в шапке лендинга встроен в страницу (`app/tool/site_build.dart`), надпись — Unbounded Bold из `site/fonts/` |
 
-Иконки и сплэш проверяет тест CI-11 (`app/test/config/platform_config_test.dart`), значок уведомлений в итоговом манифесте — CI-06 (`app/tool/check_android_manifest.dart`). В `app/ios/` пока иконки шаблона Flutter: iOS приостановлен до релиза.
+Иконки и сплэш проверяет тест CI-11 (`app/test/config/platform_config_test.dart`), значок уведомлений в итоговом манифесте — CI-06 (`app/tool/check_android_manifest.dart`), иконку и сплэш iOS — CI-07 там же.

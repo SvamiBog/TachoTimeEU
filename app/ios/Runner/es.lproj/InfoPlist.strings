@@ -1,0 +1,3 @@
+/* Создано tool/ios_strings.dart из lib/l10n — не править вручную. */
+"NSLocationWhenInUseUsageDescription" = "TachoGo activa por sí solo «Conducción» cuando el vehículo arranca y «Otros trabajos» al detenerse. Las coordenadas no se guardan ni se envían — solo se usa la velocidad para detectar el movimiento.";
+"NSBluetoothAlwaysUsageDescription" = "TachoGo se conecta al tacógrafo por Bluetooth y lee la actividad, los tiempos y los datos de la tarjeta de conductor. En el tacógrafo no se cambia nada.";

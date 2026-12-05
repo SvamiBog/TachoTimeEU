@@ -38,4 +38,4 @@ paths:
 
 ## iOS
 
-Paused until after v1.0: keep the existing `ios/` folder and iOS branches, but do not configure or extend them.
+Paused until after v1.0: keep the existing `ios/` folder and iOS branches, but do not extend them. The build preparation decided on 2026-12-05 is the exception: `Info.plist`, permission texts generated from ARB by `tool/ios_strings.dart`, iPhone only, brand icons and splash (`CLAUDE.md`). Every permission the app asks for on iOS has its text in every ARB language; never add a location "always" key (CI-07).

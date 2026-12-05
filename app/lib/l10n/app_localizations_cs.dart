@@ -3041,4 +3041,12 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta má přednost před deníkem: tu vidí kontrolor. „Přenést do deníku“ nahradí záznamy TachoGo daty z karty.';
+
+  @override
+  String get iosLocationUsage =>
+      'Aplikace TachoGo sama zapne „Řízení“, když se vozidlo rozjede, a po zastavení „Jinou práci“. Souřadnice se neukládají ani neodesílají — k rozpoznání pohybu stačí rychlost.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'Aplikace TachoGo se připojí k tachografu přes Bluetooth a čte z něj činnost, časy a údaje z karty řidiče. V tachografu se nic nemění.';
 }
