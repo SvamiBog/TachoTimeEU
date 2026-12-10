@@ -3041,4 +3041,35 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului.';
+
+  @override
+  String get tachoMakerTitle => 'Tahograful dumneavoastră';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Când tahograful întreabă dacă poate transmite date personale, răspundeți „da”. Ați răspuns „nu” — meniu: Setări → Consimțământul șoferului.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'În meniul tahografului porniți Bluetooth: Setări → Bluetooth → Activare Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Tot acolo alegeți „Asociere dispozitiv nou”: aveți 5 minute pentru asociere. În setările Bluetooth ale telefonului alegeți SE5000-… și confirmați asocierea pe telefon și pe tahograf.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Când tahograful arată că asocierea s-a încheiat, apăsați butonul de mai jos și alegeți tahograful.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefonul nu este încă asociat cu tahograful. În meniul tahografului: Setări → Bluetooth → Asociere dispozitiv nou, apoi în 5 minute alegeți tahograful în setările Bluetooth ale telefonului. După aceea reveniți aici.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Asocierea nu s-a încheiat. Ștergeți tahograful din setările Bluetooth ale telefonului și telefonul din lista de dispozitive a tahografului, apoi asociați-le din nou. După schimbarea cardului de șofer, asocierea trebuie refăcută.';
+
+  @override
+  String get tachoUnverified =>
+      'Acest tahograf nu a fost încă verificat cu TachoGo: vă arătăm datele, dar nu ținem jurnalul după ele. Comparați cifrele cu ecranul tahografului; dacă ceva nu e în regulă, raportați problema.';
 }

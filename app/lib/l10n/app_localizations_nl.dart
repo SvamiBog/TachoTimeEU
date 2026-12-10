@@ -3028,4 +3028,35 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'De kaart gaat voor het logboek: die ziet de controleur. „Naar het logboek overzetten” vervangt de TachoGo-regels door de kaartgegevens.';
+
+  @override
+  String get tachoMakerTitle => 'Jouw tachograaf';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Als de tachograaf vraagt of hij persoonlijke gegevens mag delen, antwoord dan ‘ja’. Heb je ‘nee’ gekozen: menu Instellingen → Toestemming bestuurder.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Zet in het menu van de tachograaf Bluetooth aan: Instellingen → Bluetooth → Bluetooth inschakelen.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Kies daar ‘Nieuw apparaat koppelen’: je hebt 5 minuten om te koppelen. Kies in de Bluetooth-instellingen van de telefoon SE5000-… en bevestig het koppelen op de telefoon en op de tachograaf.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Zodra de tachograaf toont dat het koppelen klaar is, tik op de knop hieronder en kies de tachograaf.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'De telefoon is nog niet gekoppeld met de tachograaf. In het menu van de tachograaf: Instellingen → Bluetooth → Nieuw apparaat koppelen, kies daarna binnen 5 minuten de tachograaf in de Bluetooth-instellingen van de telefoon. Kom dan hier terug.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Het koppelen is niet gelukt. Verwijder de tachograaf in de Bluetooth-instellingen van de telefoon en de telefoon uit de apparatenlijst van de tachograaf, en koppel opnieuw. Na het wisselen van de bestuurderskaart moet je opnieuw koppelen.';
+
+  @override
+  String get tachoUnverified =>
+      'Deze tachograaf is nog niet getest met TachoGo: we tonen de gegevens, maar houden het logboek er niet mee bij. Vergelijk de cijfers met het scherm van de tachograaf en meld een probleem als er iets niet klopt.';
 }

@@ -3050,4 +3050,35 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta jest ważniejsza niż dziennik: to ją widzi kontroler. „Przenieś do dziennika” zastąpi wpisy TachoGo danymi karty.';
+
+  @override
+  String get tachoMakerTitle => 'Twój tachograf';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Gdy tachograf zapyta, czy może przekazywać dane osobowe, odpowiedz „tak”. Jeśli odpowiedziałeś „nie” — menu: Ustawienia → Zgoda kierowcy.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'W menu tachografu włącz Bluetooth: Ustawienia → Bluetooth → Włącz Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Tam wybierz „Sparuj nowe urządzenie”: na parowanie masz 5 minut. W ustawieniach Bluetooth telefonu wybierz SE5000-… i potwierdź parowanie na telefonie i na tachografie.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Gdy tachograf pokaże, że parowanie zakończone, naciśnij przycisk poniżej i wybierz tachograf.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefon nie jest jeszcze sparowany z tachografem. W menu tachografu: Ustawienia → Bluetooth → Sparuj nowe urządzenie, potem w ciągu 5 minut wybierz tachograf w ustawieniach Bluetooth telefonu. Następnie wróć tutaj.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Parowanie się nie zakończyło. Usuń tachograf w ustawieniach Bluetooth telefonu, a telefon — z listy urządzeń tachografu, i sparuj je ponownie. Po zmianie karty kierowcy trzeba sparować jeszcze raz.';
+
+  @override
+  String get tachoUnverified =>
+      'Ten tachograf nie został jeszcze sprawdzony z TachoGo: pokażemy dane, ale nie będziemy według nich prowadzić dziennika. Porównaj liczby z ekranem tachografu; jeśli coś się nie zgadza, zgłoś problem.';
 }

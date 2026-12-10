@@ -3045,4 +3045,35 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte.';
+
+  @override
+  String get tachoMakerTitle => 'Votre tachygraphe';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Quand le tachygraphe demande s’il peut transmettre des données personnelles, répondez « oui ». Si vous avez répondu « non » : menu Réglages → Consentement du conducteur.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Dans le menu du tachygraphe, activez le Bluetooth : Réglages → Bluetooth → Activer le Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Au même endroit, choisissez « Appairer un nouvel appareil » : vous avez 5 minutes pour l’appairage. Dans les réglages Bluetooth du téléphone, choisissez SE5000-… et confirmez l’appairage sur le téléphone et sur le tachygraphe.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Quand le tachygraphe indique que l’appairage est terminé, appuyez sur le bouton ci-dessous et choisissez le tachygraphe.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Le téléphone n’est pas encore associé au tachygraphe. Dans le menu du tachygraphe : Réglages → Bluetooth → Appairer un nouvel appareil, puis, dans les 5 minutes, choisissez le tachygraphe dans les réglages Bluetooth du téléphone. Revenez ensuite ici.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'L’appairage n’a pas abouti. Supprimez le tachygraphe dans les réglages Bluetooth du téléphone et le téléphone dans la liste des appareils du tachygraphe, puis appairez-les à nouveau. Après un changement de carte conducteur, il faut appairer de nouveau.';
+
+  @override
+  String get tachoUnverified =>
+      'Ce tachygraphe n’a pas encore été testé avec TachoGo : nous affichons ses données, mais ne tenons pas le journal d’après elles. Comparez les chiffres avec l’écran du tachygraphe et, si quelque chose cloche, signalez un problème.';
 }

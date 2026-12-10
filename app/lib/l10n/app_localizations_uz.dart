@@ -3029,4 +3029,35 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi.';
+
+  @override
+  String get tachoMakerTitle => 'Taxografingiz';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Taxograf shaxsiy maʼlumotlarni uzatish mumkinmi deb soʻraganda, «ha» deb javob bering. «Yoʻq» deb javob bergan boʻlsangiz — menyu: Sozlamalar → Haydovchi roziligi.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Taxograf menyusida Bluetooth funksiyasini yoqing: Sozlamalar → Bluetooth → Bluetoothni yoqish.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Oʻsha yerda «Yangi qurilmani juftlash» bandini tanlang: juftlash uchun 5 daqiqa bor. Telefonning Bluetooth sozlamalarida SE5000-… ni tanlang va juftlashni telefonda ham, taxografda ham tasdiqlang.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Taxograf juftlash tugaganini koʻrsatgach, quyidagi tugmani bosing va taxografni tanlang.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefon hali taxograf bilan juftlanmagan. Taxograf menyusida: Sozlamalar → Bluetooth → Yangi qurilmani juftlash, soʻng 5 daqiqa ichida telefonning Bluetooth sozlamalarida taxografni tanlang. Keyin bu yerga qayting.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Juftlash tugamadi. Telefonning Bluetooth sozlamalarida taxografni, taxografning qurilmalar roʻyxatida esa telefonni oʻchiring va qaytadan juftlang. Haydovchi kartasi almashtirilgach, qaytadan juftlash kerak.';
+
+  @override
+  String get tachoUnverified =>
+      'Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering.';
 }

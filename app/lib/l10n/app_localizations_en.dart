@@ -3016,4 +3016,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'The card takes precedence over the log: it is what an inspector sees. “Move into the log” replaces the TachoGo entries with the card data.';
+
+  @override
+  String get tachoMakerTitle => 'Your tachograph';
+
+  @override
+  String get tachoSeStepConsent =>
+      'When the tachograph asks whether it may share personal data, answer “yes”. If you answered “no”, go to Settings → Driver’s consent in its menu.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'In the tachograph menu, turn Bluetooth on: Settings → Bluetooth → Enable Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'In the same menu, choose “Pair new device”: you have 5 minutes to pair. In the phone’s Bluetooth settings, pick SE5000-… and confirm the pairing on the phone and on the tachograph.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'When the tachograph shows that pairing is complete, tap the button below and pick the tachograph.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'The phone is not paired with the tachograph yet. In the tachograph menu, open Settings → Bluetooth → Pair new device, then within 5 minutes pick the tachograph in the phone’s Bluetooth settings. Then come back here.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Pairing did not finish. Remove the tachograph in the phone’s Bluetooth settings and the phone from the tachograph’s device list, then pair again. After a driver card change, you need to pair again.';
+
+  @override
+  String get tachoUnverified =>
+      'This tachograph has not been tested with TachoGo yet: we show its data but do not keep the log from it. Check the figures against the tachograph screen, and if something is off, report a problem.';
 }

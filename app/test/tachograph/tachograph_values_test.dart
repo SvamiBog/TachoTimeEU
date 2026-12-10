@@ -201,4 +201,46 @@ void main() {
       expect(reading.hasDriverData, isFalse);
     });
   });
+
+  group('BT-34: режим журнала по снимку — не раньше прошлого снимка', () {
+    final at = DateTime.utc(2026, 9, 22, 12);
+    TachographReading reading(DriverMode mode, int minutes) =>
+        TachographReading(
+          at: at,
+          driver1Mode: mode,
+          currentActivity: Duration(minutes: minutes),
+          coDriverCard: false,
+        );
+    final before = at.subtract(const Duration(seconds: 5));
+
+    test('первый снимок — начало по длительности тахографа', () {
+      final target = journalModeFrom(reading(DriverMode.rest, 30));
+      expect(target?.mode, DriverMode.rest);
+      expect(target?.since, DateTime.utc(2026, 9, 22, 11, 30));
+    });
+
+    test('режим сменился, длительность старая — начало с прошлого снимка', () {
+      final target = journalModeFrom(
+        reading(DriverMode.rest, 120),
+        lastSeen: (mode: DriverMode.driving, at: before),
+      );
+      expect(target?.since, before);
+    });
+
+    test('режим сменился, длительность новая — начало по ней', () {
+      final target = journalModeFrom(
+        reading(DriverMode.rest, 0),
+        lastSeen: (mode: DriverMode.driving, at: before),
+      );
+      expect(target?.since, at);
+    });
+
+    test('режим тот же — начало по длительности, как раньше', () {
+      final target = journalModeFrom(
+        reading(DriverMode.driving, 90),
+        lastSeen: (mode: DriverMode.driving, at: before),
+      );
+      expect(target?.since, DateTime.utc(2026, 9, 22, 10, 30));
+    });
+  });
 }

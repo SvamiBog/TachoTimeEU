@@ -3049,4 +3049,35 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge durch die Kartendaten.';
+
+  @override
+  String get tachoMakerTitle => 'Ihr Fahrtenschreiber';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Wenn der Fahrtenschreiber fragt, ob er persönliche Daten weitergeben darf, antworten Sie mit „Ja“. Haben Sie „Nein“ gewählt: Menü Einstellungen → Fahrereinwilligung.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Schalten Sie im Menü des Fahrtenschreibers Bluetooth ein: Einstellungen → Bluetooth → Bluetooth aktivieren.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Wählen Sie dort „Neues Gerät koppeln“: Für die Kopplung haben Sie 5 Minuten. Wählen Sie in den Bluetooth-Einstellungen des Telefons SE5000-… und bestätigen Sie die Kopplung auf Telefon und Fahrtenschreiber.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Sobald der Fahrtenschreiber die abgeschlossene Kopplung anzeigt, tippen Sie unten auf die Schaltfläche und wählen Sie den Fahrtenschreiber.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Das Telefon ist noch nicht mit dem Fahrtenschreiber gekoppelt. Im Menü des Fahrtenschreibers: Einstellungen → Bluetooth → Neues Gerät koppeln, dann innerhalb von 5 Minuten den Fahrtenschreiber in den Bluetooth-Einstellungen des Telefons wählen. Kehren Sie danach hierher zurück.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Die Kopplung wurde nicht abgeschlossen. Entfernen Sie den Fahrtenschreiber in den Bluetooth-Einstellungen des Telefons und das Telefon aus der Geräteliste des Fahrtenschreibers und koppeln Sie neu. Nach einem Wechsel der Fahrerkarte ist eine neue Kopplung nötig.';
+
+  @override
+  String get tachoUnverified =>
+      'Dieser Fahrtenschreiber ist mit TachoGo noch nicht geprüft: Wir zeigen seine Daten, führen danach aber kein Protokoll. Vergleichen Sie die Werte mit dem Display des Fahrtenschreibers und melden Sie ein Problem, wenn etwas nicht stimmt.';
 }

@@ -772,5 +772,13 @@
   "tachoImportUndo": "Rétablir comme avant",
   "tachoImportUndone": "Le journal est revenu à son état précédent.",
   "tachoImportForeign": "C’est la carte d’un autre conducteur : le journal est lié à une autre carte. La comparaison est visible, le transfert impossible.",
-  "tachoReconcileImportNote": "La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte."
+  "tachoReconcileImportNote": "La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte.",
+  "tachoMakerTitle": "Votre tachygraphe",
+  "tachoSeStepConsent": "Quand le tachygraphe demande s’il peut transmettre des données personnelles, répondez « oui ». Si vous avez répondu « non » : menu Réglages → Consentement du conducteur.",
+  "tachoSeStepBluetooth": "Dans le menu du tachygraphe, activez le Bluetooth : Réglages → Bluetooth → Activer le Bluetooth.",
+  "tachoSeStepPair": "Au même endroit, choisissez « Appairer un nouvel appareil » : vous avez 5 minutes pour l’appairage. Dans les réglages Bluetooth du téléphone, choisissez SE5000-… et confirmez l’appairage sur le téléphone et sur le tachygraphe.",
+  "tachoSeStepConnect": "Quand le tachygraphe indique que l’appairage est terminé, appuyez sur le bouton ci-dessous et choisissez le tachygraphe.",
+  "tachoSeFailNotBonded": "Le téléphone n’est pas encore associé au tachygraphe. Dans le menu du tachygraphe : Réglages → Bluetooth → Appairer un nouvel appareil, puis, dans les 5 minutes, choisissez le tachygraphe dans les réglages Bluetooth du téléphone. Revenez ensuite ici.",
+  "tachoSeFailPairing": "L’appairage n’a pas abouti. Supprimez le tachygraphe dans les réglages Bluetooth du téléphone et le téléphone dans la liste des appareils du tachygraphe, puis appairez-les à nouveau. Après un changement de carte conducteur, il faut appairer de nouveau.",
+  "tachoUnverified": "Ce tachygraphe n’a pas encore été testé avec TachoGo : nous affichons ses données, mais ne tenons pas le journal d’après elles. Comparez les chiffres avec l’écran du tachygraphe et, si quelque chose cloche, signalez un problème."
 }

@@ -3040,4 +3040,35 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Карта главнее журнала: её видит инспектор. «Перенести в журнал» заменит записи TachoGo данными карты.';
+
+  @override
+  String get tachoMakerTitle => 'Ваш тахограф';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Когда тахограф спросит, можно ли передавать личные данные, ответьте «да». Ответили «нет» — меню: Настройки → Согласие водителя.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'В меню тахографа включите Bluetooth: Настройки → Bluetooth → Включить Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Там же выберите «Сопрячь новое устройство»: на сопряжение 5 минут. В настройках Bluetooth телефона выберите SE5000-… и подтвердите сопряжение на телефоне и на тахографе.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Когда тахограф покажет, что сопряжение завершено, нажмите кнопку ниже и выберите тахограф.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Телефон ещё не сопряжён с тахографом. В меню тахографа: Настройки → Bluetooth → Сопрячь новое устройство, затем за 5 минут выберите тахограф в настройках Bluetooth телефона. Потом вернитесь сюда.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Сопряжение не завершилось. Удалите тахограф в настройках Bluetooth телефона, а телефон — в списке устройств тахографа, и сопрягите заново. После смены карты водителя сопрягать нужно снова.';
+
+  @override
+  String get tachoUnverified =>
+      'Этот тахограф с TachoGo ещё не проверен: данные покажем, но журнал по ним вести не будем. Сверьте цифры с экраном тахографа; что-то не так — сообщите о проблеме.';
 }

@@ -236,6 +236,68 @@ void main() {
     });
   });
 
+  group('BT-32: шаги Stoneridge SE5000', () {
+    testWidgets('начало: VDO по умолчанию; «Stoneridge» — пять шагов SE5000 '
+        'и «ещё не проверен»', (tester) async {
+      await pump(tester, FakeTachographPlatform());
+      expect(find.text('ВАШ ТАХОГРАФ'), findsOneWidget);
+      expect(find.text('DTCO 4.1a'), findsOneWidget);
+      expect(find.textContaining('Bluetooth → сопряжение'), findsOneWidget);
+      await tester.tap(find.text('Stoneridge'));
+      await tester.pump();
+      expect(find.textContaining('Bluetooth → сопряжение'), findsNothing);
+      expect(find.textContaining('личные данные'), findsOneWidget);
+      expect(find.textContaining('Включить Bluetooth'), findsOneWidget);
+      expect(find.textContaining('Сопрячь новое устройство'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('ещё не проверен'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('5'), findsOneWidget);
+      expect(find.textContaining('сопряжение завершено'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('SE5000 не сопряжён — как сопрячь Stoneridge, хотя выбран '
+        'VDO', (tester) async {
+      await pump(
+        tester,
+        FakeTachographPlatform(devices: const [se5000], bond: BondState.none),
+      );
+      await tester.tap(find.text('Найти тахограф'));
+      await exchange(tester);
+      await tester.tap(find.text(se5000.name));
+      await exchange(tester);
+      expect(
+        find.textContaining('Телефон ещё не сопряжён с тахографом'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Сопрячь новое устройство'), findsOneWidget);
+      expect(platform.connections, isEmpty);
+      await unmount(tester);
+    });
+
+    testWidgets('SE5000 подключён — данные есть, журнал по ним не ведём', (
+      tester,
+    ) async {
+      await pump(tester, FakeTachographPlatform(devices: const [se5000]));
+      await tester.tap(find.text('Найти тахограф'));
+      await exchange(tester);
+      await tester.tap(find.text(se5000.name));
+      await exchange(tester);
+      await exchange(tester);
+      expect(find.text('Вождение'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('журнал по ним вести не будем'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('переключается по тахографу'), findsNothing);
+      await unmount(tester);
+    });
+  });
+
   group('BT-12: журнал обмена на экране — сборка разработчика', () {
     testWidgets('BT-21: карту уже считывали — «Поделиться файлом карты» '
         'отдаёт файл байт в байт', (tester) async {

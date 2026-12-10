@@ -772,5 +772,13 @@
   "tachoImportUndo": "Avvalgi holatga qaytarish",
   "tachoImportUndone": "Jurnal avvalgi holatiga qaytarildi.",
   "tachoImportForeign": "Bu boshqa haydovchining kartasi: jurnal boshqa kartaga bogʻlangan. Solishtirishni koʻrish mumkin, koʻchirish — yoʻq.",
-  "tachoReconcileImportNote": "Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi."
+  "tachoReconcileImportNote": "Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi.",
+  "tachoMakerTitle": "Taxografingiz",
+  "tachoSeStepConsent": "Taxograf shaxsiy maʼlumotlarni uzatish mumkinmi deb soʻraganda, «ha» deb javob bering. «Yoʻq» deb javob bergan boʻlsangiz — menyu: Sozlamalar → Haydovchi roziligi.",
+  "tachoSeStepBluetooth": "Taxograf menyusida Bluetooth funksiyasini yoqing: Sozlamalar → Bluetooth → Bluetoothni yoqish.",
+  "tachoSeStepPair": "Oʻsha yerda «Yangi qurilmani juftlash» bandini tanlang: juftlash uchun 5 daqiqa bor. Telefonning Bluetooth sozlamalarida SE5000-… ni tanlang va juftlashni telefonda ham, taxografda ham tasdiqlang.",
+  "tachoSeStepConnect": "Taxograf juftlash tugaganini koʻrsatgach, quyidagi tugmani bosing va taxografni tanlang.",
+  "tachoSeFailNotBonded": "Telefon hali taxograf bilan juftlanmagan. Taxograf menyusida: Sozlamalar → Bluetooth → Yangi qurilmani juftlash, soʻng 5 daqiqa ichida telefonning Bluetooth sozlamalarida taxografni tanlang. Keyin bu yerga qayting.",
+  "tachoSeFailPairing": "Juftlash tugamadi. Telefonning Bluetooth sozlamalarida taxografni, taxografning qurilmalar roʻyxatida esa telefonni oʻchiring va qaytadan juftlang. Haydovchi kartasi almashtirilgach, qaytadan juftlash kerak.",
+  "tachoUnverified": "Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering."
 }

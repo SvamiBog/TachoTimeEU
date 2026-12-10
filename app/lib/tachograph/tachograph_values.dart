@@ -181,10 +181,25 @@ class TachographReading {
 /// null — журнал не трогать. Тахограф главнее журнала (решение 2026-11-26),
 /// но только для одного водителя: с картой во 2-м слоте неизвестно, чья
 /// карта в 1-м, — в экипаже карты меняют местами при смене за рулём.
-({DriverMode mode, DateTime since})? journalModeFrom(TachographReading r) {
+///
+/// [lastSeen] — режим водителя 1 в прошлом снимке этой связи и когда он
+/// был. Сменился — значит, после того снимка: начало нового режима не
+/// раньше его. Иначе длительность, которую тахограф не успел обнулить
+/// (новый режим со старой длительностью), увела бы начало к началу прошлой
+/// записи, и журнал стёр бы её — например, два часа вождения (BT-34).
+({DriverMode mode, DateTime since})? journalModeFrom(
+  TachographReading r, {
+  ({DriverMode mode, DateTime at})? lastSeen,
+}) {
   final mode = r.driver1Mode;
   if (mode == null || r.consentMissing || r.coDriverCard == true) return null;
-  return (mode: mode, since: r.at.subtract(r.currentActivity ?? Duration.zero));
+  var since = r.at.subtract(r.currentActivity ?? Duration.zero);
+  if (lastSeen != null &&
+      lastSeen.mode != mode &&
+      since.isBefore(lastSeen.at)) {
+    since = lastSeen.at;
+  }
+  return (mode: mode, since: since);
 }
 
 /// Снимок из прочитанных значений [values] — сырые байты по номерам данных.

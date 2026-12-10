@@ -8,11 +8,13 @@ import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show KeepAliveLink;
+import 'package:tacho_engine/tacho_engine.dart' show DriverMode;
 import 'package:tachogo/data/journal/journal_providers.dart';
 import 'package:tachogo/tachograph/card_download.dart';
 import 'package:tachogo/tachograph/exchange_log.dart';
 import 'package:tachogo/tachograph/its_client.dart';
 import 'package:tachogo/tachograph/tachograph_platform.dart';
+import 'package:tachogo/tachograph/tachograph_profile.dart';
 import 'package:tachogo/tachograph/tachograph_providers.dart';
 import 'package:tachogo/tachograph/tachograph_reader.dart';
 import 'package:tachogo/tachograph/tachograph_values.dart';
@@ -153,6 +155,15 @@ class TachographController extends Notifier<TachoState> {
   /// Порт выгрузки: открывается при первом считывании карты и живёт до
   /// отключения — закрывать его кредитами 0xFF посреди связи не стоит.
   ItsClient? _download;
+
+  /// Профиль подключённого тахографа: паузы, окно выгрузки, ведёт ли он
+  /// журнал.
+  TachographProfile _profile = TachographProfiles.vdoDtco;
+
+  /// Режим водителя 1 в последнем снимке и когда он был (BT-34). После
+  /// обрыва не забывается: режим, которого тогда ещё не было, начался
+  /// позже — и на первом снимке новой связи.
+  ({DriverMode mode, DateTime at})? _lastMode;
   final _found = <String, FoundDevice>{};
   bool _showAll = false;
 
@@ -267,7 +278,8 @@ class TachographController extends Notifier<TachoState> {
       _fail(attempt, device, TachoProblem.notBonded, 'pair first');
       return;
     }
-    _log('connecting ${device.name} ${device.id}');
+    final profile = _profile = TachographProfiles.forDevice(device);
+    _log('connecting ${device.name} ${device.id} (${profile.id})');
     try {
       final connection = _connection = await _platform.connect(
         device.id,
@@ -277,15 +289,20 @@ class TachographController extends Notifier<TachoState> {
       final session = ref.read(tachographSessionProvider)(
         connection.port,
         ref.read(tachographLogProvider),
+        profile,
       );
       _client = session.client;
       _reader = session.reader;
       await session.client.open();
       if (!_current(attempt)) return;
       state = TachoConnected(device, null);
-      _keepAlive = ref.keepAlive();
-      _link.device = device;
-      _linked = true;
+      // Журнал ведёт только проверенный тахограф: непроверенный читаем,
+      // пока открыт экран, и главная о нём не знает
+      if (profile.verified) {
+        _keepAlive = ref.keepAlive();
+        _link.device = device;
+        _linked = true;
+      }
       _startReadings(attempt, device, session.reader, read: false);
       unawaited(
         connection.lost.then(
@@ -331,7 +348,8 @@ class TachographController extends Notifier<TachoState> {
       return notNow;
     }
     final reading = current.reading;
-    if (!cardReadAllowed(reading, ref.read(clockProvider).toUtc())) {
+    final now = ref.read(clockProvider).toUtc();
+    if (!cardReadAllowed(reading, now, profile: _profile)) {
       _log(
         'card read: not now (moving=${reading?.moving} '
         'card2=${reading?.coDriverCard})',
@@ -433,7 +451,11 @@ class TachographController extends Notifier<TachoState> {
   Future<ItsClient> _openDownload(ItsPort port, ExchangeLog log) async {
     final opened = _download;
     if (opened != null) return opened;
-    final client = ref.read(tachographDownloadClientProvider)(port, log);
+    final client = ref.read(tachographDownloadClientProvider)(
+      port,
+      log,
+      _profile,
+    );
     await client.open();
     return _download = client;
   }
@@ -502,9 +524,13 @@ class TachographController extends Notifier<TachoState> {
 
   /// Режим журнала — как на тахографе. Повтор того же режима журнал не
   /// меняет; момент раньше начала текущей записи репозиторий не берёт.
+  /// Непроверенный тахограф журнал не ведёт: только показывает данные.
   Future<void> _syncJournal(TachographReading reading) async {
-    final target = journalModeFrom(reading);
-    if (target == null) return;
+    final target = journalModeFrom(reading, lastSeen: _lastMode);
+    if (reading.driver1Mode case final mode?) {
+      _lastMode = (mode: mode, at: reading.at);
+    }
+    if (target == null || !_profile.verified) return;
     try {
       await ref
           .read(activityRepositoryProvider)

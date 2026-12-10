@@ -3041,4 +3041,35 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta má přednost před deníkem: tu vidí kontrolor. „Přenést do deníku“ nahradí záznamy TachoGo daty z karty.';
+
+  @override
+  String get tachoMakerTitle => 'Váš tachograf';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Když se tachograf zeptá, zda smí předávat osobní údaje, odpovězte „ano“. Pokud jste odpověděli „ne“: menu Nastavení → Souhlas řidiče.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'V menu tachografu zapněte Bluetooth: Nastavení → Bluetooth → Zapnout Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Tamtéž vyberte „Spárovat nové zařízení“: na párování máte 5 minut. V nastavení Bluetooth telefonu vyberte SE5000-… a potvrďte párování na telefonu i na tachografu.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Až tachograf ukáže, že párování skončilo, klepněte na tlačítko níže a vyberte tachograf.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefon zatím není spárovaný s tachografem. V menu tachografu: Nastavení → Bluetooth → Spárovat nové zařízení, pak do 5 minut vyberte tachograf v nastavení Bluetooth telefonu. Potom se sem vraťte.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Párování se nedokončilo. Odeberte tachograf v nastavení Bluetooth telefonu a telefon ze seznamu zařízení tachografu a spárujte je znovu. Po výměně karty řidiče je třeba párovat znovu.';
+
+  @override
+  String get tachoUnverified =>
+      'Tento tachograf zatím není s TachoGo vyzkoušený: data ukážeme, ale deník podle nich vést nebudeme. Porovnejte čísla s displejem tachografu, a pokud něco nesedí, nahlaste problém.';
 }

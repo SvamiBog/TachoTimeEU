@@ -45,6 +45,7 @@ import 'package:tachogo/features/tachograph/tachograph_screen.dart';
 import 'package:tachogo/features/violations/violations_screen.dart';
 import 'package:tachogo/l10n/app_localizations.dart';
 import 'package:tachogo/tachograph/tachograph_platform.dart';
+import 'package:tachogo/tachograph/tachograph_profile.dart';
 import 'package:tachogo/tachograph/tachograph_providers.dart';
 
 import '../support/app_harness.dart';
@@ -118,10 +119,16 @@ _Journal _repaidCompensation() {
 }
 
 /// Экран тахографа на поддельном DTCO: поиск, подключение, ошибка; [log] —
-/// журнал обмена на экране, как в сборке разработчика.
-List<Override> _tachograph({ConnectFailure? failure, bool log = false}) => [
+/// журнал обмена на экране, как в сборке разработчика; [devices] и [bond] —
+/// что найдёт поиск и сопряжён ли телефон.
+List<Override> _tachograph({
+  ConnectFailure? failure,
+  bool log = false,
+  List<FoundDevice> devices = const [dtco, headphones],
+  BondState bond = BondState.bonded,
+}) => [
   tachographPlatformProvider.overrideWithValue(
-    FakeTachographPlatform(failure: failure),
+    FakeTachographPlatform(failure: failure, devices: devices, bond: bond),
   ),
   tachographLogVisibleProvider.overrideWithValue(log),
   ...fastTachographSession(),
@@ -134,6 +141,9 @@ final _overrides = <String, List<Override> Function()>{
   'Тахограф · подключён': _tachograph,
   'Тахограф · ошибка': () => _tachograph(failure: ConnectFailure.notTachograph),
   'Тахограф · журнал обмена': () => _tachograph(log: true),
+  'Тахограф · Stoneridge': _tachograph,
+  'Тахограф · Stoneridge не сопряжён': () =>
+      _tachograph(devices: const [se5000], bond: BondState.none),
 };
 
 /// Обмен с поддельным тахографом идёт по поддельному времени теста.
@@ -143,14 +153,15 @@ Future<void> _tachographExchange(WidgetTester tester) async {
   }
 }
 
-/// Поиск, затем, если [connect], — подключение к DTCO.
-_Open _openTachograph({required bool connect}) => (tester, l) async {
-  await tester.tap(find.text(l.tachoFind));
-  await _tachographExchange(tester);
-  if (!connect) return;
-  await tester.tap(find.text(dtco.name));
-  await _tachographExchange(tester);
-};
+/// Поиск, затем, если [connect], — подключение к [device].
+_Open _openTachograph({required bool connect, FoundDevice device = dtco}) =>
+    (tester, l) async {
+      await tester.tap(find.text(l.tachoFind));
+      await _tachographExchange(tester);
+      if (!connect) return;
+      await tester.tap(find.text(device.name));
+      await _tachographExchange(tester);
+    };
 
 /// Экраны со своим журналом вместо недели с макета: состояний формы смены,
 /// которых в ней нет.
@@ -344,6 +355,14 @@ final _screens = <String, _Screen>{
     build: TachographScreen.new,
     open: _openTachograph(connect: true),
   ),
+  'Тахограф · Stoneridge': (
+    build: TachographScreen.new,
+    open: _tapText((_) => TachographMaker.stoneridge.brand),
+  ),
+  'Тахограф · Stoneridge не сопряжён': (
+    build: TachographScreen.new,
+    open: _openTachograph(connect: true, device: se5000),
+  ),
   'Инструкция · своя перевозка': (
     build: GuideScreen.new,
     open: _tapText((l) => l.guideVanOwn),
@@ -374,6 +393,7 @@ const _withoutNumbers = {
   // Имя и адрес устройства — не время и не цифры
   'Тахограф · поиск',
   'Тахограф · ошибка',
+  'Тахограф · Stoneridge не сопряжён',
 };
 
 /// Экраны телефона, dp: основной таргет и небольшой Android.

@@ -772,5 +772,13 @@
   "tachoImportUndo": "Vrátiť, ako bolo",
   "tachoImportUndone": "Denník je späť, ako bol.",
   "tachoImportForeign": "Je to karta iného vodiča: denník patrí k inej karte. Porovnanie si pozrieť možno, preniesť nie.",
-  "tachoReconcileImportNote": "Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo údajmi z karty."
+  "tachoReconcileImportNote": "Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo údajmi z karty.",
+  "tachoMakerTitle": "Váš tachograf",
+  "tachoSeStepConsent": "Keď sa tachograf opýta, či môže odovzdávať osobné údaje, odpovedzte „áno“. Ak ste odpovedali „nie“: menu Nastavenia → Súhlas vodiča.",
+  "tachoSeStepBluetooth": "V menu tachografu zapnite Bluetooth: Nastavenia → Bluetooth → Zapnúť Bluetooth.",
+  "tachoSeStepPair": "Tamže vyberte „Spárovať nové zariadenie“: na párovanie máte 5 minút. V nastaveniach Bluetooth telefónu vyberte SE5000-… a potvrďte párovanie na telefóne aj na tachografe.",
+  "tachoSeStepConnect": "Keď tachograf ukáže, že párovanie skončilo, ťuknite na tlačidlo nižšie a vyberte tachograf.",
+  "tachoSeFailNotBonded": "Telefón ešte nie je spárovaný s tachografom. V menu tachografu: Nastavenia → Bluetooth → Spárovať nové zariadenie, potom do 5 minút vyberte tachograf v nastaveniach Bluetooth telefónu. Nakoniec sa sem vráťte.",
+  "tachoSeFailPairing": "Párovanie sa nedokončilo. Odstráňte tachograf v nastaveniach Bluetooth telefónu a telefón zo zoznamu zariadení tachografu a spárujte ich znova. Po výmene karty vodiča treba párovať znova.",
+  "tachoUnverified": "Tento tachograf zatiaľ nie je s TachoGo vyskúšaný: údaje ukážeme, ale denník podľa nich viesť nebudeme. Porovnajte čísla s displejom tachografu, a ak niečo nesedí, nahláste problém."
 }
