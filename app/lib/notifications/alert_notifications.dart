@@ -73,7 +73,6 @@ ScheduledAlert _notification(UpcomingAlert a, AppLocalizations l) {
         channel: AlertChannel.limits,
         title: text.title,
         body: text.text,
-        article: text.article,
       );
     case RestAlert(:final milestone, :final taken, :final drivingUntilBreak):
       final (title, body) = switch (milestone) {
@@ -100,7 +99,6 @@ ScheduledAlert _notification(UpcomingAlert a, AppLocalizations l) {
         channel: AlertChannel.rest,
         title: title,
         body: body,
-        article: null,
       );
   }
 }

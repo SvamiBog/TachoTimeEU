@@ -337,7 +337,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Începeți repausul săptămânal cel târziu la 144 h (6 zile) după sfârșitul celui precedent. Art. 8 alin. (6) din Regulamentul 561/2006.';
+      'Începeți repausul săptămânal cel târziu la 144 h (6 zile) după sfârșitul celui precedent.';
 
   @override
   String get cardTitle => 'Descărcarea cardului';
@@ -360,7 +360,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'Cardul trebuie descărcat cel puțin o dată la 28 de zile. Regulamentul (UE) nr. 581/2010.';
+      'Cardul trebuie descărcat cel puțin o dată la 28 de zile.';
 
   @override
   String get cardMarkToday => 'Descărcat azi';
@@ -777,7 +777,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Repausul se poate întrerupe de cel mult două ori, în total cel mult 1 h (art. 9). Cât timp feribotul merge, conducerea nu pornește singură.';
+      'Repausul se poate întrerupe de cel mult două ori, în total cel mult 1 h. Cât timp feribotul merge, conducerea nu pornește singură.';
 
   @override
   String get ferryOn => 'feribot';
@@ -963,7 +963,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Țara de început și de final a turei o introduce șoferul în tahograf (Regulamentul (UE) nr. 165/2014, art. 34).';
+      'Țara de început și de final a turei o introduce șoferul în tahograf.';
 
   @override
   String countryName(String code) {
@@ -1964,7 +1964,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Calculăm conducerea, pauzele și repausul după regulile UE 561/2006 și AETR și avertizăm din timp despre limite.';
+      'Calculăm conducerea, pauzele și repausul după regulile UE și AETR și avertizăm din timp despre limite.';
 
   @override
   String get onbStart => 'Începe';
@@ -2061,7 +2061,7 @@ class AppLocalizationsRo extends AppLocalizations {
       'Vă avertizăm din timp despre pauză și sfârșitul zilei. Ați greșit? Ora se poate corecta.';
 
   @override
-  String get guideRules => 'Regulile UE 561/2006 și AETR';
+  String get guideRules => 'Regulile UE și AETR';
 
   @override
   String get guideContinuous => 'Conducere continuă';
@@ -2252,11 +2252,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Excepție: transport fără plată și venit, fără legătură cu munca.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Regulamentul 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>

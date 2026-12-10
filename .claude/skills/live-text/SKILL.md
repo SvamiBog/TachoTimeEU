@@ -102,7 +102,9 @@ Before/after table of what changed and why, which languages were updated, what w
 
 **Punctuation.** At most one « — » per sentence; prefer a full stop, colon or comma. No parenthetical explanations of the main point. No exclamation marks, no emoji, no ellipsis. Hints under a setting have no full stop; sentences in bodies do.
 
-**Rules footers and the guide** — three short sentences at most: the numbers first, the article last (“ст. 8(6)”), one article reference per screen. The milestones above the footer already show the numbers for today; the footer gives the rule, not the screen's legend again.
+**Rules footers and the guide** — three short sentences at most, the numbers first. The milestones above the footer already show the numbers for today; the footer gives the rule, not the screen's legend again.
+
+**No law references** (owner's decision 2026-12-10). No regulation numbers or articles (“561/2006”, “ст. 8(6)”, “Art. 9”) in notifications, home cards, hints, rules footers, onboarding or the van check: the driver needs what happened and what to do, not the law. The article stays only where it is looked up for a check: «Нарушения» (`infrArticle`) and the PDF report; the guide keeps the official-text link and the disclaimer (Google Play). L10N-10 in `test/l10n/l10n_test.dart` fails on any other string with a reference.
 
 **No slogans or praise.** Not “под контролем”, “настроим под вас”, “легко”, “удобно”, “умное решение”. (“Умный тахограф” is the legal name of the device and stays.) A heading says what the screen is for: “Знайте, сколько ещё можно ехать”, “Пара настроек”.
 
@@ -137,7 +139,7 @@ Driver slang (“сократка”, “тахо”, “девятка”) stay
 | Message, info note | one or two short sentences |
 | Error | what happened + what to do; no “Ошибка”, no technical cause, no blame |
 | Confirmation | title asks; body gives the consequence (“Вернуть будет нельзя”) |
-| Notification | title is the fact (≤ ~30); text is the number or the action (≤ ~60) |
+| Notification | title is the fact (≤ ~30); text is the number or the action (≤ ~60); no regulation or article, not even above the title |
 | TalkBack (`*Spoken`, “для диктора”) | a full spoken phrase, no “×”, “·”, “→” |
 
 **Exceptions — keep formal and complete:**

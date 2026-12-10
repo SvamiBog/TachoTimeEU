@@ -287,11 +287,11 @@ void main() {
   });
 
   group('UI-04: предупреждения из движка', () {
-    testWidgets('текст со статьёй, цвет по важности, нарушения выше', (
+    testWidgets('текст без статьи, цвет по важности, нарушения выше', (
       tester,
     ) async {
-      // Непрерывно 4:45 — нарушение ст. 7; карта считана 25 дней назад —
-      // предупреждение 581/2010.
+      // Непрерывно 4:45 — нарушение; карта считана 25 дней назад —
+      // предупреждение.
       final periods = consecutive(t0, [
         (DriverMode.driving, const Duration(hours: 4, minutes: 45)),
       ], open: true);
@@ -323,18 +323,34 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text('ЕС 561/2006 · ст. 7'), findsOneWidget);
       expect(find.text('Скоро считывание карты'), findsOneWidget);
       expect(find.text('Осталось 3 дня.'), findsOneWidget);
-      expect(find.text('ЕС 581/2010 · ст. 1'), findsOneWidget);
+      // Водителю — что случилось и что делать, без ссылок на регламент
+      // (решение владельца 10.12.2026); статья — в «Нарушениях» и в PDF
+      for (final reference in ['ст. ', '561/2006', '581/2010']) {
+        expect(
+          find.descendant(
+            of: find.byType(AlertCard),
+            matching: find.textContaining(reference),
+          ),
+          findsNothing,
+          reason: reference,
+        );
+      }
 
       expect(
-        backgroundOf(tester, find.text('ЕС 561/2006 · ст. 7')),
-        AppColors.dark.errorBg,
+        backgroundOf(tester, find.text('Осталось 3 дня.')),
+        AppColors.dark.warningBg,
       );
       expect(
-        backgroundOf(tester, find.text('ЕС 581/2010 · ст. 1')),
-        AppColors.dark.warningBg,
+        backgroundOf(
+          tester,
+          find.descendant(
+            of: find.byType(AlertCard),
+            matching: find.text('Превышено непрерывное вождение'),
+          ),
+        ),
+        AppColors.dark.errorBg,
       );
     });
 

@@ -629,7 +629,7 @@ abstract class AppLocalizations {
   /// Правило рабочей недели внизу экрана «Рабочая неделя»
   ///
   /// In ru, this message translates to:
-  /// **'Недельный отдых нужно начать не позже чем через 144 ч (6 суток) после конца прошлого. Ст. 8(6) Регламента 561/2006.'**
+  /// **'Недельный отдых нужно начать не позже чем через 144 ч (6 суток) после конца прошлого.'**
   String get workWeekRule;
 
   /// No description provided for @cardTitle.
@@ -665,7 +665,7 @@ abstract class AppLocalizations {
   /// No description provided for @cardSheetRule.
   ///
   /// In ru, this message translates to:
-  /// **'Карту нужно считывать хотя бы раз в 28 дней. Регламент (ЕС) 581/2010.'**
+  /// **'Карту нужно считывать хотя бы раз в 28 дней.'**
   String get cardSheetRule;
 
   /// No description provided for @cardMarkToday.
@@ -1211,7 +1211,7 @@ abstract class AppLocalizations {
   /// No description provided for @ferryHint.
   ///
   /// In ru, this message translates to:
-  /// **'Отдых можно прервать до двух раз, всего не дольше 1 ч (ст. 9). Пока паром идёт, вождение само не включится.'**
+  /// **'Отдых можно прервать до двух раз, всего не дольше 1 ч. Пока паром идёт, вождение само не включится.'**
   String get ferryHint;
 
   /// Рядом с текущим режимом, когда включён режим «паром / поезд»
@@ -1493,7 +1493,7 @@ abstract class AppLocalizations {
   /// No description provided for @countryFooter.
   ///
   /// In ru, this message translates to:
-  /// **'Страну начала и конца смены вводят и в тахограф — ст. 34 Регламента (ЕС) 165/2014.'**
+  /// **'Страну начала и конца смены вводят и в тахограф.'**
   String get countryFooter;
 
   /// Название страны по коду тахографа (TachoCountries.codes)
@@ -3054,7 +3054,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbWelcomeText.
   ///
   /// In ru, this message translates to:
-  /// **'Считаем вождение, перерывы и отдых по правилам ЕС 561/2006 и ЕСТР и заранее предупреждаем о лимитах.'**
+  /// **'Считаем вождение, перерывы и отдых по правилам ЕС и ЕСТР и заранее предупреждаем о лимитах.'**
   String get onbWelcomeText;
 
   /// No description provided for @onbStart.
@@ -3210,7 +3210,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideRules.
   ///
   /// In ru, this message translates to:
-  /// **'Правила ЕС 561/2006 и ЕСТР'**
+  /// **'Правила ЕС и ЕСТР'**
   String get guideRules;
 
   /// No description provided for @guideContinuous.
@@ -3512,12 +3512,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Исключение: перевозка без оплаты и дохода, не связанная с работой.'**
   String get guideVanNonCommercialText;
-
-  /// No description provided for @guideArticle.
-  ///
-  /// In ru, this message translates to:
-  /// **'Регламент 561/2006, ст. {article}'**
-  String guideArticle(String article);
 
   /// No description provided for @guideVanNotes.
   ///

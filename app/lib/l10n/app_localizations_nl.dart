@@ -335,7 +335,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Begin de wekelijkse rust uiterlijk 144 u (6 dagen) na het einde van de vorige. Art. 8, lid 6, Verordening 561/2006.';
+      'Begin de wekelijkse rust uiterlijk 144 u (6 dagen) na het einde van de vorige.';
 
   @override
   String get cardTitle => 'Kaart uitlezen';
@@ -358,7 +358,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'De kaart moet minstens elke 28 dagen worden uitgelezen. Verordening (EU) nr. 581/2010.';
+      'De kaart moet minstens elke 28 dagen worden uitgelezen.';
 
   @override
   String get cardMarkToday => 'Vandaag uitgelezen';
@@ -768,7 +768,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'De rust mag hoogstens twee keer worden onderbroken, samen hoogstens 1 u (art. 9). Zolang de veerboot vaart, gaat rijden niet vanzelf aan.';
+      'De rust mag hoogstens twee keer worden onderbroken, samen hoogstens 1 u. Zolang de veerboot vaart, gaat rijden niet vanzelf aan.';
 
   @override
   String get ferryOn => 'veerboot';
@@ -954,7 +954,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Het land bij begin en einde van de dienst voert de bestuurder in de tachograaf in (Verordening (EU) nr. 165/2014, art. 34).';
+      'Het land bij begin en einde van de dienst voert de bestuurder in de tachograaf in.';
 
   @override
   String countryName(String code) {
@@ -1954,7 +1954,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'We berekenen rijtijd, pauzes en rust volgens de regels EU 561/2006 en AETR en waarschuwen tijdig voor limieten.';
+      'We berekenen rijtijd, pauzes en rust volgens de EU- en AETR-regels en waarschuwen tijdig voor limieten.';
 
   @override
   String get onbStart => 'Beginnen';
@@ -2051,7 +2051,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'We waarschuwen tijdig voor de pauze en het einde van de dag. Vergist? De tijd kunt u corrigeren.';
 
   @override
-  String get guideRules => 'Regels EU 561/2006 en AETR';
+  String get guideRules => 'EU- en AETR-regels';
 
   @override
   String get guideContinuous => 'Rijden zonder pauze';
@@ -2240,11 +2240,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Uitzondering: vervoer zonder betaling of inkomsten, niet voor het werk.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Verordening 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>

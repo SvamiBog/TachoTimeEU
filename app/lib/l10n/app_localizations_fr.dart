@@ -337,7 +337,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Commencez le repos hebdomadaire au plus tard 144 h (6 jours) après la fin du précédent. Art. 8, § 6, du règlement 561/2006.';
+      'Commencez le repos hebdomadaire au plus tard 144 h (6 jours) après la fin du précédent.';
 
   @override
   String get cardTitle => 'Téléchargement de la carte';
@@ -360,7 +360,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'La carte doit être téléchargée au moins tous les 28 jours. Règlement (UE) nº 581/2010.';
+      'La carte doit être téléchargée au moins tous les 28 jours.';
 
   @override
   String get cardMarkToday => 'Téléchargée aujourd’hui';
@@ -773,7 +773,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Le repos peut être interrompu jusqu’à deux fois, 1 h au total au plus (art. 9). Tant que le ferry avance, la conduite ne se déclenche pas toute seule.';
+      'Le repos peut être interrompu jusqu’à deux fois, 1 h au total au plus. Tant que le ferry avance, la conduite ne se déclenche pas toute seule.';
 
   @override
   String get ferryOn => 'ferry';
@@ -959,7 +959,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Le conducteur saisit le pays de début et de fin du poste dans le tachygraphe (règlement (UE) nº 165/2014, art. 34).';
+      'Le conducteur saisit le pays de début et de fin du poste dans le tachygraphe.';
 
   @override
   String countryName(String code) {
@@ -1961,7 +1961,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Nous calculons la conduite, les pauses et le repos selon les règles UE 561/2006 et AETR et avertissons des limites à l’avance.';
+      'Nous calculons la conduite, les pauses et le repos selon les règles de l’UE et de l’AETR et avertissons des limites à l’avance.';
 
   @override
   String get onbStart => 'Commencer';
@@ -2060,7 +2060,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nous vous prévenons à l’avance de la pause et de la fin de journée. Une erreur ? L’heure peut être corrigée.';
 
   @override
-  String get guideRules => 'Règles UE 561/2006 et AETR';
+  String get guideRules => 'Règles de l’UE et de l’AETR';
 
   @override
   String get guideContinuous => 'Conduite sans pause';
@@ -2251,11 +2251,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Exception : transport sans paiement ni revenu, sans lien avec le travail.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Règlement 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>

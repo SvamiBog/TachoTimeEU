@@ -338,7 +338,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Щотижневий відпочинок треба почати не пізніше ніж через 144 год (6 діб) після кінця попереднього. Ст. 8(6) Регламенту 561/2006.';
+      'Щотижневий відпочинок треба почати не пізніше ніж через 144 год (6 діб) після кінця попереднього.';
 
   @override
   String get cardTitle => 'Зчитування картки';
@@ -361,7 +361,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'Картку потрібно зчитувати хоча б раз на 28 днів. Регламент (ЄС) 581/2010.';
+      'Картку потрібно зчитувати хоча б раз на 28 днів.';
 
   @override
   String get cardMarkToday => 'Зчитано сьогодні';
@@ -781,7 +781,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Відпочинок можна перервати до двох разів, загалом не довше 1 год (ст. 9). Поки пором іде, керування саме не ввімкнеться.';
+      'Відпочинок можна перервати до двох разів, загалом не довше 1 год. Поки пором іде, керування саме не ввімкнеться.';
 
   @override
   String get ferryOn => 'пором';
@@ -966,7 +966,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Країну початку та кінця зміни водій вводить у тахограф (Регламент (ЄС) 165/2014, ст. 34).';
+      'Країну початку та кінця зміни водій вводить у тахограф.';
 
   @override
   String countryName(String code) {
@@ -1967,7 +1967,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Рахуємо керування, перерви й відпочинок за правилами ЄС 561/2006 та ЄУТР і заздалегідь попереджаємо про ліміти.';
+      'Рахуємо керування, перерви й відпочинок за правилами ЄС та ЄУТР і заздалегідь попереджаємо про ліміти.';
 
   @override
   String get onbStart => 'Почати';
@@ -2065,7 +2065,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Ми заздалегідь попередимо про перерву й кінець дня. Помилилися — час можна виправити.';
 
   @override
-  String get guideRules => 'Правила ЄС 561/2006 і ЄУТР';
+  String get guideRules => 'Правила ЄС і ЄУТР';
 
   @override
   String get guideContinuous => 'Безперервне керування';
@@ -2257,11 +2257,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Виняток: перевезення без оплати й доходу, не пов’язане з роботою.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Регламент 561/2006, ст. $article';
-  }
 
   @override
   String get guideVanNotes =>

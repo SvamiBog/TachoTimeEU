@@ -340,7 +340,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Odpoczynek tygodniowy trzeba zacząć najpóźniej 144 h (6 dób) po końcu poprzedniego. Art. 8 ust. 6 rozporządzenia 561/2006.';
+      'Odpoczynek tygodniowy trzeba zacząć najpóźniej 144 h (6 dób) po końcu poprzedniego.';
 
   @override
   String get cardTitle => 'Odczyt karty';
@@ -363,7 +363,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'Kartę trzeba odczytywać co najmniej raz na 28 dni. Rozporządzenie (UE) nr 581/2010.';
+      'Kartę trzeba odczytywać co najmniej raz na 28 dni.';
 
   @override
   String get cardMarkToday => 'Odczytano dziś';
@@ -783,7 +783,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Odpoczynek można przerwać do dwóch razy, łącznie najwyżej na 1 h (art. 9). Gdy prom płynie, jazda sama się nie włączy.';
+      'Odpoczynek można przerwać do dwóch razy, łącznie najwyżej na 1 h. Gdy prom płynie, jazda sama się nie włączy.';
 
   @override
   String get ferryOn => 'prom';
@@ -969,7 +969,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Kraj początku i końca zmiany kierowca wprowadza do tachografu (rozporządzenie (UE) nr 165/2014, art. 34).';
+      'Kraj początku i końca zmiany kierowca wprowadza do tachografu.';
 
   @override
   String countryName(String code) {
@@ -1973,7 +1973,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Liczymy jazdę, przerwy i odpoczynek według przepisów UE 561/2006 i AETR i z wyprzedzeniem ostrzegamy o limitach.';
+      'Liczymy jazdę, przerwy i odpoczynek według przepisów UE i AETR i z wyprzedzeniem ostrzegamy o limitach.';
 
   @override
   String get onbStart => 'Zacznij';
@@ -2071,7 +2071,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Z wyprzedzeniem ostrzeżemy o przerwie i końcu dnia. Pomyłka? Czas można poprawić.';
 
   @override
-  String get guideRules => 'Przepisy UE 561/2006 i AETR';
+  String get guideRules => 'Przepisy UE i AETR';
 
   @override
   String get guideContinuous => 'Jazda bez przerwy';
@@ -2262,11 +2262,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Wyjątek: przewóz bez zapłaty i dochodu, niezwiązany z pracą.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Rozporządzenie 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>

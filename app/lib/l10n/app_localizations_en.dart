@@ -334,7 +334,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Start the weekly rest no later than 144 h (6 days) after the end of the last one. Art. 8(6) of Regulation 561/2006.';
+      'Start the weekly rest no later than 144 h (6 days) after the end of the last one.';
 
   @override
   String get cardTitle => 'Card download';
@@ -356,8 +356,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardSheetNever => 'No download marked yet.';
 
   @override
-  String get cardSheetRule =>
-      'Download the card at least every 28 days. Regulation (EU) No 581/2010.';
+  String get cardSheetRule => 'Download the card at least every 28 days.';
 
   @override
   String get cardMarkToday => 'Downloaded today';
@@ -765,7 +764,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Rest may be interrupted up to twice, for no more than 1 h in total (Art. 9). While the ferry is moving, driving will not switch on by itself.';
+      'Rest may be interrupted up to twice, for no more than 1 h in total. While the ferry is moving, driving will not switch on by itself.';
 
   @override
   String get ferryOn => 'ferry';
@@ -950,7 +949,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'The driver enters the country at the start and end of the shift in the tachograph (Regulation (EU) No 165/2014, Art. 34).';
+      'The driver enters the country at the start and end of the shift in the tachograph.';
 
   @override
   String countryName(String code) {
@@ -1947,7 +1946,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'We count driving, breaks and rest under the EU 561/2006 and AETR rules and warn about limits in advance.';
+      'We count driving, breaks and rest under EU and AETR rules and warn about limits in advance.';
 
   @override
   String get onbStart => 'Start';
@@ -2043,7 +2042,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'We warn you ahead of a break and the end of the day. Made a mistake? The time can be corrected.';
 
   @override
-  String get guideRules => 'EU 561/2006 and AETR rules';
+  String get guideRules => 'EU and AETR rules';
 
   @override
   String get guideContinuous => 'Driving without a break';
@@ -2234,11 +2233,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Exception: carriage without payment or income, not work-related.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Regulation 561/2006, Art. $article';
-  }
 
   @override
   String get guideVanNotes =>
