@@ -2891,16 +2891,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tachoFailScan => 'Пошук не запустився.';
 
   @override
-  String get tachoFailConnect =>
-      'Не вдалося підключитися. Підійдіть ближче до тахографа й спробуйте ще раз.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Це не тахограф Smart 2. Виберіть інший пристрій.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Тахограф не відповідає. Перевірте, що підключення підтверджено на тахографі й до нього не підключено інший телефон.';
+  String get tachoFailUnsupported => 'Цей пристрій не підтримується.';
 
   @override
   String get tachoFailLost => 'Зв’язок із тахографом обірвався.';
@@ -2917,10 +2908,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get tachoLogCopied =>
       'Журнал скопійовано — вставте його в повідомлення.';
-
-  @override
-  String get tachoFailRefused =>
-      'Тахограф не пускає телефон до даних. На стоянці перевірте в меню тахографа, що ввімкнено Bluetooth і передавання даних (ITS), закрийте інші застосунки для тахографа й спробуйте знову.';
 
   @override
   String get tachoFailPairing =>
@@ -3081,10 +3068,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'Тахографу потрібне оновлення ПЗ до $model: без нього зв’язок із застосунками може не працювати. Оновлення встановлюють у майстерні, зазвичай під час калібрування.';
+    return 'Потрібно оновити ПЗ тахографа до $model.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Тахограф не видно або він не відповідає? VDO DTCO 4.1 працює із застосунками лише після оновлення до 4.1a: його встановлюють у майстерні під час калібрування.';
 }

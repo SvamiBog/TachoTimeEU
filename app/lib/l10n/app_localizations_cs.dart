@@ -2889,16 +2889,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tachoFailScan => 'Hledání se nespustilo.';
 
   @override
-  String get tachoFailConnect =>
-      'Připojení se nezdařilo. Přibližte se k tachografu a zkuste to znovu.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Toto není tachograf Smart 2. Vyberte jiné zařízení.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Tachograf neodpovídá. Zkontrolujte, že je připojení na tachografu potvrzené a že k němu není připojený jiný telefon.';
+  String get tachoFailUnsupported => 'Toto zařízení není podporováno.';
 
   @override
   String get tachoFailLost => 'Spojení s tachografem se přerušilo.';
@@ -2914,10 +2905,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Protokol zkopírován — vložte ho do zprávy.';
-
-  @override
-  String get tachoFailRefused =>
-      'Tachograf nepouští telefon k datům. Při stání zkontrolujte v menu tachografu, že je zapnutý Bluetooth a přenos dat (ITS), zavřete jiné aplikace pro tachograf a zkuste to znovu.';
 
   @override
   String get tachoFailPairing =>
@@ -3078,10 +3065,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'Tachograf potřebuje aktualizaci softwaru na $model: bez ní nemusí spojení s aplikacemi fungovat. Aktualizaci nahraje servis, obvykle při kalibraci.';
+    return 'Software tachografu je třeba aktualizovat na $model.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Tachograf není vidět nebo neodpovídá? VDO DTCO 4.1 funguje s aplikacemi až po aktualizaci na 4.1a: nahraje ji servis při kalibraci.';
 }

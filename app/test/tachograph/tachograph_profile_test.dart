@@ -169,7 +169,7 @@ void main() {
       expect(vdo.needsUpdate('V04.01.40'), isFalse);
     });
 
-    test('версии нет или она в другом виде — не знаем, не пугаем', () {
+    test('версии нет или она в другом виде — не знаем, не отказываем', () {
       expect(vdo.needsUpdate(null), isNull);
       expect(vdo.needsUpdate('1619'), isNull);
       expect(vdo.needsUpdate('05.00.01'), isNull);

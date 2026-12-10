@@ -383,7 +383,7 @@ final _screens = <String, _Screen>{
     open: (tester, l) async {
       await _openTachograph(connect: true)(tester, l);
       await _tachographExchange(tester);
-      // Плашка — то, ради чего экран: без неё проверять нечего
+      // Ошибка — то, ради чего экран: без неё проверять нечего
       expect(find.text(l.tachoUpdateNeeded('DTCO 4.1a')), findsOneWidget);
     },
   ),
@@ -418,6 +418,7 @@ const _withoutNumbers = {
   'Тахограф · поиск',
   'Тахограф · ошибка',
   'Тахограф · Stoneridge не сопряжён',
+  'Тахограф · нужно обновление',
 };
 
 /// Экраны телефона, dp: основной таргет и небольшой Android.

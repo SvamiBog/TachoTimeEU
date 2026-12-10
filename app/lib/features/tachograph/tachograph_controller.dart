@@ -47,6 +47,10 @@ enum TachoProblem {
   /// Телефон ещё не сопряжён с тахографом: сначала сопряжение в настройках
   /// Bluetooth, подключение — потом.
   notBonded,
+
+  /// Тахограф сообщил версию ПО старше нужной: приложение с ним не работает,
+  /// нужно обновление (`TachographProfile.needsUpdate`).
+  outdated,
 }
 
 /// A state of the tachograph screen.
@@ -477,6 +481,13 @@ class TachographController extends Notifier<TachoState> {
       (reading) {
         got = true;
         if (!_current(attempt)) return;
+        // Старая версия ПО — не поддерживаем: ни данных, ни журнала. Версию
+        // не отдал — смотрим по связи: подключился и отвечает, значит Smart 2
+        final software = reading.softwareVersion;
+        if (_profile.needsUpdate(software) ?? false) {
+          _fail(attempt, device, TachoProblem.outdated, 'software $software');
+          return;
+        }
         state = TachoConnected(device, reading);
         unawaited(_syncJournal(reading));
       },

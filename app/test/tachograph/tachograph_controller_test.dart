@@ -494,6 +494,55 @@ void main() {
     );
   });
 
+  group('BT-35: только 4.1a и новее', () {
+    void startWith(String version) => start(
+      FakeTachographPlatform(
+        port: () => FakeTachographPort(
+          values: {
+            ...drivingValues(),
+            TachoDid.softwareVersion.id: version.codeUnits,
+          },
+        ),
+      ),
+    );
+
+    test('DTCO 4.1 без обновления — «нужно обновить», связь закрыта, '
+        'журнал и главную не трогаем', () async {
+      startWith('04.01.26');
+      await journal.switchMode(
+        DriverMode.rest,
+        at: DateTime.utc(2026, 9, 22, 8),
+      );
+      final before = await journal.periods();
+      await controller().connect(dtco);
+      await settle(const Duration(milliseconds: 300));
+      expect(
+        state(),
+        isA<TachoFailed>().having(
+          (s) => s.problem,
+          'problem',
+          TachoProblem.outdated,
+        ),
+      );
+      expect(platform.last!.closed, isTrue);
+      expect(await journal.periods(), before);
+      expect(container.read(tachographLinkProvider), isNull);
+      expect(
+        container.read(tachographLogProvider).lines,
+        contains(endsWith('failed: outdated (software 04.01.26)')),
+      );
+    });
+
+    test('4.1a — подключён, журнал по нему', () async {
+      startWith('04.01.40');
+      await controller().connect(dtco);
+      await settle(const Duration(milliseconds: 300));
+      final connected = state() as TachoConnected;
+      expect(connected.reading?.softwareVersion, '04.01.40');
+      expect(container.read(tachographLinkProvider), dtco);
+    });
+  });
+
   group('BT-36: к адаптерам не подключаемся', () {
     test('адаптер — только во «Всех устройствах»', () async {
       start(FakeTachographPlatform(devices: const [dtco, smartLink]));

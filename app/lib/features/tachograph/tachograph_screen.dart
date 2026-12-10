@@ -80,14 +80,7 @@ class TachographScreen extends ConsumerWidget {
         TachoNote(l.tachoCardKeep),
       ],
       TachoFailed(:final problem, :final device) => [
-        _Banner(
-          _problem(l, problem, pairingMaker(device, chosen)),
-          tone: Tone.violation,
-        ),
-        // Не тахограф или молчит — возможно, DTCO 4.1 без обновления
-        if (_maybeOutdated.contains(problem) &&
-            pairingMaker(device, chosen) != TachographMaker.stoneridge)
-          TachoNote(l.tachoUpdateHint),
+        _Banner(_problem(l, problem, device, chosen), tone: Tone.violation),
         if (!logVisible) const _ReportRow(),
       ],
     };
@@ -124,7 +117,7 @@ class TachographScreen extends ConsumerWidget {
             ? platform.openBluetoothSettings
             : null,
         retry: () => unawaited(
-          device != null && problem != TachoProblem.notTachograph
+          device != null && !_searchAgain.contains(problem)
               ? controller.connect(device)
               : controller.search(),
         ),
@@ -152,32 +145,38 @@ String _blocked(AppLocalizations l, BluetoothReadiness reason) =>
       BluetoothReadiness.ready || BluetoothReadiness.unknown => l.tachoFailScan,
     };
 
-/// Ошибки, при которых тахограф VDO может быть DTCO 4.1 без обновления до
-/// 4.1a: с ним приложения по Bluetooth не работают.
-const Set<TachoProblem> _maybeOutdated = {
-  TachoProblem.connect,
+/// После этих ошибок «Повторить» ищет заново: к тому же устройству
+/// подключаться незачем.
+const Set<TachoProblem> _searchAgain = {
   TachoProblem.notTachograph,
-  TachoProblem.noAnswer,
-  TachoProblem.refused,
+  TachoProblem.outdated,
 };
 
-/// Что случилось; как сопрячь — по руководству тахографа [maker].
+/// Что случилось. Не подключился, не ответил, не тахограф Smart 2 — одно
+/// «не поддерживается» (решение владельца 2026-12-10); как сопрячь — по
+/// руководству тахографа, узнанного по имени [device], иначе выбранного
+/// водителем [chosen].
 String _problem(
   AppLocalizations l,
   TachoProblem problem,
-  TachographMaker maker,
+  FoundDevice? device,
+  TachographMaker chosen,
 ) => switch (problem) {
   TachoProblem.scan => l.tachoFailScan,
-  TachoProblem.connect => l.tachoFailConnect,
-  TachoProblem.notTachograph => l.tachoFailNotTacho,
-  TachoProblem.noAnswer => l.tachoFailNoAnswer,
+  TachoProblem.connect ||
+  TachoProblem.notTachograph ||
+  TachoProblem.noAnswer ||
+  TachoProblem.refused => l.tachoFailUnsupported,
   TachoProblem.lost => l.tachoFailLost,
-  TachoProblem.refused => l.tachoFailRefused,
-  TachoProblem.pairing => switch (maker) {
+  TachoProblem.outdated => l.tachoUpdateNeeded(
+    (device == null ? null : TachographProfiles.forDevice(device).updateTo) ??
+        '',
+  ),
+  TachoProblem.pairing => switch (pairingMaker(device, chosen)) {
     TachographMaker.stoneridge => l.tachoSeFailPairing,
     TachographMaker.vdo || TachographMaker.unknown => l.tachoFailPairing,
   },
-  TachoProblem.notBonded => switch (maker) {
+  TachoProblem.notBonded => switch (pairingMaker(device, chosen)) {
     TachographMaker.stoneridge => l.tachoSeFailNotBonded,
     TachographMaker.vdo || TachographMaker.unknown => l.tachoFailNotBonded,
   },
@@ -222,10 +221,6 @@ class _Searching extends ConsumerWidget {
           ],
         ),
         TachoNote(l.tachoSearchHint),
-        // Не виден — возможно, DTCO 4.1 без обновления до 4.1a
-        if (ref.watch(tachographMakerChoiceProvider) !=
-            TachographMaker.stoneridge)
-          TachoNote(l.tachoUpdateHint),
       ],
     );
   }
@@ -241,8 +236,7 @@ class _Readings extends StatelessWidget {
   /// Строка «Сообщить о проблеме» под данными.
   final bool report;
 
-  /// Профиль тахографа: проверен ли он и ведёт ли журнал (BT-20), какое ПО
-  /// ему нужно (BT-35).
+  /// Профиль тахографа: проверен ли он и ведёт ли журнал (BT-20).
   final TachographProfile profile;
 
   @override
@@ -265,12 +259,9 @@ class _Readings extends StatelessWidget {
       (l.tachoWeekLeft, r.weekDrivingLeft),
     ];
     final software = r.softwareVersion;
-    final updateTo = profile.updateTo;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (updateTo != null && profile.needsUpdate(software) == true)
-          _Banner(l.tachoUpdateNeeded(updateTo)),
         if (r.consentMissing)
           _Banner(l.tachoNoConsent)
         else if (!r.hasDriverData)

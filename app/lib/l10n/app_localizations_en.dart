@@ -2863,16 +2863,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tachoFailScan => 'The search did not start.';
 
   @override
-  String get tachoFailConnect =>
-      'Could not connect. Move closer to the tachograph and try again.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'This is not a Smart 2 tachograph. Choose another device.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'The tachograph is not answering. Check that the connection is confirmed on the tachograph and no other phone is connected to it.';
+  String get tachoFailUnsupported => 'This device is not supported.';
 
   @override
   String get tachoFailLost => 'The connection to the tachograph was lost.';
@@ -2889,10 +2880,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Log copied — paste it into a message.';
-
-  @override
-  String get tachoFailRefused =>
-      'The tachograph won’t let the phone read its data. When parked, check in the tachograph menu that Bluetooth and data sharing (ITS) are on, close other tachograph apps and try again.';
 
   @override
   String get tachoFailPairing =>
@@ -3053,10 +3040,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'The tachograph needs a software update to $model: without it, the link with apps may not work. Workshops install it, usually at calibration.';
+    return 'The tachograph software needs updating to $model.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Tachograph not visible or not answering? A VDO DTCO 4.1 works with apps only after the update to 4.1a: workshops install it at calibration.';
 }

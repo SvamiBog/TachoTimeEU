@@ -731,15 +731,12 @@
   "tachoUnsupported": "Este teléfono no admite Bluetooth LE: no puede conectarse al tacógrafo.",
   "tachoRetry": "Reintentar",
   "tachoFailScan": "La búsqueda no se ha iniciado.",
-  "tachoFailConnect": "No se pudo conectar. Acérquese al tacógrafo e inténtelo de nuevo.",
-  "tachoFailNotTacho": "No es un tacógrafo Smart 2. Elija otro dispositivo.",
-  "tachoFailNoAnswer": "El tacógrafo no responde. Compruebe que la conexión está confirmada en el tacógrafo y que no hay otro teléfono conectado.",
+  "tachoFailUnsupported": "Este dispositivo no es compatible.",
   "tachoFailLost": "Se ha perdido la conexión con el tacógrafo.",
   "tachoLogTitle": "Registro de intercambio · versión de desarrollo",
   "tachoLogEmpty": "Vacío por ahora: inicie la búsqueda del tacógrafo.",
   "tachoLogCopy": "Copiar registro",
   "tachoLogCopied": "Registro copiado: péguelo en un mensaje.",
-  "tachoFailRefused": "El tacógrafo no deja que el teléfono lea los datos. Con el vehículo parado, compruebe en el menú del tacógrafo que el Bluetooth y la transmisión de datos (ITS) están activados, cierre otras apps de tacógrafo e inténtelo de nuevo.",
   "tachoFailPairing": "El emparejamiento no terminó. Elimine el tacógrafo en los ajustes de Bluetooth del teléfono, vuelva a abrir Bluetooth → emparejamiento en el tacógrafo y elíjalo en el teléfono. No lo repita enseguida: si falla, espere unos minutos.",
   "tachoStepConnect": "Cuando aparezca el símbolo de Bluetooth en la pantalla del tacógrafo, pulse el botón de abajo y elija el tacógrafo.",
   "tachoFailNotBonded": "El teléfono aún no está emparejado con el tacógrafo. En el tacógrafo, abra Bluetooth → emparejamiento; después elija el tacógrafo en los ajustes de Bluetooth del teléfono y confirme los 6 dígitos en ambos. Luego vuelva aquí.",
@@ -782,6 +779,5 @@
   "tachoSeFailPairing": "El emparejamiento no terminó. Elimine el tacógrafo en los ajustes de Bluetooth del teléfono y el teléfono de la lista de dispositivos del tacógrafo, y vuelva a emparejarlos. Tras cambiar la tarjeta de conductor, hay que emparejar de nuevo.",
   "tachoUnverified": "Este tacógrafo aún no se ha probado con TachoGo: mostramos sus datos, pero no llevamos el registro según ellos. Compare las cifras con la pantalla del tacógrafo y, si algo no cuadra, informe de un problema.",
   "tachoSoftware": "Versión de software",
-  "tachoUpdateNeeded": "El tacógrafo necesita una actualización de software a {model}: sin ella, la conexión con las aplicaciones puede no funcionar. La instala el taller, normalmente en la calibración.",
-  "tachoUpdateHint": "¿El tacógrafo no aparece o no responde? Un VDO DTCO 4.1 solo funciona con aplicaciones tras la actualización a 4.1a: la instala el taller en la calibración."
+  "tachoUpdateNeeded": "Hay que actualizar el software del tacógrafo a {model}."
 }

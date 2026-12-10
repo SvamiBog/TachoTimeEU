@@ -2877,16 +2877,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get tachoFailScan => 'Qidiruv boshlanmadi.';
 
   @override
-  String get tachoFailConnect =>
-      'Ulanib boʻlmadi. Taxografga yaqinroq keling va qayta urinib koʻring.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Bu Smart 2 taxografi emas. Boshqa qurilmani tanlang.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Taxograf javob bermayapti. Ulanish taxografda tasdiqlanganini va unga boshqa telefon ulanmaganini tekshiring.';
+  String get tachoFailUnsupported => 'Bu qurilma qoʻllab-quvvatlanmaydi.';
 
   @override
   String get tachoFailLost => 'Taxograf bilan aloqa uzildi.';
@@ -2902,10 +2893,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Jurnal nusxalandi — uni xabarga qoʻying.';
-
-  @override
-  String get tachoFailRefused =>
-      'Taxograf telefonni maʼlumotlarga kiritmayapti. Toʻxtaganda taxograf menyusida Bluetooth va maʼlumot uzatish (ITS) yoqilganini tekshiring, taxograf uchun boshqa ilovalarni yoping va qayta urinib koʻring.';
 
   @override
   String get tachoFailPairing =>
@@ -3066,10 +3053,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'Taxografga dasturni $model gacha yangilash kerak: busiz ilovalar bilan aloqa ishlamasligi mumkin. Yangilanish ustaxonada, odatda kalibrlashda oʻrnatiladi.';
+    return 'Taxograf dasturini $model gacha yangilash kerak.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Taxograf koʻrinmayaptimi yoki javob bermayaptimi? VDO DTCO 4.1 ilovalar bilan faqat 4.1a gacha yangilangandan keyin ishlaydi: uni ustaxonada kalibrlashda oʻrnatishadi.';
 }

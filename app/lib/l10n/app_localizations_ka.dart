@@ -2863,16 +2863,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get tachoFailScan => 'ძებნა ვერ დაიწყო.';
 
   @override
-  String get tachoFailConnect =>
-      'დაკავშირება ვერ მოხერხდა. მიუახლოვდით ტაქოგრაფს და სცადეთ ხელახლა.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'ეს არ არის Smart 2 ტაქოგრაფი. აირჩიეთ სხვა მოწყობილობა.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'ტაქოგრაფი არ პასუხობს. შეამოწმეთ, რომ დაკავშირება ტაქოგრაფზე დადასტურებულია და მას სხვა ტელეფონი არ უკავშირდება.';
+  String get tachoFailUnsupported => 'ეს მოწყობილობა არ არის მხარდაჭერილი.';
 
   @override
   String get tachoFailLost => 'ტაქოგრაფთან კავშირი გაწყდა.';
@@ -2888,10 +2879,6 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'ჟურნალი დაკოპირდა — ჩასვით შეტყობინებაში.';
-
-  @override
-  String get tachoFailRefused =>
-      'ტაქოგრაფი ტელეფონს მონაცემებთან არ უშვებს. გაჩერებისას შეამოწმეთ ტაქოგრაფის მენიუში, რომ ჩართულია Bluetooth და მონაცემების გადაცემა (ITS), დახურეთ ტაქოგრაფის სხვა აპები და სცადეთ ხელახლა.';
 
   @override
   String get tachoFailPairing =>
@@ -3052,10 +3039,6 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'ტაქოგრაფს სჭირდება პროგრამის განახლება $model-მდე: მის გარეშე აპლიკაციებთან კავშირი შეიძლება არ იმუშაოს. განახლებას სახელოსნოში აყენებენ, ჩვეულებრივ კალიბრებისას.';
+    return 'ტაქოგრაფის პროგრამა უნდა განახლდეს $model-მდე.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'ტაქოგრაფი არ ჩანს ან არ პასუხობს? VDO DTCO 4.1 აპლიკაციებთან მხოლოდ 4.1a-მდე განახლების შემდეგ მუშაობს: მას სახელოსნოში კალიბრებისას აყენებენ.';
 }

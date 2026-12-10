@@ -2897,16 +2897,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tachoFailScan => 'Nie udało się rozpocząć wyszukiwania.';
 
   @override
-  String get tachoFailConnect =>
-      'Nie udało się połączyć. Podejdź bliżej tachografu i spróbuj ponownie.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'To nie jest tachograf Smart 2. Wybierz inne urządzenie.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Tachograf nie odpowiada. Sprawdź, czy połączenie jest potwierdzone na tachografie i czy nie jest z nim połączony inny telefon.';
+  String get tachoFailUnsupported => 'To urządzenie nie jest obsługiwane.';
 
   @override
   String get tachoFailLost => 'Połączenie z tachografem zostało przerwane.';
@@ -2923,10 +2914,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Dziennik skopiowany — wklej go do wiadomości.';
-
-  @override
-  String get tachoFailRefused =>
-      'Tachograf nie dopuszcza telefonu do danych. Na postoju sprawdź w menu tachografu, czy włączone są Bluetooth i przesyłanie danych (ITS), zamknij inne aplikacje do tachografu i spróbuj ponownie.';
 
   @override
   String get tachoFailPairing =>
@@ -3087,10 +3074,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'Tachograf potrzebuje aktualizacji oprogramowania do $model: bez niej połączenie z aplikacjami może nie działać. Aktualizację instaluje warsztat, zwykle przy kalibracji.';
+    return 'Trzeba zaktualizować oprogramowanie tachografu do $model.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Tachografu nie widać albo nie odpowiada? VDO DTCO 4.1 działa z aplikacjami dopiero po aktualizacji do 4.1a: instaluje ją warsztat przy kalibracji.';
 }

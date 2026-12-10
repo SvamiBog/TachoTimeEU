@@ -108,7 +108,8 @@ class TachographProfile {
   final Duration cardBusyMargin;
 
   /// Наименьшая версия ПО, с которой тахограф работает с приложениями;
-  /// null — не знаем.
+  /// null — не знаем. Ниже — «нужно обновить», и приложение с ним не
+  /// работает (решение владельца 2026-12-10: только 4.1a и новее).
   final List<int>? minSoftware;
 
   /// До чего обновить — для водителя: «DTCO 4.1a».
@@ -122,7 +123,7 @@ class TachographProfile {
     final parts = [
       for (final m in RegExp(r'\d+').allMatches(version)) int.parse(m[0]!),
     ];
-    // Другой вид или другая линейка — не сравниваем, чтобы не напугать зря
+    // Другой вид или другая линейка — не сравниваем, чтобы не отказать зря
     if (parts.length != min.length || parts.first != min.first) return null;
     for (var i = 0; i < min.length; i++) {
       if (parts[i] != min[i]) return parts[i] < min[i];

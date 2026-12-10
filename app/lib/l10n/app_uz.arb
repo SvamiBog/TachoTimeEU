@@ -731,15 +731,12 @@
   "tachoUnsupported": "Bu telefon Bluetooth LE ni qoʻllamaydi: taxografga ulanib boʻlmaydi.",
   "tachoRetry": "Qayta urinish",
   "tachoFailScan": "Qidiruv boshlanmadi.",
-  "tachoFailConnect": "Ulanib boʻlmadi. Taxografga yaqinroq keling va qayta urinib koʻring.",
-  "tachoFailNotTacho": "Bu Smart 2 taxografi emas. Boshqa qurilmani tanlang.",
-  "tachoFailNoAnswer": "Taxograf javob bermayapti. Ulanish taxografda tasdiqlanganini va unga boshqa telefon ulanmaganini tekshiring.",
+  "tachoFailUnsupported": "Bu qurilma qoʻllab-quvvatlanmaydi.",
   "tachoFailLost": "Taxograf bilan aloqa uzildi.",
   "tachoLogTitle": "Almashinuv jurnali · dasturchi versiyasi",
   "tachoLogEmpty": "Hozircha boʻsh: taxografni qidirishni boshlang.",
   "tachoLogCopy": "Jurnalni nusxalash",
   "tachoLogCopied": "Jurnal nusxalandi — uni xabarga qoʻying.",
-  "tachoFailRefused": "Taxograf telefonni maʼlumotlarga kiritmayapti. Toʻxtaganda taxograf menyusida Bluetooth va maʼlumot uzatish (ITS) yoqilganini tekshiring, taxograf uchun boshqa ilovalarni yoping va qayta urinib koʻring.",
   "tachoFailPairing": "Juftlash tugamadi. Telefonning Bluetooth sozlamalarida taxografni oʻchiring, taxografda yana Bluetooth → juftlash boʻlimini oching va telefonda taxografni tanlang. Ketma-ket takrorlamang: chiqmasa, bir necha daqiqa kuting.",
   "tachoStepConnect": "Taxograf ekranida Bluetooth belgisi paydo boʻlgach, quyidagi tugmani bosing va taxografni tanlang.",
   "tachoFailNotBonded": "Telefon hali taxograf bilan juftlanmagan. Taxografda Bluetooth → juftlash boʻlimini oching, soʻng telefonning Bluetooth sozlamalarida taxografni tanlang va 6 ta raqamni ikkalasida ham tasdiqlang. Keyin bu yerga qayting.",
@@ -782,6 +779,5 @@
   "tachoSeFailPairing": "Juftlash tugamadi. Telefonning Bluetooth sozlamalarida taxografni, taxografning qurilmalar roʻyxatida esa telefonni oʻchiring va qaytadan juftlang. Haydovchi kartasi almashtirilgach, qaytadan juftlash kerak.",
   "tachoUnverified": "Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering.",
   "tachoSoftware": "Dastur versiyasi",
-  "tachoUpdateNeeded": "Taxografga dasturni {model} gacha yangilash kerak: busiz ilovalar bilan aloqa ishlamasligi mumkin. Yangilanish ustaxonada, odatda kalibrlashda oʻrnatiladi.",
-  "tachoUpdateHint": "Taxograf koʻrinmayaptimi yoki javob bermayaptimi? VDO DTCO 4.1 ilovalar bilan faqat 4.1a gacha yangilangandan keyin ishlaydi: uni ustaxonada kalibrlashda oʻrnatishadi."
+  "tachoUpdateNeeded": "Taxograf dasturini {model} gacha yangilash kerak."
 }

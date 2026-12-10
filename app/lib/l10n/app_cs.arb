@@ -731,15 +731,12 @@
   "tachoUnsupported": "Tento telefon nepodporuje Bluetooth LE: k tachografu se nepřipojí.",
   "tachoRetry": "Zkusit znovu",
   "tachoFailScan": "Hledání se nespustilo.",
-  "tachoFailConnect": "Připojení se nezdařilo. Přibližte se k tachografu a zkuste to znovu.",
-  "tachoFailNotTacho": "Toto není tachograf Smart 2. Vyberte jiné zařízení.",
-  "tachoFailNoAnswer": "Tachograf neodpovídá. Zkontrolujte, že je připojení na tachografu potvrzené a že k němu není připojený jiný telefon.",
+  "tachoFailUnsupported": "Toto zařízení není podporováno.",
   "tachoFailLost": "Spojení s tachografem se přerušilo.",
   "tachoLogTitle": "Protokol výměny · vývojářská verze",
   "tachoLogEmpty": "Zatím prázdné: spusťte hledání tachografu.",
   "tachoLogCopy": "Kopírovat protokol",
   "tachoLogCopied": "Protokol zkopírován — vložte ho do zprávy.",
-  "tachoFailRefused": "Tachograf nepouští telefon k datům. Při stání zkontrolujte v menu tachografu, že je zapnutý Bluetooth a přenos dat (ITS), zavřete jiné aplikace pro tachograf a zkuste to znovu.",
   "tachoFailPairing": "Párování se nedokončilo. V nastavení Bluetooth telefonu odeberte tachograf, na tachografu znovu otevřete Bluetooth → párování a vyberte tachograf v telefonu. Nezkoušejte to hned znovu: když to nevyjde, počkejte pár minut.",
   "tachoStepConnect": "Až se na displeji tachografu objeví symbol Bluetooth, klepněte na tlačítko níže a vyberte tachograf.",
   "tachoFailNotBonded": "Telefon zatím není spárovaný s tachografem. Na tachografu otevřete Bluetooth → párování, pak v nastavení Bluetooth telefonu vyberte tachograf a potvrďte 6 číslic na obou. Potom se sem vraťte.",
@@ -782,6 +779,5 @@
   "tachoSeFailPairing": "Párování se nedokončilo. Odeberte tachograf v nastavení Bluetooth telefonu a telefon ze seznamu zařízení tachografu a spárujte je znovu. Po výměně karty řidiče je třeba párovat znovu.",
   "tachoUnverified": "Tento tachograf zatím není s TachoGo vyzkoušený: data ukážeme, ale deník podle nich vést nebudeme. Porovnejte čísla s displejem tachografu, a pokud něco nesedí, nahlaste problém.",
   "tachoSoftware": "Verze softwaru",
-  "tachoUpdateNeeded": "Tachograf potřebuje aktualizaci softwaru na {model}: bez ní nemusí spojení s aplikacemi fungovat. Aktualizaci nahraje servis, obvykle při kalibraci.",
-  "tachoUpdateHint": "Tachograf není vidět nebo neodpovídá? VDO DTCO 4.1 funguje s aplikacemi až po aktualizaci na 4.1a: nahraje ji servis při kalibraci."
+  "tachoUpdateNeeded": "Software tachografu je třeba aktualizovat na {model}."
 }

@@ -731,15 +731,12 @@
   "tachoUnsupported": "Acest telefon nu suportă Bluetooth LE: conectarea la tahograf nu este posibilă.",
   "tachoRetry": "Încearcă din nou",
   "tachoFailScan": "Căutarea nu a pornit.",
-  "tachoFailConnect": "Conectarea nu a reușit. Apropiați-vă de tahograf și încercați din nou.",
-  "tachoFailNotTacho": "Acesta nu este un tahograf Smart 2. Alegeți alt dispozitiv.",
-  "tachoFailNoAnswer": "Tahograful nu răspunde. Verificați că ați confirmat conectarea pe tahograf și că nu e conectat alt telefon.",
+  "tachoFailUnsupported": "Acest dispozitiv nu este acceptat.",
   "tachoFailLost": "Legătura cu tahograful s-a întrerupt.",
   "tachoLogTitle": "Jurnal de schimb · versiune de dezvoltare",
   "tachoLogEmpty": "Deocamdată e gol: porniți căutarea tahografului.",
   "tachoLogCopy": "Copiați jurnalul",
   "tachoLogCopied": "Jurnalul a fost copiat — lipiți-l într-un mesaj.",
-  "tachoFailRefused": "Tahograful nu lasă telefonul să citească datele. În parcare, verificați în meniul tahografului că sunt activate Bluetooth și transmiterea datelor (ITS), închideți alte aplicații pentru tahograf și încercați din nou.",
   "tachoFailPairing": "Asocierea nu s-a încheiat. În setările Bluetooth ale telefonului ștergeți tahograful, pe tahograf deschideți din nou Bluetooth → asociere și alegeți tahograful pe telefon. Nu repetați imediat: dacă nu merge, așteptați câteva minute.",
   "tachoStepConnect": "Când pe ecranul tahografului apare simbolul Bluetooth, apăsați butonul de mai jos și alegeți tahograful.",
   "tachoFailNotBonded": "Telefonul nu este încă asociat cu tahograful. Pe tahograf deschideți Bluetooth → asociere, apoi în setările Bluetooth ale telefonului alegeți tahograful și confirmați cele 6 cifre pe ambele. După aceea reveniți aici.",
@@ -782,6 +779,5 @@
   "tachoSeFailPairing": "Asocierea nu s-a încheiat. Ștergeți tahograful din setările Bluetooth ale telefonului și telefonul din lista de dispozitive a tahografului, apoi asociați-le din nou. După schimbarea cardului de șofer, asocierea trebuie refăcută.",
   "tachoUnverified": "Acest tahograf nu a fost încă verificat cu TachoGo: vă arătăm datele, dar nu ținem jurnalul după ele. Comparați cifrele cu ecranul tahografului; dacă ceva nu e în regulă, raportați problema.",
   "tachoSoftware": "Versiune software",
-  "tachoUpdateNeeded": "Tahograful are nevoie de actualizarea software-ului la {model}: fără ea, legătura cu aplicațiile poate să nu funcționeze. Actualizarea se face în atelier, de obicei la calibrare.",
-  "tachoUpdateHint": "Tahograful nu apare sau nu răspunde? VDO DTCO 4.1 funcționează cu aplicațiile doar după actualizarea la 4.1a: o face atelierul la calibrare."
+  "tachoUpdateNeeded": "Software-ul tahografului trebuie actualizat la {model}."
 }

@@ -731,15 +731,12 @@
   "tachoUnsupported": "Deze telefoon ondersteunt geen Bluetooth LE: verbinden met de tachograaf lukt niet.",
   "tachoRetry": "Opnieuw proberen",
   "tachoFailScan": "Het zoeken is niet gestart.",
-  "tachoFailConnect": "Verbinden mislukt. Ga dichter bij de tachograaf staan en probeer het opnieuw.",
-  "tachoFailNotTacho": "Dit is geen Smart 2-tachograaf. Kies een ander apparaat.",
-  "tachoFailNoAnswer": "De tachograaf reageert niet. Controleer of de verbinding op de tachograaf is bevestigd en of er geen andere telefoon mee verbonden is.",
+  "tachoFailUnsupported": "Dit apparaat wordt niet ondersteund.",
   "tachoFailLost": "De verbinding met de tachograaf is verbroken.",
   "tachoLogTitle": "Uitwisselingslog · ontwikkelaarsversie",
   "tachoLogEmpty": "Nog leeg: begin met zoeken naar de tachograaf.",
   "tachoLogCopy": "Log kopiëren",
   "tachoLogCopied": "Log gekopieerd — plak het in een bericht.",
-  "tachoFailRefused": "De tachograaf geeft de telefoon geen toegang tot de gegevens. Controleer bij stilstand in het menu van de tachograaf of Bluetooth en het delen van gegevens (ITS) aan staan, sluit andere tachograaf-apps en probeer het opnieuw.",
   "tachoFailPairing": "Het koppelen is niet afgerond. Verwijder de tachograaf in de Bluetooth-instellingen van de telefoon, open op de tachograaf opnieuw Bluetooth → koppelen en kies hem op de telefoon. Probeer het niet meteen opnieuw: lukt het niet, wacht dan een paar minuten.",
   "tachoStepConnect": "Zodra het Bluetooth-symbool op het scherm van de tachograaf verschijnt, tik op de knop hieronder en kies de tachograaf.",
   "tachoFailNotBonded": "De telefoon is nog niet gekoppeld met de tachograaf. Open op de tachograaf Bluetooth → koppelen, kies daarna de tachograaf in de Bluetooth-instellingen van de telefoon en bevestig de 6 cijfers op beide. Kom dan hier terug.",
@@ -782,6 +779,5 @@
   "tachoSeFailPairing": "Het koppelen is niet gelukt. Verwijder de tachograaf in de Bluetooth-instellingen van de telefoon en de telefoon uit de apparatenlijst van de tachograaf, en koppel opnieuw. Na het wisselen van de bestuurderskaart moet je opnieuw koppelen.",
   "tachoUnverified": "Deze tachograaf is nog niet getest met TachoGo: we tonen de gegevens, maar houden het logboek er niet mee bij. Vergelijk de cijfers met het scherm van de tachograaf en meld een probleem als er iets niet klopt.",
   "tachoSoftware": "Softwareversie",
-  "tachoUpdateNeeded": "De tachograaf heeft een software-update naar {model} nodig: zonder werkt de verbinding met apps mogelijk niet. De werkplaats installeert die, meestal bij de kalibratie.",
-  "tachoUpdateHint": "Tachograaf niet zichtbaar of reageert hij niet? Een VDO DTCO 4.1 werkt pas met apps na de update naar 4.1a: de werkplaats installeert die bij de kalibratie."
+  "tachoUpdateNeeded": "De software van de tachograaf moet worden bijgewerkt naar {model}."
 }

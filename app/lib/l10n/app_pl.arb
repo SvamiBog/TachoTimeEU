@@ -731,15 +731,12 @@
   "tachoUnsupported": "Ten telefon nie obsługuje Bluetooth LE: połączenie z tachografem nie jest możliwe.",
   "tachoRetry": "Spróbuj ponownie",
   "tachoFailScan": "Nie udało się rozpocząć wyszukiwania.",
-  "tachoFailConnect": "Nie udało się połączyć. Podejdź bliżej tachografu i spróbuj ponownie.",
-  "tachoFailNotTacho": "To nie jest tachograf Smart 2. Wybierz inne urządzenie.",
-  "tachoFailNoAnswer": "Tachograf nie odpowiada. Sprawdź, czy połączenie jest potwierdzone na tachografie i czy nie jest z nim połączony inny telefon.",
+  "tachoFailUnsupported": "To urządzenie nie jest obsługiwane.",
   "tachoFailLost": "Połączenie z tachografem zostało przerwane.",
   "tachoLogTitle": "Dziennik wymiany · wersja deweloperska",
   "tachoLogEmpty": "Na razie pusto: rozpocznij wyszukiwanie tachografu.",
   "tachoLogCopy": "Kopiuj dziennik",
   "tachoLogCopied": "Dziennik skopiowany — wklej go do wiadomości.",
-  "tachoFailRefused": "Tachograf nie dopuszcza telefonu do danych. Na postoju sprawdź w menu tachografu, czy włączone są Bluetooth i przesyłanie danych (ITS), zamknij inne aplikacje do tachografu i spróbuj ponownie.",
   "tachoFailPairing": "Parowanie się nie zakończyło. W ustawieniach Bluetooth telefonu usuń tachograf, na tachografie ponownie otwórz Bluetooth → parowanie i wybierz tachograf na telefonie. Nie ponawiaj od razu: jeśli się nie uda, odczekaj kilka minut.",
   "tachoStepConnect": "Gdy na ekranie tachografu pojawi się ikona Bluetooth, naciśnij przycisk poniżej i wybierz tachograf.",
   "tachoFailNotBonded": "Telefon nie jest jeszcze sparowany z tachografem. Na tachografie otwórz Bluetooth → parowanie, potem w ustawieniach Bluetooth telefonu wybierz tachograf i potwierdź 6 cyfr na obu. Następnie wróć tutaj.",
@@ -782,6 +779,5 @@
   "tachoSeFailPairing": "Parowanie się nie zakończyło. Usuń tachograf w ustawieniach Bluetooth telefonu, a telefon — z listy urządzeń tachografu, i sparuj je ponownie. Po zmianie karty kierowcy trzeba sparować jeszcze raz.",
   "tachoUnverified": "Ten tachograf nie został jeszcze sprawdzony z TachoGo: pokażemy dane, ale nie będziemy według nich prowadzić dziennika. Porównaj liczby z ekranem tachografu; jeśli coś się nie zgadza, zgłoś problem.",
   "tachoSoftware": "Wersja oprogramowania",
-  "tachoUpdateNeeded": "Tachograf potrzebuje aktualizacji oprogramowania do {model}: bez niej połączenie z aplikacjami może nie działać. Aktualizację instaluje warsztat, zwykle przy kalibracji.",
-  "tachoUpdateHint": "Tachografu nie widać albo nie odpowiada? VDO DTCO 4.1 działa z aplikacjami dopiero po aktualizacji do 4.1a: instaluje ją warsztat przy kalibracji."
+  "tachoUpdateNeeded": "Trzeba zaktualizować oprogramowanie tachografu do {model}."
 }

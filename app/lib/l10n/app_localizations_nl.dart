@@ -2875,16 +2875,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tachoFailScan => 'Het zoeken is niet gestart.';
 
   @override
-  String get tachoFailConnect =>
-      'Verbinden mislukt. Ga dichter bij de tachograaf staan en probeer het opnieuw.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Dit is geen Smart 2-tachograaf. Kies een ander apparaat.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'De tachograaf reageert niet. Controleer of de verbinding op de tachograaf is bevestigd en of er geen andere telefoon mee verbonden is.';
+  String get tachoFailUnsupported => 'Dit apparaat wordt niet ondersteund.';
 
   @override
   String get tachoFailLost => 'De verbinding met de tachograaf is verbroken.';
@@ -2900,10 +2891,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Log gekopieerd — plak het in een bericht.';
-
-  @override
-  String get tachoFailRefused =>
-      'De tachograaf geeft de telefoon geen toegang tot de gegevens. Controleer bij stilstand in het menu van de tachograaf of Bluetooth en het delen van gegevens (ITS) aan staan, sluit andere tachograaf-apps en probeer het opnieuw.';
 
   @override
   String get tachoFailPairing =>
@@ -3065,10 +3052,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'De tachograaf heeft een software-update naar $model nodig: zonder werkt de verbinding met apps mogelijk niet. De werkplaats installeert die, meestal bij de kalibratie.';
+    return 'De software van de tachograaf moet worden bijgewerkt naar $model.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Tachograaf niet zichtbaar of reageert hij niet? Een VDO DTCO 4.1 werkt pas met apps na de update naar 4.1a: de werkplaats installeert die bij de kalibratie.';
 }

@@ -2887,16 +2887,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tachoFailScan => 'Căutarea nu a pornit.';
 
   @override
-  String get tachoFailConnect =>
-      'Conectarea nu a reușit. Apropiați-vă de tahograf și încercați din nou.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Acesta nu este un tahograf Smart 2. Alegeți alt dispozitiv.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Tahograful nu răspunde. Verificați că ați confirmat conectarea pe tahograf și că nu e conectat alt telefon.';
+  String get tachoFailUnsupported => 'Acest dispozitiv nu este acceptat.';
 
   @override
   String get tachoFailLost => 'Legătura cu tahograful s-a întrerupt.';
@@ -2914,10 +2905,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get tachoLogCopied =>
       'Jurnalul a fost copiat — lipiți-l într-un mesaj.';
-
-  @override
-  String get tachoFailRefused =>
-      'Tahograful nu lasă telefonul să citească datele. În parcare, verificați în meniul tahografului că sunt activate Bluetooth și transmiterea datelor (ITS), închideți alte aplicații pentru tahograf și încercați din nou.';
 
   @override
   String get tachoFailPairing =>
@@ -3078,10 +3065,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'Tahograful are nevoie de actualizarea software-ului la $model: fără ea, legătura cu aplicațiile poate să nu funcționeze. Actualizarea se face în atelier, de obicei la calibrare.';
+    return 'Software-ul tahografului trebuie actualizat la $model.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Tahograful nu apare sau nu răspunde? VDO DTCO 4.1 funcționează cu aplicațiile doar după actualizarea la 4.1a: o face atelierul la calibrare.';
 }

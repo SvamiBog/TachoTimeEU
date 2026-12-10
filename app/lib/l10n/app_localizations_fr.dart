@@ -2889,16 +2889,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tachoFailScan => 'La recherche n’a pas démarré.';
 
   @override
-  String get tachoFailConnect =>
-      'Connexion impossible. Rapprochez-vous du tachygraphe et réessayez.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Ce n’est pas un tachygraphe Smart 2. Choisissez un autre appareil.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Le tachygraphe ne répond pas. Vérifiez que la connexion est confirmée sur le tachygraphe et qu’aucun autre téléphone n’y est connecté.';
+  String get tachoFailUnsupported => 'Cet appareil n’est pas pris en charge.';
 
   @override
   String get tachoFailLost => 'La connexion au tachygraphe a été perdue.';
@@ -2915,10 +2906,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Journal copié — collez-le dans un message.';
-
-  @override
-  String get tachoFailRefused =>
-      'Le tachygraphe refuse au téléphone l’accès aux données. À l’arrêt, vérifiez dans le menu du tachygraphe que le Bluetooth et la transmission des données (ITS) sont activés, fermez les autres applications de tachygraphe et réessayez.';
 
   @override
   String get tachoFailPairing =>
@@ -3082,10 +3069,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'Le tachygraphe a besoin d’une mise à jour logicielle vers $model : sans elle, la liaison avec les applications peut ne pas fonctionner. L’atelier l’installe, en général lors de l’étalonnage.';
+    return 'Le logiciel du tachygraphe doit être mis à jour vers $model.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Le tachygraphe n’apparaît pas ou ne répond pas ? Un VDO DTCO 4.1 ne fonctionne avec les applications qu’après la mise à jour vers 4.1a : l’atelier l’installe lors de l’étalonnage.';
 }

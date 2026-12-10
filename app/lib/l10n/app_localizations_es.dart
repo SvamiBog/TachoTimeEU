@@ -2882,16 +2882,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tachoFailScan => 'La búsqueda no se ha iniciado.';
 
   @override
-  String get tachoFailConnect =>
-      'No se pudo conectar. Acérquese al tacógrafo e inténtelo de nuevo.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'No es un tacógrafo Smart 2. Elija otro dispositivo.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'El tacógrafo no responde. Compruebe que la conexión está confirmada en el tacógrafo y que no hay otro teléfono conectado.';
+  String get tachoFailUnsupported => 'Este dispositivo no es compatible.';
 
   @override
   String get tachoFailLost => 'Se ha perdido la conexión con el tacógrafo.';
@@ -2908,10 +2899,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Registro copiado: péguelo en un mensaje.';
-
-  @override
-  String get tachoFailRefused =>
-      'El tacógrafo no deja que el teléfono lea los datos. Con el vehículo parado, compruebe en el menú del tacógrafo que el Bluetooth y la transmisión de datos (ITS) están activados, cierre otras apps de tacógrafo e inténtelo de nuevo.';
 
   @override
   String get tachoFailPairing =>
@@ -3074,10 +3061,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'El tacógrafo necesita una actualización de software a $model: sin ella, la conexión con las aplicaciones puede no funcionar. La instala el taller, normalmente en la calibración.';
+    return 'Hay que actualizar el software del tacógrafo a $model.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      '¿El tacógrafo no aparece o no responde? Un VDO DTCO 4.1 solo funciona con aplicaciones tras la actualización a 4.1a: la instala el taller en la calibración.';
 }

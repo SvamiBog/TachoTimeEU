@@ -144,7 +144,8 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('ошибка: «не тахограф», снова — новый поиск', (tester) async {
+    testWidgets('ошибка: «не тахограф» — «не поддерживается», снова — новый '
+        'поиск', (tester) async {
       await pump(
         tester,
         FakeTachographPlatform(failure: ConnectFailure.notTachograph),
@@ -153,7 +154,7 @@ void main() {
       await exchange(tester);
       await tester.tap(find.text('DTCO 4.1a'));
       await exchange(tester);
-      expect(find.textContaining('Это не тахограф Smart 2'), findsOneWidget);
+      expect(find.text('Это устройство не поддерживается.'), findsOneWidget);
       expect(find.text('Сообщить о проблеме'), findsOneWidget);
       await tester.tap(find.text('Попробовать снова'));
       await exchange(tester);
@@ -162,8 +163,8 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('BT-13: тахограф отклоняет запись — «не пускает телефон», '
-        'что проверить', (tester) async {
+    testWidgets('BT-13, BT-35: тахограф отклоняет запись — «не '
+        'поддерживается», можно повторить', (tester) async {
       await pump(
         tester,
         FakeTachographPlatform(
@@ -176,10 +177,7 @@ void main() {
       await tester.tap(find.text('DTCO 4.1a'));
       await exchange(tester);
       await exchange(tester);
-      expect(
-        find.textContaining('Тахограф не пускает телефон к данным'),
-        findsOneWidget,
-      );
+      expect(find.text('Это устройство не поддерживается.'), findsOneWidget);
       expect(find.text('Попробовать снова'), findsOneWidget);
       await unmount(tester);
     });
@@ -300,57 +298,76 @@ void main() {
     });
   });
 
-  group('BT-35: обновление ПО тахографа', () {
-    Future<void> connectWith(WidgetTester tester, String version) async {
-      await pump(
-        tester,
-        FakeTachographPlatform(
-          port: () => FakeTachographPort(
-            values: {
-              ...drivingValues(),
+  group('BT-35: только 4.1a и новее', () {
+    Future<FakeTachographPlatform> connectWith(
+      WidgetTester tester,
+      String? version,
+    ) async {
+      final platform = FakeTachographPlatform(
+        port: () => FakeTachographPort(
+          values: {
+            ...drivingValues(),
+            if (version != null)
               TachoDid.softwareVersion.id: ascii.encode(version),
-            },
-          ),
+          },
         ),
       );
+      await pump(tester, platform);
       await tester.tap(find.text('Найти тахограф'));
       await exchange(tester);
       await tester.tap(find.text('DTCO 4.1a'));
       await exchange(tester);
       await exchange(tester);
+      return platform;
     }
 
-    testWidgets('DTCO 4.1 без обновления — плашка «нужно обновление» и '
-        'версия ПО', (tester) async {
-      await connectWith(tester, '04.01.26');
+    testWidgets('DTCO 4.1 без обновления — «нужно обновить ПО до DTCO '
+        '4.1a», данных нет, снова — новый поиск', (tester) async {
+      final platform = await connectWith(tester, '04.01.26');
       expect(
-        find.textContaining('нужно обновление ПО до DTCO 4.1a'),
+        find.text('Нужно обновить ПО тахографа до DTCO 4.1a.'),
         findsOneWidget,
       );
-      expect(find.text('Версия ПО'), findsOneWidget);
-      expect(find.text('04.01.26'), findsOneWidget);
+      expect(find.text('Версия ПО'), findsNothing);
+      expect(find.text('Второй водитель'), findsNothing);
+      await tester.tap(find.text('Попробовать снова'));
+      await exchange(tester);
+      expect(platform.scans, 2);
       await unmount(tester);
     });
 
-    testWidgets('4.1a — версия есть, плашки нет', (tester) async {
+    testWidgets('4.1a — данные и версия ПО', (tester) async {
       await connectWith(tester, '04.01.40');
+      expect(find.text('Второй водитель'), findsOneWidget);
+      expect(find.text('Версия ПО'), findsOneWidget);
       expect(find.text('04.01.40'), findsOneWidget);
-      expect(find.textContaining('нужно обновление'), findsNothing);
+      expect(find.textContaining('обновить'), findsNothing);
       await unmount(tester);
     });
 
-    testWidgets('поиск и «не тахограф» — подсказка про DTCO 4.1; у '
-        'Stoneridge её нет', (tester) async {
+    testWidgets('подключился, а версию не отдал — данные как раньше, без '
+        'строки версии', (tester) async {
+      await connectWith(tester, null);
+      expect(find.text('Второй водитель'), findsOneWidget);
+      expect(find.text('Версия ПО'), findsNothing);
+      expect(find.textContaining('обновить'), findsNothing);
+      expect(find.textContaining('не поддерживается'), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('не подключился — «не поддерживается», без подсказок про '
+        'обновление и при поиске', (tester) async {
       await pump(
         tester,
-        FakeTachographPlatform(failure: ConnectFailure.notTachograph),
+        FakeTachographPlatform(failure: ConnectFailure.refused),
       );
       await tester.tap(find.text('Найти тахограф'));
       await exchange(tester);
-      expect(find.textContaining('VDO DTCO 4.1 работает'), findsOneWidget);
+      expect(find.textContaining('обнов'), findsNothing);
       await tester.tap(find.text('DTCO 4.1a'));
       await exchange(tester);
-      expect(find.textContaining('VDO DTCO 4.1 работает'), findsOneWidget);
+      expect(find.text('Это устройство не поддерживается.'), findsOneWidget);
+      expect(find.textContaining('обнов'), findsNothing);
       await unmount(tester);
     });
   });
@@ -492,7 +509,7 @@ void main() {
       await exchange(tester);
       await tester.tap(find.text('DTCO 4.1a'));
       await exchange(tester);
-      expect(find.textContaining('Это не тахограф Smart 2'), findsOneWidget);
+      expect(find.text('Это устройство не поддерживается.'), findsOneWidget);
       expect(find.text('Сообщить о проблеме'), findsOneWidget);
       expect(find.textContaining('failed: notTachograph'), findsOneWidget);
       await unmount(tester);

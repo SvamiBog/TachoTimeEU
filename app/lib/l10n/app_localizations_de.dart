@@ -2891,16 +2891,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tachoFailScan => 'Die Suche ist nicht gestartet.';
 
   @override
-  String get tachoFailConnect =>
-      'Verbindung fehlgeschlagen. Gehen Sie näher an den Fahrtenschreiber und versuchen Sie es erneut.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Das ist kein Smart-2-Fahrtenschreiber. Wählen Sie ein anderes Gerät.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Der Fahrtenschreiber antwortet nicht. Prüfen Sie, dass die Verbindung am Fahrtenschreiber bestätigt ist und kein anderes Telefon verbunden ist.';
+  String get tachoFailUnsupported => 'Dieses Gerät wird nicht unterstützt.';
 
   @override
   String get tachoFailLost =>
@@ -2919,10 +2910,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tachoLogCopied =>
       'Protokoll kopiert — fügen Sie es in eine Nachricht ein.';
-
-  @override
-  String get tachoFailRefused =>
-      'Der Fahrtenschreiber lässt das Telefon nicht an die Daten. Prüfen Sie im Stand im Menü des Fahrtenschreibers, ob Bluetooth und die Datenübertragung (ITS) eingeschaltet sind, schließen Sie andere Fahrtenschreiber-Apps und versuchen Sie es erneut.';
 
   @override
   String get tachoFailPairing =>
@@ -3086,10 +3073,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String tachoUpdateNeeded(String model) {
-    return 'Der Fahrtenschreiber braucht ein Software-Update auf $model: Ohne es funktioniert die Verbindung mit Apps womöglich nicht. Die Werkstatt spielt es ein, meist bei der Kalibrierung.';
+    return 'Die Software des Fahrtenschreibers muss auf $model aktualisiert werden.';
   }
-
-  @override
-  String get tachoUpdateHint =>
-      'Fahrtenschreiber nicht sichtbar oder antwortet nicht? Ein VDO DTCO 4.1 arbeitet erst nach dem Update auf 4.1a mit Apps: Die Werkstatt spielt es bei der Kalibrierung ein.';
 }
