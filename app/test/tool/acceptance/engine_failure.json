@@ -1,0 +1,20 @@
+{"protocolVersion":"0.1.2","runnerVersion":"1.34.0","pid":1234,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"test/fail_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading test/fail_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":3}
+{"suite":{"id":2,"platform":"vm","path":"test/ok_test.dart"},"type":"suite","time":11}
+{"test":{"id":3,"name":"loading test/ok_test.dart","suiteID":2,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":12}
+{"count":2,"time":15,"type":"allSuites"}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"retried":false,"type":"testDone","time":487}
+{"group":{"id":4,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":1,"line":null,"column":null,"url":null},"type":"group","time":490}
+{"test":{"id":5,"name":"JRN-16: день из частей — сумма вождения","suiteID":0,"groupIDs":[4],"metadata":{"skip":false,"skipReason":null},"line":3,"column":3,"url":"file:///work/TachoTimeEU/packages/tacho_engine/test/fail_test.dart"},"type":"testStart","time":491}
+{"testID":5,"error":"Expected: <3>\n  Actual: <2>\n","stackTrace":"package:matcher           expect\ntest/fail_test.dart 3:57  main.<fn>\n","isFailure":true,"type":"error","time":514}
+{"testID":5,"result":"failure","skipped":false,"hidden":false,"retried":false,"type":"testDone","time":515}
+{"testID":3,"result":"success","skipped":false,"hidden":true,"retried":false,"type":"testDone","time":527}
+{"group":{"id":6,"suiteID":2,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":null,"column":null,"url":null},"type":"group","time":527}
+{"group":{"id":7,"suiteID":2,"parentID":6,"name":"ENG-38","metadata":{"skip":false,"skipReason":null},"testCount":2,"line":3,"column":3,"url":"file:///work/TachoTimeEU/packages/tacho_engine/test/ok_test.dart"},"type":"group","time":528}
+{"test":{"id":8,"name":"ENG-38 ENG-38: рабочий день из двух смен — одна строка","suiteID":2,"groupIDs":[6,7],"metadata":{"skip":false,"skipReason":null},"line":4,"column":5,"url":"file:///work/TachoTimeEU/packages/tacho_engine/test/ok_test.dart"},"type":"testStart","time":528}
+{"testID":8,"result":"success","skipped":false,"hidden":false,"retried":false,"type":"testDone","time":545}
+{"test":{"id":9,"name":"ENG-38 пропущенный","suiteID":2,"groupIDs":[6,7],"metadata":{"skip":true,"skipReason":"по причине"},"line":5,"column":5,"url":"file:///work/TachoTimeEU/packages/tacho_engine/test/ok_test.dart"},"type":"testStart","time":547}
+{"testID":9,"messageType":"skip","message":"Skip: по причине","type":"print","time":548}
+{"testID":9,"result":"success","skipped":true,"hidden":false,"retried":false,"type":"testDone","time":548}
+{"success":false,"type":"done","time":551}
