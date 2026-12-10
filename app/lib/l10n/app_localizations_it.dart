@@ -2893,16 +2893,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tachoFailScan => 'La ricerca non è partita.';
 
   @override
-  String get tachoFailConnect =>
-      'Connessione non riuscita. Avvicinati al tachigrafo e riprova.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Non è un tachigrafo Smart 2. Scegli un altro dispositivo.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Il tachigrafo non risponde. Controlla che la connessione sia confermata sul tachigrafo e che non sia collegato un altro telefono.';
+  String get tachoFailUnsupported => 'Questo dispositivo non è supportato.';
 
   @override
   String get tachoFailLost =>
@@ -2919,10 +2910,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Registro copiato — incollalo in un messaggio.';
-
-  @override
-  String get tachoFailRefused =>
-      'Il tachigrafo non lascia leggere i dati al telefono. A veicolo fermo, controlla nel menu del tachigrafo che Bluetooth e trasmissione dei dati (ITS) siano attivi, chiudi le altre app per tachigrafo e riprova.';
 
   @override
   String get tachoFailPairing =>
@@ -3047,4 +3034,43 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'La carta prevale sul registro: è quella che vede l’ispettore. «Trasferisci nel registro» sostituisce le voci di TachoGo con i dati della carta.';
+
+  @override
+  String get tachoMakerTitle => 'Il tuo tachigrafo';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Quando il tachigrafo chiede se può trasmettere i dati personali, rispondi «sì». Se hai risposto «no»: menu Impostazioni → Consenso del conducente.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Nel menu del tachigrafo attiva il Bluetooth: Impostazioni → Bluetooth → Attiva Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Lì stesso scegli «Associa nuovo dispositivo»: hai 5 minuti per l’associazione. Nelle impostazioni Bluetooth del telefono scegli SE5000-… e conferma l’associazione sul telefono e sul tachigrafo.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Quando il tachigrafo mostra che l’associazione è completata, tocca il pulsante qui sotto e scegli il tachigrafo.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Il telefono non è ancora associato al tachigrafo. Nel menu del tachigrafo: Impostazioni → Bluetooth → Associa nuovo dispositivo, poi entro 5 minuti scegli il tachigrafo nelle impostazioni Bluetooth del telefono. Quindi torna qui.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'L’associazione non è riuscita. Rimuovi il tachigrafo nelle impostazioni Bluetooth del telefono e il telefono dall’elenco dei dispositivi del tachigrafo, poi associali di nuovo. Dopo un cambio di carta del conducente bisogna associarli di nuovo.';
+
+  @override
+  String get tachoUnverified =>
+      'Questo tachigrafo non è ancora stato provato con TachoGo: mostriamo i suoi dati, ma non teniamo il registro in base a essi. Confronta i valori con il display del tachigrafo e, se qualcosa non torna, segnala un problema.';
+
+  @override
+  String get tachoSoftware => 'Versione software';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Il software del tachigrafo va aggiornato a $model.';
+  }
 }

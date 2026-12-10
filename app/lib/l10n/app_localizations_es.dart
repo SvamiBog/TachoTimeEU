@@ -2903,16 +2903,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tachoFailScan => 'La búsqueda no se ha iniciado.';
 
   @override
-  String get tachoFailConnect =>
-      'No se pudo conectar. Acérquese al tacógrafo e inténtelo de nuevo.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'No es un tacógrafo Smart 2. Elija otro dispositivo.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'El tacógrafo no responde. Compruebe que la conexión está confirmada en el tacógrafo y que no hay otro teléfono conectado.';
+  String get tachoFailUnsupported => 'Este dispositivo no es compatible.';
 
   @override
   String get tachoFailLost => 'Se ha perdido la conexión con el tacógrafo.';
@@ -2929,10 +2920,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Registro copiado: péguelo en un mensaje.';
-
-  @override
-  String get tachoFailRefused =>
-      'El tacógrafo no deja que el teléfono lea los datos. Con el vehículo parado, compruebe en el menú del tacógrafo que el Bluetooth y la transmisión de datos (ITS) están activados, cierre otras apps de tacógrafo e inténtelo de nuevo.';
 
   @override
   String get tachoFailPairing =>
@@ -3058,4 +3045,43 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'La tarjeta prevalece sobre el registro: es la que ve el inspector. «Pasar al registro» sustituye las entradas de TachoGo por los datos de la tarjeta.';
+
+  @override
+  String get tachoMakerTitle => 'Su tacógrafo';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Cuando el tacógrafo pregunte si puede transmitir datos personales, responda «sí». Si respondió «no»: menú Ajustes → Consentimiento del conductor.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'En el menú del tacógrafo, active el Bluetooth: Ajustes → Bluetooth → Activar Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Ahí mismo, elija «Emparejar nuevo dispositivo»: tiene 5 minutos para emparejar. En los ajustes de Bluetooth del teléfono, elija SE5000-… y confirme el emparejamiento en el teléfono y en el tacógrafo.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Cuando el tacógrafo indique que el emparejamiento ha terminado, pulse el botón de abajo y elija el tacógrafo.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'El teléfono aún no está emparejado con el tacógrafo. En el menú del tacógrafo: Ajustes → Bluetooth → Emparejar nuevo dispositivo; después, en 5 minutos, elija el tacógrafo en los ajustes de Bluetooth del teléfono. Luego vuelva aquí.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'El emparejamiento no terminó. Elimine el tacógrafo en los ajustes de Bluetooth del teléfono y el teléfono de la lista de dispositivos del tacógrafo, y vuelva a emparejarlos. Tras cambiar la tarjeta de conductor, hay que emparejar de nuevo.';
+
+  @override
+  String get tachoUnverified =>
+      'Este tacógrafo aún no se ha probado con TachoGo: mostramos sus datos, pero no llevamos el registro según ellos. Compare las cifras con la pantalla del tacógrafo y, si algo no cuadra, informe de un problema.';
+
+  @override
+  String get tachoSoftware => 'Versión de software';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Hay que actualizar el software del tacógrafo a $model.';
+  }
 }

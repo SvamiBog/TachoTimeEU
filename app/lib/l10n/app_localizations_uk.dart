@@ -2914,16 +2914,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tachoFailScan => 'Пошук не запустився.';
 
   @override
-  String get tachoFailConnect =>
-      'Не вдалося підключитися. Підійдіть ближче до тахографа й спробуйте ще раз.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Це не тахограф Smart 2. Виберіть інший пристрій.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Тахограф не відповідає. Перевірте, що підключення підтверджено на тахографі й до нього не підключено інший телефон.';
+  String get tachoFailUnsupported => 'Цей пристрій не підтримується.';
 
   @override
   String get tachoFailLost => 'Зв’язок із тахографом обірвався.';
@@ -2940,10 +2931,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get tachoLogCopied =>
       'Журнал скопійовано — вставте його в повідомлення.';
-
-  @override
-  String get tachoFailRefused =>
-      'Тахограф не пускає телефон до даних. На стоянці перевірте в меню тахографа, що ввімкнено Bluetooth і передавання даних (ITS), закрийте інші застосунки для тахографа й спробуйте знову.';
 
   @override
   String get tachoFailPairing =>
@@ -3067,4 +3054,43 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Картка головніша за журнал: її бачить інспектор. «Перенести в журнал» замінить записи TachoGo даними картки.';
+
+  @override
+  String get tachoMakerTitle => 'Ваш тахограф';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Коли тахограф запитає, чи можна передавати особисті дані, дайте відповідь «так». Відповіли «ні» — меню: Налаштування → Згода водія.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'У меню тахографа ввімкніть Bluetooth: Налаштування → Bluetooth → Увімкнути Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Там само виберіть «Сполучити новий пристрій»: на сполучення 5 хвилин. У налаштуваннях Bluetooth телефона виберіть SE5000-… і підтвердьте сполучення на телефоні й на тахографі.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Коли тахограф покаже, що сполучення завершено, натисніть кнопку нижче й виберіть тахограф.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Телефон ще не сполучений з тахографом. У меню тахографа: Налаштування → Bluetooth → Сполучити новий пристрій, потім протягом 5 хвилин виберіть тахограф у налаштуваннях Bluetooth телефона. Після цього поверніться сюди.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Сполучення не завершилося. Видаліть тахограф у налаштуваннях Bluetooth телефона, а телефон — у списку пристроїв тахографа, і сполучіть заново. Після зміни картки водія сполучати потрібно знову.';
+
+  @override
+  String get tachoUnverified =>
+      'Цей тахограф із TachoGo ще не перевірено: дані покажемо, але журнал за ними вести не будемо. Звірте цифри з екраном тахографа; щось не так — повідомте про проблему.';
+
+  @override
+  String get tachoSoftware => 'Версія ПЗ';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Потрібно оновити ПЗ тахографа до $model.';
+  }
 }

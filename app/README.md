@@ -78,7 +78,10 @@ tachograph/               — тахограф Smart 2 по Bluetooth (бета,
                             значения ISO 16844-7, опрос, журнал обмена для отчёта
                             о проблеме; TachographPlatform — Bluetooth и
                             разрешения (flutter_reactive_ble, канал MainActivity),
-                            подменяется в тестах — docs/research/bluetooth-its.md
+                            подменяется в тестах — docs/research/bluetooth-its.md;
+                            TachographProfile — что у VDO, Stoneridge и общего
+                            Smart 2 разное (паузы, окно выгрузки, сопряжение,
+                            ведёт ли журнал) — docs/research/second-tachograph.md
 notifications/            — уведомления о лимитах: расписание по прогнозу движка
                             (AlertScheduler), категории и тексты, NotificationPlatform —
                             обёртка над flutter_local_notifications, подменяется в тестах
@@ -207,7 +210,7 @@ flutter drive --profile --driver=test_driver/integration_test.dart \
 Закрытое тестирование в Google Play — `docs/beta/README.md`. Выпуск — после всех проверок CI: merge в `main` с изменениями в `app/`, `packages/` или `ci.yml` (не только `.md`) — AAB со `staging` во внутреннее тестирование (CI-13), тег `v1.2.3-beta.N` — в закрытое, если задан секрет `PLAY_SERVICE_ACCOUNT_JSON`; `v1.2.3` — prod, пока только в артефактах.
 
 - **«Сообщить о проблеме»** (`features/more/problem_report.dart`) — в «Ещё», во всех сборках, кроме prod. Отчёт собирает `DiagnosticsCollector` (`core/diagnostics/`): версия, телефон (канал устройства в `MainActivity`), настройки, разрешения, расписание уведомлений, прогноз движка, журнал за 48 ч — и отдаёт в системное «Поделиться». Служебные подписи отчёта — по-английски: его читают разработчики, а не водитель.
-- **«Тахограф по Bluetooth»** (`features/tachograph/`) — в «Ещё», пока только в сборке разработчика (env `dev`: debug APK из CI, `flutter run`) и только на Android; в сборках для Google Play (staging, prod) строки нет, ступени — `tachographAvailable` и `docs/research/bluetooth-its.md`: поиск тахографа Smart 2, сопряжение, режим и время водителя за текущий день. Только чтение, ничего не сохраняется. Журнал обмена (байты по Bluetooth) хранится в памяти и уходит в «Сообщить о проблеме». Библиотека — `flutter_reactive_ble` (BSD): у `flutter_blue_plus` с версии 2 лицензия платная для коммерческих приложений.
+- **«Тахограф по Bluetooth»** (`features/tachograph/`) — в «Ещё», пока только в сборке разработчика (env `dev`: debug APK из CI, `flutter run`) и только на Android; в сборках для Google Play (staging, prod) строки нет, ступени — `tachographAvailable` и `docs/research/bluetooth-its.md`: поиск тахографа Smart 2, сопряжение (шаги для VDO и Stoneridge — выбор на первом экране), режим и время водителя за текущий день. Журнал режимов ведёт только проверенный тахограф (VDO DTCO 4.1a); Stoneridge SE5000, пока его не проверили на настоящем тахографе, только показывает данные. Работает только с тахографами Smart 2 (VDO DTCO 4.1a и новее, Stoneridge SE5000): версию ПО показывает, у DTCO 4.1 без обновления — «нужно обновить ПО», остальное, что не подключилось или не ответило, — «устройство не поддерживается»; адаптеры для тахографа (SmartLink и подобные) не подключает. Только чтение, ничего не сохраняется. Журнал обмена (байты по Bluetooth) хранится в памяти и уходит в «Сообщить о проблеме». Библиотека — `flutter_reactive_ble` (BSD): у `flutter_blue_plus` с версии 2 лицензия платная для коммерческих приложений.
 - **Вычитка переводов** — `tool/l10n_review.dart`: `export` — таблица CSV на язык для носителя, `import` — его исправления обратно в ARB с проверкой подстановок. Порядок — `docs/beta/translation-review.md`.
 
 ## Релиз Android

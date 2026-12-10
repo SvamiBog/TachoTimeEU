@@ -2910,16 +2910,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tachoFailScan => 'La recherche n’a pas démarré.';
 
   @override
-  String get tachoFailConnect =>
-      'Connexion impossible. Rapprochez-vous du tachygraphe et réessayez.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Ce n’est pas un tachygraphe Smart 2. Choisissez un autre appareil.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Le tachygraphe ne répond pas. Vérifiez que la connexion est confirmée sur le tachygraphe et qu’aucun autre téléphone n’y est connecté.';
+  String get tachoFailUnsupported => 'Cet appareil n’est pas pris en charge.';
 
   @override
   String get tachoFailLost => 'La connexion au tachygraphe a été perdue.';
@@ -2936,10 +2927,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Journal copié — collez-le dans un message.';
-
-  @override
-  String get tachoFailRefused =>
-      'Le tachygraphe refuse au téléphone l’accès aux données. À l’arrêt, vérifiez dans le menu du tachygraphe que le Bluetooth et la transmission des données (ITS) sont activés, fermez les autres applications de tachygraphe et réessayez.';
 
   @override
   String get tachoFailPairing =>
@@ -3066,4 +3053,43 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte.';
+
+  @override
+  String get tachoMakerTitle => 'Votre tachygraphe';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Quand le tachygraphe demande s’il peut transmettre des données personnelles, répondez « oui ». Si vous avez répondu « non » : menu Réglages → Consentement du conducteur.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Dans le menu du tachygraphe, activez le Bluetooth : Réglages → Bluetooth → Activer le Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Au même endroit, choisissez « Appairer un nouvel appareil » : vous avez 5 minutes pour l’appairage. Dans les réglages Bluetooth du téléphone, choisissez SE5000-… et confirmez l’appairage sur le téléphone et sur le tachygraphe.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Quand le tachygraphe indique que l’appairage est terminé, appuyez sur le bouton ci-dessous et choisissez le tachygraphe.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Le téléphone n’est pas encore associé au tachygraphe. Dans le menu du tachygraphe : Réglages → Bluetooth → Appairer un nouvel appareil, puis, dans les 5 minutes, choisissez le tachygraphe dans les réglages Bluetooth du téléphone. Revenez ensuite ici.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'L’appairage n’a pas abouti. Supprimez le tachygraphe dans les réglages Bluetooth du téléphone et le téléphone dans la liste des appareils du tachygraphe, puis appairez-les à nouveau. Après un changement de carte conducteur, il faut appairer de nouveau.';
+
+  @override
+  String get tachoUnverified =>
+      'Ce tachygraphe n’a pas encore été testé avec TachoGo : nous affichons ses données, mais ne tenons pas le journal d’après elles. Comparez les chiffres avec l’écran du tachygraphe et, si quelque chose cloche, signalez un problème.';
+
+  @override
+  String get tachoSoftware => 'Version du logiciel';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Le logiciel du tachygraphe doit être mis à jour vers $model.';
+  }
 }

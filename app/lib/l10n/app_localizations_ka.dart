@@ -2884,16 +2884,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get tachoFailScan => 'ძებნა ვერ დაიწყო.';
 
   @override
-  String get tachoFailConnect =>
-      'დაკავშირება ვერ მოხერხდა. მიუახლოვდით ტაქოგრაფს და სცადეთ ხელახლა.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'ეს არ არის Smart 2 ტაქოგრაფი. აირჩიეთ სხვა მოწყობილობა.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'ტაქოგრაფი არ პასუხობს. შეამოწმეთ, რომ დაკავშირება ტაქოგრაფზე დადასტურებულია და მას სხვა ტელეფონი არ უკავშირდება.';
+  String get tachoFailUnsupported => 'ეს მოწყობილობა არ არის მხარდაჭერილი.';
 
   @override
   String get tachoFailLost => 'ტაქოგრაფთან კავშირი გაწყდა.';
@@ -2909,10 +2900,6 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'ჟურნალი დაკოპირდა — ჩასვით შეტყობინებაში.';
-
-  @override
-  String get tachoFailRefused =>
-      'ტაქოგრაფი ტელეფონს მონაცემებთან არ უშვებს. გაჩერებისას შეამოწმეთ ტაქოგრაფის მენიუში, რომ ჩართულია Bluetooth და მონაცემების გადაცემა (ITS), დახურეთ ტაქოგრაფის სხვა აპები და სცადეთ ხელახლა.';
 
   @override
   String get tachoFailPairing =>
@@ -3036,4 +3023,43 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'ბარათი ჟურნალზე მთავარია: მას ინსპექტორი ხედავს. „ჟურნალში გადატანა“ TachoGo-ს ჩანაწერებს ბარათის მონაცემებით შეცვლის.';
+
+  @override
+  String get tachoMakerTitle => 'თქვენი ტაქოგრაფი';
+
+  @override
+  String get tachoSeStepConsent =>
+      'როცა ტაქოგრაფი გკითხავთ, შეიძლება თუ არა პირადი მონაცემების გადაცემა, უპასუხეთ „დიახ“. თუ „არა“ უპასუხეთ — მენიუ: პარამეტრები → მძღოლის თანხმობა.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'ტაქოგრაფის მენიუში ჩართეთ Bluetooth: პარამეტრები → Bluetooth → Bluetooth-ის ჩართვა.';
+
+  @override
+  String get tachoSeStepPair =>
+      'იქვე აირჩიეთ „ახალი მოწყობილობის დაწყვილება“: დაწყვილებისთვის 5 წუთი გაქვთ. ტელეფონის Bluetooth-ის პარამეტრებში აირჩიეთ SE5000-… და დაადასტურეთ დაწყვილება ტელეფონზეც და ტაქოგრაფზეც.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'როცა ტაქოგრაფი აჩვენებს, რომ დაწყვილება დასრულდა, დააჭირეთ ქვემოთ ღილაკს და აირჩიეთ ტაქოგრაფი.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'ტელეფონი ჯერ არ არის დაწყვილებული ტაქოგრაფთან. ტაქოგრაფის მენიუში: პარამეტრები → Bluetooth → ახალი მოწყობილობის დაწყვილება, შემდეგ 5 წუთში აირჩიეთ ტაქოგრაფი ტელეფონის Bluetooth-ის პარამეტრებში. ამის შემდეგ დაბრუნდით აქ.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'დაწყვილება არ დასრულდა. წაშალეთ ტაქოგრაფი ტელეფონის Bluetooth-ის პარამეტრებში, ტელეფონი კი — ტაქოგრაფის მოწყობილობების სიიდან, და ხელახლა დააწყვილეთ. მძღოლის ბარათის შეცვლის შემდეგ დაწყვილება თავიდან არის საჭირო.';
+
+  @override
+  String get tachoUnverified =>
+      'ეს ტაქოგრაფი TachoGo-სთან ჯერ არ არის შემოწმებული: მონაცემებს გაჩვენებთ, მაგრამ მათით ჟურნალს არ ვაწარმოებთ. შეადარეთ ციფრები ტაქოგრაფის ეკრანს; თუ რამე არასწორია, შეგვატყობინეთ პრობლემის შესახებ.';
+
+  @override
+  String get tachoSoftware => 'პროგრამის ვერსია';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'ტაქოგრაფის პროგრამა უნდა განახლდეს $model-მდე.';
+  }
 }

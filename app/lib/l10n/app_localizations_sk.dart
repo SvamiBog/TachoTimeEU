@@ -2916,16 +2916,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tachoFailScan => 'Hľadanie sa nespustilo.';
 
   @override
-  String get tachoFailConnect =>
-      'Pripojenie sa nepodarilo. Priblížte sa k tachografu a skúste to znova.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Toto nie je tachograf Smart 2. Vyberte iné zariadenie.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Tachograf neodpovedá. Skontrolujte, či je pripojenie na tachografe potvrdené a či k nemu nie je pripojený iný telefón.';
+  String get tachoFailUnsupported => 'Toto zariadenie nie je podporované.';
 
   @override
   String get tachoFailLost => 'Spojenie s tachografom sa prerušilo.';
@@ -2941,10 +2932,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Protokol skopírovaný — vložte ho do správy.';
-
-  @override
-  String get tachoFailRefused =>
-      'Tachograf nepúšťa telefón k údajom. Počas státia skontrolujte v menu tachografu, že je zapnutý Bluetooth a prenos údajov (ITS), zatvorte iné aplikácie pre tachograf a skúste to znova.';
 
   @override
   String get tachoFailPairing =>
@@ -3068,4 +3055,43 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo údajmi z karty.';
+
+  @override
+  String get tachoMakerTitle => 'Váš tachograf';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Keď sa tachograf opýta, či môže odovzdávať osobné údaje, odpovedzte „áno“. Ak ste odpovedali „nie“: menu Nastavenia → Súhlas vodiča.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'V menu tachografu zapnite Bluetooth: Nastavenia → Bluetooth → Zapnúť Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Tamže vyberte „Spárovať nové zariadenie“: na párovanie máte 5 minút. V nastaveniach Bluetooth telefónu vyberte SE5000-… a potvrďte párovanie na telefóne aj na tachografe.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Keď tachograf ukáže, že párovanie skončilo, ťuknite na tlačidlo nižšie a vyberte tachograf.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefón ešte nie je spárovaný s tachografom. V menu tachografu: Nastavenia → Bluetooth → Spárovať nové zariadenie, potom do 5 minút vyberte tachograf v nastaveniach Bluetooth telefónu. Nakoniec sa sem vráťte.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Párovanie sa nedokončilo. Odstráňte tachograf v nastaveniach Bluetooth telefónu a telefón zo zoznamu zariadení tachografu a spárujte ich znova. Po výmene karty vodiča treba párovať znova.';
+
+  @override
+  String get tachoUnverified =>
+      'Tento tachograf zatiaľ nie je s TachoGo vyskúšaný: údaje ukážeme, ale denník podľa nich viesť nebudeme. Porovnajte čísla s displejom tachografu, a ak niečo nesedí, nahláste problém.';
+
+  @override
+  String get tachoSoftware => 'Verzia softvéru';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Softvér tachografu treba aktualizovať na $model.';
+  }
 }

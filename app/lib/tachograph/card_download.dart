@@ -12,17 +12,27 @@ import 'dart:typed_data';
 import 'package:clock/clock.dart';
 import 'package:tachogo/tachograph/exchange_log.dart';
 import 'package:tachogo/tachograph/its_client.dart';
+import 'package:tachogo/tachograph/tachograph_profile.dart';
 import 'package:tachogo/tachograph/tachograph_values.dart';
 
 /// Можно ли считать карту сейчас ([nowUtc]): машина стоит, во 2-м слоте
-/// нет карты, и не за 10 минут до и после 00:00 и 12:00 UTC — в это время
-/// тахограф занят самопроверкой (VDO).
-bool cardReadAllowed(TachographReading? r, DateTime nowUtc) {
+/// нет карты, и тахограф не занят самопроверкой — у VDO это 10 минут до и
+/// после 00:00 и 12:00 UTC ([TachographProfile.cardBusyAroundUtc]).
+bool cardReadAllowed(
+  TachographReading? r,
+  DateTime nowUtc, {
+  TachographProfile profile = TachographProfiles.vdoDtco,
+}) {
   if (r == null || r.moving != false || r.coDriverCard == true) return false;
   final minute = nowUtc.hour * 60 + nowUtc.minute;
-  const busy = 10;
-  for (final check in const [0, 12 * 60, 24 * 60]) {
-    if ((minute - check).abs() <= busy) return false;
+  final busy = profile.cardBusyMargin.inMinutes;
+  const day = 24 * 60;
+  for (final around in profile.cardBusyAroundUtc) {
+    final check = around.inMinutes;
+    // Окно у 00:00 захватывает и конец прошлых суток
+    for (final at in [check, check + day, check - day]) {
+      if ((minute - at).abs() <= busy) return false;
+    }
   }
   return true;
 }

@@ -2898,16 +2898,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get tachoFailScan => 'Qidiruv boshlanmadi.';
 
   @override
-  String get tachoFailConnect =>
-      'Ulanib boʻlmadi. Taxografga yaqinroq keling va qayta urinib koʻring.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Bu Smart 2 taxografi emas. Boshqa qurilmani tanlang.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Taxograf javob bermayapti. Ulanish taxografda tasdiqlanganini va unga boshqa telefon ulanmaganini tekshiring.';
+  String get tachoFailUnsupported => 'Bu qurilma qoʻllab-quvvatlanmaydi.';
 
   @override
   String get tachoFailLost => 'Taxograf bilan aloqa uzildi.';
@@ -2923,10 +2914,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Jurnal nusxalandi — uni xabarga qoʻying.';
-
-  @override
-  String get tachoFailRefused =>
-      'Taxograf telefonni maʼlumotlarga kiritmayapti. Toʻxtaganda taxograf menyusida Bluetooth va maʼlumot uzatish (ITS) yoqilganini tekshiring, taxograf uchun boshqa ilovalarni yoping va qayta urinib koʻring.';
 
   @override
   String get tachoFailPairing =>
@@ -3050,4 +3037,43 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi.';
+
+  @override
+  String get tachoMakerTitle => 'Taxografingiz';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Taxograf shaxsiy maʼlumotlarni uzatish mumkinmi deb soʻraganda, «ha» deb javob bering. «Yoʻq» deb javob bergan boʻlsangiz — menyu: Sozlamalar → Haydovchi roziligi.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Taxograf menyusida Bluetooth funksiyasini yoqing: Sozlamalar → Bluetooth → Bluetoothni yoqish.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Oʻsha yerda «Yangi qurilmani juftlash» bandini tanlang: juftlash uchun 5 daqiqa bor. Telefonning Bluetooth sozlamalarida SE5000-… ni tanlang va juftlashni telefonda ham, taxografda ham tasdiqlang.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Taxograf juftlash tugaganini koʻrsatgach, quyidagi tugmani bosing va taxografni tanlang.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefon hali taxograf bilan juftlanmagan. Taxograf menyusida: Sozlamalar → Bluetooth → Yangi qurilmani juftlash, soʻng 5 daqiqa ichida telefonning Bluetooth sozlamalarida taxografni tanlang. Keyin bu yerga qayting.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Juftlash tugamadi. Telefonning Bluetooth sozlamalarida taxografni, taxografning qurilmalar roʻyxatida esa telefonni oʻchiring va qaytadan juftlang. Haydovchi kartasi almashtirilgach, qaytadan juftlash kerak.';
+
+  @override
+  String get tachoUnverified =>
+      'Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering.';
+
+  @override
+  String get tachoSoftware => 'Dastur versiyasi';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Taxograf dasturini $model gacha yangilash kerak.';
+  }
 }

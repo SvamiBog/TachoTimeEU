@@ -49,7 +49,11 @@ class TachographReader {
   static const maxTimeoutsPerValue = 2;
 
   /// Читаются один раз.
-  static const Set<TachoDid> once = {TachoDid.vehicleIdentificationNumber};
+  static const Set<TachoDid> once = {
+    TachoDid.vehicleIdentificationNumber,
+    TachoDid.softwareVersion,
+    TachoDid.vehicleManufacturerSoftwareVersion,
+  };
 
   /// Снимки, пока слушают. Ошибка обмена ([ItsException]) завершает поток
   /// с ошибкой. Отписались — пауза между опросами отменяется сразу.
@@ -184,6 +188,7 @@ String describeReading(TachographReading r) {
     'shiftLeft=${m(r.shiftDrivingLeft)}',
     'weekLeft=${m(r.weekDrivingLeft)}',
     'time=${r.tachographTime?.toIso8601String() ?? '-'}',
+    'sw=${r.softwareVersion ?? '-'}',
     if (r.consentMissing) 'noConsent',
   ].join(' ');
 }
