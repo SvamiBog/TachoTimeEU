@@ -450,24 +450,30 @@ Map<String, Object?> oracle(
   bool beforeSince(DateTime t) => since != null && t.isBefore(since);
 
   // Ст. 8(2), 8(4), 8(5): сокращённые отдыхи после последнего недельного;
-  // статус — по отдыху в окне 24 ч (экипаж — 30 ч) от начала смены
+  // статус — по отдыху в окне 24 ч (экипаж — 30 ч) от начала рабочего дня:
+  // с ручными сменами того же дня перед сменой (ENG-38). Отдых от 3 ч в
+  // дне — первая часть раздельного 3 + 9, и после ручной смены тоже
+  final splitFirst = EuLimits.dailyRestSplitFirst.inMinutes;
   bool isReduced(int inWindow, {required bool split}) =>
       inWindow >= reduced &&
       inWindow < EuLimits.dailyRestRegular.inMinutes &&
       !(split && inWindow >= EuLimits.dailyRestSplitSecond.inMinutes);
+  bool splitBefore(List<ManualShift> day) =>
+      day.any((m) => m.splitRest || manualRest(m)!.rest >= splitFirst);
   var reducedRests = 0;
   for (final s in shifts) {
     final r = s.restAfter;
     if (r == null || r.open || beforeSince(at(r.from)) || r.rest >= weeklyMin) {
       continue;
     }
-    final inWindow = count(r.from, min(r.to, s.from + window), isRest);
-    final split = rests.any(
-      (x) =>
-          x.from >= s.from &&
-          x.to <= s.to &&
-          x.length >= EuLimits.dailyRestSplitFirst.inMinutes,
-    );
+    final before = dayBefore(at(s.from));
+    final dayFrom = before.isEmpty ? s.from : offset(before.first.start);
+    final inWindow = count(r.from, min(r.to, dayFrom + window), isRest);
+    final split =
+        splitBefore(before) ||
+        rests.any(
+          (x) => x.from >= s.from && x.to <= s.to && x.length >= splitFirst,
+        );
     if (isReduced(inWindow, split: split)) reducedRests++;
   }
   for (final m in manual) {
@@ -475,9 +481,13 @@ Map<String, Object?> oracle(
     if (r == null || r.end == null || r.weekly || beforeSince(r.start)) {
       continue;
     }
-    final left = window - r.start.difference(m.start).inMinutes;
+    final before = dayBefore(m.start);
+    final dayStart = before.isEmpty ? m.start : before.first.start;
+    final left = window - r.start.difference(dayStart).inMinutes;
     final inWindow = max(0, min(r.rest, left));
-    if (isReduced(inWindow, split: m.splitRest)) reducedRests++;
+    if (isReduced(inWindow, split: m.splitRest || splitBefore(before))) {
+      reducedRests++;
+    }
   }
 
   final lastPeriod = restPeriods.isEmpty ? null : restPeriods.last;
@@ -594,6 +604,84 @@ void main() {
           oracle(log.periods, log.now, crew: log.crew, manual: log.manual),
           reason: 'seed ${seed + 1000}',
         );
+      }
+    });
+
+    test('ENG-14, ENG-38: рабочие дни журнала — как на главной и в '
+        'поминутной модели', () {
+      for (final seed in seeds) {
+        final log = extendedLog(seed + 1000);
+        final msg = 'seed ${seed + 1000}';
+        final m = calc(
+          log.periods,
+          log.now,
+          settings: ComplianceSettings(crew: log.crew),
+          manual: log.manual,
+        );
+        final model = oracle(
+          log.periods,
+          log.now,
+          crew: log.crew,
+          manual: log.manual,
+        );
+        final weeks = buildJournal(
+          timeline: m.timeline,
+          now: log.now,
+          manualShifts: log.manual,
+          crew: log.crew,
+        );
+        final days = [for (final w in weeks) ...w.days];
+        final shifts = [for (final w in weeks) ...w.shifts];
+
+        // Каждая смена — ровно в одном дне; между частями — меньше 9 ч
+        expect(
+          days.expand((d) => d.parts).toSet(),
+          shifts.toSet(),
+          reason: msg,
+        );
+        expect(
+          days.fold(0, (n, d) => n + d.parts.length),
+          shifts.length,
+          reason: msg,
+        );
+        for (final w in weeks) {
+          for (final d in w.days) {
+            expect(weekStartUtc(d.start), w.start, reason: msg);
+            expect(
+              d.driving,
+              d.parts.fold(Duration.zero, (sum, p) => sum + p.driving),
+              reason: msg,
+            );
+            for (final p in d.parts.take(d.parts.length - 1)) {
+              expect(p.rest.continuesDay, isTrue, reason: msg);
+              expect(p.rest.duration < EuLimits.dailyRestReduced, isTrue);
+            }
+            expect(d.last.rest.continuesDay, isFalse, reason: msg);
+          }
+        }
+
+        // Идущий день по записям — тот же, что на главной
+        final current = m.timeline.current;
+        if (current != null) {
+          final today = days.singleWhere(
+            (d) => identical(d.last.recorded, current),
+          );
+          expect(today.start, model['dayStart'], reason: msg);
+          expect(today.driving.inMinutes, model['daily'], reason: msg);
+          if (m.currentMode != DriverMode.rest) {
+            expect(today.span.inMinutes, model['shiftMinutes'], reason: msg);
+          }
+        }
+
+        // Сокращённые суточные отдыхи после дней — те, что считает главная
+        final since = m.workWeekStart;
+        final reduced = days.where(
+          (d) =>
+              d.rest.kind == RestKind.daily &&
+              d.rest.status == RestStatus.reduced &&
+              (since == null || !d.end!.isBefore(since)),
+        );
+        expect(reduced.length, model['reducedRests'], reason: msg);
       }
     });
 

@@ -155,8 +155,22 @@ void main() {
       final first = shifts.first;
       expect(first.rest.duration, dur('8:30'));
       expect(first.restEnd, utc('2026-09-22 00:30'));
-      expect(first.rest.status, RestStatus.insufficient);
-      expect(first.restLevel, JournalLevel.bad);
+      // Отдых короче 9 ч день не закончил: следующая смена — тот же
+      // рабочий день, отдых — перерыв, а не недостаточный суточный (ENG-38)
+      expect(first.rest.continuesDay, isTrue);
+      expect(first.rest.status, isNull);
+      expect(first.restLevel, JournalLevel.ok);
+    });
+
+    test('журнал: отдых 9:30 после смены итогом — сокращённый суточный', () {
+      final first = journalShifts(
+        recorded(),
+        now,
+        manual: manualChain(utc('2026-09-21 06:00'), ['9:30']),
+      ).first;
+      expect(first.rest.continuesDay, isFalse);
+      expect(first.rest.status, RestStatus.reduced);
+      expect(first.restLevel, JournalLevel.warn);
     });
 
     test('журнал: у последней смены отдых идёт, статуса ещё нет', () {
