@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "Pairing did not finish. Remove the tachograph in the phone’s Bluetooth settings and the phone from the tachograph’s device list, then pair again. After a driver card change, you need to pair again.",
   "tachoUnverified": "This tachograph has not been tested with TachoGo yet: we show its data but do not keep the log from it. Check the figures against the tachograph screen, and if something is off, report a problem.",
   "tachoSoftware": "Software version",
-  "tachoUpdateNeeded": "The tachograph software needs updating to {model}."
+  "tachoUpdateNeeded": "The tachograph software needs updating to {model}.",
+  "iosLocationUsage": "TachoGo switches to “Driving” when the vehicle moves off and to “Other work” after it stops. Coordinates are not saved or sent — only the speed is used to detect movement.",
+  "iosBluetoothUsage": "TachoGo connects to the tachograph over Bluetooth and reads the activity, times and driver card data. Nothing in the tachograph is changed."
 }

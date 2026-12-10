@@ -3084,4 +3084,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String tachoUpdateNeeded(String model) {
     return 'Software-ul tahografului trebuie actualizat la $model.';
   }
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo pornește singur „Conducere” când vehiculul pleacă și „Altă muncă” după oprire. Coordonatele nu se salvează și nu se trimit — e nevoie doar de viteză pentru a detecta mișcarea.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo se conectează la tahograf prin Bluetooth și citește de pe el activitatea, timpii și datele cardului de conducător auto. În tahograf nu se schimbă nimic.';
 }

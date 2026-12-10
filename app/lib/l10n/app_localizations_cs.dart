@@ -3085,4 +3085,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String tachoUpdateNeeded(String model) {
     return 'Software tachografu je třeba aktualizovat na $model.';
   }
+
+  @override
+  String get iosLocationUsage =>
+      'Aplikace TachoGo sama zapne „Řízení“, když se vozidlo rozjede, a po zastavení „Jinou práci“. Souřadnice se neukládají ani neodesílají — k rozpoznání pohybu stačí rychlost.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'Aplikace TachoGo se připojí k tachografu přes Bluetooth a čte z něj činnost, časy a údaje z karty řidiče. V tachografu se nic nemění.';
 }

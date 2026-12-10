@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "El emparejamiento no terminó. Elimine el tacógrafo en los ajustes de Bluetooth del teléfono y el teléfono de la lista de dispositivos del tacógrafo, y vuelva a emparejarlos. Tras cambiar la tarjeta de conductor, hay que emparejar de nuevo.",
   "tachoUnverified": "Este tacógrafo aún no se ha probado con TachoGo: mostramos sus datos, pero no llevamos el registro según ellos. Compare las cifras con la pantalla del tacógrafo y, si algo no cuadra, informe de un problema.",
   "tachoSoftware": "Versión de software",
-  "tachoUpdateNeeded": "Hay que actualizar el software del tacógrafo a {model}."
+  "tachoUpdateNeeded": "Hay que actualizar el software del tacógrafo a {model}.",
+  "iosLocationUsage": "TachoGo activa por sí solo «Conducción» cuando el vehículo arranca y «Otros trabajos» al detenerse. Las coordenadas no se guardan ni se envían — solo se usa la velocidad para detectar el movimiento.",
+  "iosBluetoothUsage": "TachoGo se conecta al tacógrafo por Bluetooth y lee la actividad, los tiempos y los datos de la tarjeta de conductor. En el tacógrafo no se cambia nada."
 }

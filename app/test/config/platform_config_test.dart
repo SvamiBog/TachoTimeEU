@@ -2,6 +2,7 @@
 // Info.plist iOS. Итоговый манифест с плагинами проверяет CI после сборки
 // APK (tool/check_android_manifest.dart). План тестов: CI-06, CI-07, CI-11
 // в docs/testing.md.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -10,6 +11,7 @@ import 'package:tachogo/background/tracking_platform.dart';
 import 'package:tachogo/notifications/notification_platform.dart';
 
 import '../../tool/check_android_manifest.dart';
+import '../../tool/ios_strings.dart';
 
 void main() {
   group('Android: манифест', () {
@@ -265,10 +267,49 @@ void main() {
       '<key>${RegExp.escape(key)}</key>\\s*(<(\\w+)\\s*/>|<(\\w+)>[\\s\\S]*?</\\3>)',
     ).firstMatch(plist)?[1];
 
+    /// Строка plist в том виде, как её пишет `Info.plist`.
+    String plistString(String text) =>
+        '<string>${text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}'
+        '</string>';
+
     test('доступ к геолокации «при использовании» объяснён', () {
       final text = valueOf('NSLocationWhenInUseUsageDescription');
       expect(text, isNotNull);
       expect(text, contains('скорость'));
+    });
+
+    test('тексты разрешений в Info.plist — из русского ARB: он же основной '
+        'язык, как в l10n.yaml', () {
+      final ru = readArb('ru');
+      for (final MapEntry(key: arbKey, value: plistKey)
+          in iosPermissionTexts.entries) {
+        expect(
+          valueOf(plistKey),
+          plistString(ru[arbKey]! as String),
+          reason: plistKey,
+        );
+      }
+    });
+
+    test('Bluetooth объяснён: без текста App Store Connect не примет сборку '
+        'с CoreBluetooth (ITMS-90683)', () {
+      expect(valueOf('NSBluetoothAlwaysUsageDescription'), isNotNull);
+    });
+
+    test('шифрование — только HTTPS и проверка подписи: вопрос об экспорте '
+        'не задаётся на каждую сборку', () {
+      expect(valueOf('ITSAppUsesNonExemptEncryption'), '<false/>');
+    });
+
+    test('языки приложения — языки ARB', () {
+      final list = valueOf('CFBundleLocalizations');
+      final languages = {
+        for (final m in RegExp(
+          '<string>([^<]+)</string>',
+        ).allMatches(list ?? ''))
+          m[1],
+      };
+      expect(languages, arbLocales().toSet());
     });
 
     test('геолокации «всегда» не просим', () {
@@ -301,6 +342,158 @@ void main() {
       ];
       expect(targets, isNotEmpty);
       expect(targets, everyElement(greaterThanOrEqualTo(14)));
+    });
+  });
+
+  group('iOS: проект, языки, иконка и сплэш', () {
+    final project = File('ios/Runner.xcodeproj/project.pbxproj')
+        .readAsStringSync();
+    const runner = 'ios/Runner';
+
+    test('только iPhone: iPad потребовал бы своих скриншотов и проверки', () {
+      final families = [
+        for (final m in RegExp(
+          'TARGETED_DEVICE_FAMILY = ([^;]+);',
+        ).allMatches(project))
+          m[1],
+      ];
+      expect(families, isNotEmpty);
+      expect(families, everyElement('1'));
+    });
+
+    test('тексты разрешений на каждом языке ARB совпадают с ARB '
+        '(tool/ios_strings.dart)', () {
+      for (final locale in arbLocales()) {
+        final file = File('$runner/${infoPlistStringsPath(locale)}');
+        expect(file.existsSync(), isTrue, reason: file.path);
+        expect(
+          file.readAsStringSync(),
+          infoPlistStrings(readArb(locale)),
+          reason: '${file.path}: dart tool/ios_strings.dart',
+        );
+      }
+    });
+
+    test('переводы входят в сборку: основной язык — русский, все языки '
+        'в проекте', () {
+      expect(project, contains('developmentRegion = ru;'));
+      final regions = RegExp(r'knownRegions = \(([^)]*)\);')
+          .firstMatch(project)?[1];
+      for (final locale in arbLocales()) {
+        expect(regions, contains('$locale,'), reason: locale);
+        expect(
+          project,
+          contains('path = ${infoPlistStringsPath(locale)};'),
+          reason: locale,
+        );
+      }
+      expect(project, contains('/* InfoPlist.strings in Resources */,'));
+    });
+
+    test('иконка — фирменная: обычная без прозрачности, тёмная и '
+        'тонированная — как в docs/brand', () {
+      const set = '$runner/Assets.xcassets/AppIcon.appiconset';
+      final contents = jsonDecode(
+        File('$set/Contents.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final images = [
+        for (final i in contents['images'] as List<dynamic>)
+          i as Map<String, dynamic>,
+      ];
+      String? appearance(Map<String, dynamic> image) =>
+          ((image['appearances'] as List<dynamic>?)?.single
+                  as Map<String, dynamic>?)?['value']
+              as String?;
+      final byAppearance = {
+        for (final i in images) appearance(i): i['filename'] as String,
+      };
+      expect(byAppearance.keys, unorderedEquals([null, 'dark', 'tinted']));
+      for (final i in images) {
+        expect(i['size'], '1024x1024');
+        expect(i['platform'], 'ios');
+      }
+
+      Uint8List png(String path) => File(path).readAsBytesSync();
+      // Ширина, высота и тип цвета — в заголовке IHDR, с 16-го байта
+      (int, int, int) header(Uint8List bytes) {
+        final h = ByteData.sublistView(bytes, 16, 26);
+        return (h.getUint32(0), h.getUint32(4), h.getUint8(9));
+      }
+
+      // App Store не примет иконку с альфа-каналом (ITMS-90717): тип 2 —
+      // RGB без прозрачности
+      expect(header(png('$set/${byAppearance[null]}')), (1024, 1024, 2));
+      const brand = '../docs/brand/icons';
+      for (final (kind, file) in [
+        ('dark', 'ios-1024-dark.png'),
+        ('tinted', 'ios-1024-tinted.png'),
+      ]) {
+        expect(
+          png('$set/${byAppearance[kind]}'),
+          png('$brand/$file'),
+          reason: kind,
+        );
+      }
+      // Старых PNG шаблона Flutter не осталось
+      final files = {
+        for (final f in Directory(set).listSync()) f.uri.pathSegments.last,
+      };
+      expect(files, {'Contents.json', ...byAppearance.values});
+    });
+
+    test('сплэш — знак на Navy, как на Android', () {
+      final storyboard = File('$runner/Base.lproj/LaunchScreen.storyboard')
+          .readAsStringSync();
+      // Navy #0F1E33 — docs/brand/README.md
+      expect(
+        storyboard,
+        contains(
+          '<color key="backgroundColor" red="0.058823529411764705" '
+          'green="0.11764705882352941" blue="0.20000000000000001" '
+          'alpha="1" colorSpace="custom" customColorSpace="sRGB"/>',
+        ),
+      );
+      expect(
+        storyboard,
+        contains('<image name="LaunchImage" width="132" height="132"/>'),
+      );
+      const set = '$runner/Assets.xcassets/LaunchImage.imageset';
+      for (final (file, size) in [
+        ('LaunchImage.png', 132),
+        ('LaunchImage@2x.png', 264),
+        ('LaunchImage@3x.png', 396),
+      ]) {
+        final h = ByteData.sublistView(
+          File('$set/$file').readAsBytesSync(),
+          16,
+          24,
+        );
+        expect((h.getUint32(0), h.getUint32(4)), (size, size), reason: file);
+      }
+    });
+
+    test('сборка iOS в CI — без запроса геолокации «всегда» в бинарнике '
+        '(флаг geolocator_apple)', () {
+      final ci = File('../.github/workflows/ci.yml').readAsStringSync();
+      final job = RegExp(r'\n  build-ios:\n[\s\S]*?(?=\n  [\w-]+:\n|$)')
+          .firstMatch(ci)?[0];
+      expect(job, contains("BYPASS_PERMISSION_LOCATION_ALWAYS: '1'"));
+      expect(job, contains('requestAlwaysAuthorization'));
+    });
+
+    test('geolocator_apple в pubspec.lock не старше 2.3.15 — с этой версии '
+        'флаг работает и при сборке через Swift Package Manager', () {
+      final lock = File('pubspec.lock').readAsStringSync();
+      final match = RegExp(
+        r'\n  geolocator_apple:\n[\s\S]*?\n    version: "(\d+)\.(\d+)\.(\d+)"',
+      ).firstMatch(lock);
+      expect(match, isNotNull);
+      final version = [for (var i = 1; i <= 3; i++) int.parse(match![i]!)];
+      final atLeast =
+          version[0] > 2 ||
+          (version[0] == 2 &&
+              (version[1] > 3 || (version[1] == 3 && version[2] >= 15)));
+      expect(atLeast, isTrue, reason: 'версия ${version.join('.')}');
     });
   });
 }

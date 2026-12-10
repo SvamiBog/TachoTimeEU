@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "Juftlash tugamadi. Telefonning Bluetooth sozlamalarida taxografni, taxografning qurilmalar roʻyxatida esa telefonni oʻchiring va qaytadan juftlang. Haydovchi kartasi almashtirilgach, qaytadan juftlash kerak.",
   "tachoUnverified": "Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering.",
   "tachoSoftware": "Dastur versiyasi",
-  "tachoUpdateNeeded": "Taxograf dasturini {model} gacha yangilash kerak."
+  "tachoUpdateNeeded": "Taxograf dasturini {model} gacha yangilash kerak.",
+  "iosLocationUsage": "TachoGo mashina yurganda «Haydash»ni, toʻxtagandan keyin esa «Boshqa ish»ni oʻzi yoqadi. Koordinatalar saqlanmaydi va yuborilmaydi — harakatni aniqlash uchun faqat tezlik kerak.",
+  "iosBluetoothUsage": "TachoGo taxografga Bluetooth orqali ulanadi va undan rejim, vaqt hamda haydovchi kartasi maʼlumotlarini oʻqiydi. Taxografda hech narsa oʻzgarmaydi."
 }

@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "L’appairage n’a pas abouti. Supprimez le tachygraphe dans les réglages Bluetooth du téléphone et le téléphone dans la liste des appareils du tachygraphe, puis appairez-les à nouveau. Après un changement de carte conducteur, il faut appairer de nouveau.",
   "tachoUnverified": "Ce tachygraphe n’a pas encore été testé avec TachoGo : nous affichons ses données, mais ne tenons pas le journal d’après elles. Comparez les chiffres avec l’écran du tachygraphe et, si quelque chose cloche, signalez un problème.",
   "tachoSoftware": "Version du logiciel",
-  "tachoUpdateNeeded": "Le logiciel du tachygraphe doit être mis à jour vers {model}."
+  "tachoUpdateNeeded": "Le logiciel du tachygraphe doit être mis à jour vers {model}.",
+  "iosLocationUsage": "TachoGo passe de lui-même à « Conduite » quand le véhicule démarre et à « Autre travail » après l’arrêt. Les coordonnées ne sont ni enregistrées ni envoyées — seule la vitesse sert à détecter le mouvement.",
+  "iosBluetoothUsage": "TachoGo se connecte au tachygraphe en Bluetooth et lit l’activité, les temps et les données de la carte conducteur. Rien n’est modifié dans le tachygraphe."
 }

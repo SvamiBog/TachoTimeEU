@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "Het koppelen is niet gelukt. Verwijder de tachograaf in de Bluetooth-instellingen van de telefoon en de telefoon uit de apparatenlijst van de tachograaf, en koppel opnieuw. Na het wisselen van de bestuurderskaart moet je opnieuw koppelen.",
   "tachoUnverified": "Deze tachograaf is nog niet getest met TachoGo: we tonen de gegevens, maar houden het logboek er niet mee bij. Vergelijk de cijfers met het scherm van de tachograaf en meld een probleem als er iets niet klopt.",
   "tachoSoftware": "Softwareversie",
-  "tachoUpdateNeeded": "De software van de tachograaf moet worden bijgewerkt naar {model}."
+  "tachoUpdateNeeded": "De software van de tachograaf moet worden bijgewerkt naar {model}.",
+  "iosLocationUsage": "TachoGo schakelt zelf naar ‘Rijden’ als het voertuig wegrijdt en naar ‘Ander werk’ na het stoppen. Coördinaten worden niet opgeslagen of verzonden — alleen de snelheid wordt gebruikt om beweging te herkennen.",
+  "iosBluetoothUsage": "TachoGo maakt via Bluetooth verbinding met de tachograaf en leest de activiteit, tijden en gegevens van de bestuurderskaart uit. Aan de tachograaf wordt niets veranderd."
 }

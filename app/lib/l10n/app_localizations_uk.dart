@@ -3088,4 +3088,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String tachoUpdateNeeded(String model) {
     return 'Потрібно оновити ПЗ тахографа до $model.';
   }
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo сам вмикає «Керування», коли машина поїхала, та «Іншу роботу» після зупинки. Координати не зберігаються й не передаються — лише швидкість для визначення руху.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo підключається до тахографа через Bluetooth і читає з нього режим, час і дані картки водія. У тахографі нічого не змінюється.';
 }

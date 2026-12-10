@@ -3091,4 +3091,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String tachoUpdateNeeded(String model) {
     return 'Die Software des Fahrtenschreibers muss auf $model aktualisiert werden.';
   }
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo schaltet von selbst auf „Lenken“, wenn das Fahrzeug losfährt, und nach dem Anhalten auf „Andere Arbeit“. Koordinaten werden weder gespeichert noch gesendet — nur die Geschwindigkeit dient zur Bewegungserkennung.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo verbindet sich per Bluetooth mit dem Fahrtenschreiber und liest Tätigkeit, Zeiten und Daten der Fahrerkarte aus. Am Fahrtenschreiber wird nichts verändert.';
 }

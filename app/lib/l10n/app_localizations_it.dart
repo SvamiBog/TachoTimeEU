@@ -3067,4 +3067,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String tachoUpdateNeeded(String model) {
     return 'Il software del tachigrafo va aggiornato a $model.';
   }
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo attiva da solo «Guida» quando il veicolo parte e «Altre mansioni» dopo la sosta. Le coordinate non vengono salvate né inviate — serve solo la velocità per rilevare il movimento.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo si collega al tachigrafo via Bluetooth e legge l’attività, i tempi e i dati della carta del conducente. Nel tachigrafo non viene modificato nulla.';
 }

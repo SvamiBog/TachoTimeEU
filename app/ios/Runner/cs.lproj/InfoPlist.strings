@@ -1,0 +1,3 @@
+/* Создано tool/ios_strings.dart из lib/l10n — не править вручную. */
+"NSLocationWhenInUseUsageDescription" = "Aplikace TachoGo sama zapne „Řízení“, když se vozidlo rozjede, a po zastavení „Jinou práci“. Souřadnice se neukládají ani neodesílají — k rozpoznání pohybu stačí rychlost.";
+"NSBluetoothAlwaysUsageDescription" = "Aplikace TachoGo se připojí k tachografu přes Bluetooth a čte z něj činnost, časy a údaje z karty řidiče. V tachografu se nic nemění.";

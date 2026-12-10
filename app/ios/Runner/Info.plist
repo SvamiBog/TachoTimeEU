@@ -12,6 +12,23 @@
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ru</string>
+		<string>uk</string>
+		<string>pl</string>
+		<string>ro</string>
+		<string>ka</string>
+		<string>uz</string>
+		<string>en</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>it</string>
+		<string>nl</string>
+		<string>cs</string>
+		<string>sk</string>
+	</array>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -24,8 +41,12 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>TachoGo подключается к тахографу по Bluetooth и читает с него режим, время и данные карты водителя. В тахографе ничего не меняется.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>TachoGo сам включает «Вождение», когда машина поехала, и «Другую работу» после остановки. Координаты не сохраняются и не передаются — только скорость для определения движения.</string>
 	<key>UIBackgroundModes</key>

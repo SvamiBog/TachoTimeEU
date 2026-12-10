@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "Párování se nedokončilo. Odeberte tachograf v nastavení Bluetooth telefonu a telefon ze seznamu zařízení tachografu a spárujte je znovu. Po výměně karty řidiče je třeba párovat znovu.",
   "tachoUnverified": "Tento tachograf zatím není s TachoGo vyzkoušený: data ukážeme, ale deník podle nich vést nebudeme. Porovnejte čísla s displejem tachografu, a pokud něco nesedí, nahlaste problém.",
   "tachoSoftware": "Verze softwaru",
-  "tachoUpdateNeeded": "Software tachografu je třeba aktualizovat na {model}."
+  "tachoUpdateNeeded": "Software tachografu je třeba aktualizovat na {model}.",
+  "iosLocationUsage": "Aplikace TachoGo sama zapne „Řízení“, když se vozidlo rozjede, a po zastavení „Jinou práci“. Souřadnice se neukládají ani neodesílají — k rozpoznání pohybu stačí rychlost.",
+  "iosBluetoothUsage": "Aplikace TachoGo se připojí k tachografu přes Bluetooth a čte z něj činnost, časy a údaje z karty řidiče. V tachografu se nic nemění."
 }

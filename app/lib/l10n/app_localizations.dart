@@ -4819,6 +4819,18 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Нужно обновить ПО тахографа до {model}.'**
   String tachoUpdateNeeded(String model);
+
+  /// iOS: системный запрос доступа к геолокации «при использовании» (Info.plist, NSLocationWhenInUseUsageDescription). После правки — dart tool/ios_strings.dart
+  ///
+  /// In ru, this message translates to:
+  /// **'TachoGo сам включает «Вождение», когда машина поехала, и «Другую работу» после остановки. Координаты не сохраняются и не передаются — только скорость для определения движения.'**
+  String get iosLocationUsage;
+
+  /// iOS: системный запрос доступа к Bluetooth (Info.plist, NSBluetoothAlwaysUsageDescription): чтение тахографа. После правки — dart tool/ios_strings.dart
+  ///
+  /// In ru, this message translates to:
+  /// **'TachoGo подключается к тахографу по Bluetooth и читает с него режим, время и данные карты водителя. В тахографе ничего не меняется.'**
+  String get iosBluetoothUsage;
 }
 
 class _AppLocalizationsDelegate

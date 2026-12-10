@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "L’associazione non è riuscita. Rimuovi il tachigrafo nelle impostazioni Bluetooth del telefono e il telefono dall’elenco dei dispositivi del tachigrafo, poi associali di nuovo. Dopo un cambio di carta del conducente bisogna associarli di nuovo.",
   "tachoUnverified": "Questo tachigrafo non è ancora stato provato con TachoGo: mostriamo i suoi dati, ma non teniamo il registro in base a essi. Confronta i valori con il display del tachigrafo e, se qualcosa non torna, segnala un problema.",
   "tachoSoftware": "Versione software",
-  "tachoUpdateNeeded": "Il software del tachigrafo va aggiornato a {model}."
+  "tachoUpdateNeeded": "Il software del tachigrafo va aggiornato a {model}.",
+  "iosLocationUsage": "TachoGo attiva da solo «Guida» quando il veicolo parte e «Altre mansioni» dopo la sosta. Le coordinate non vengono salvate né inviate — serve solo la velocità per rilevare il movimento.",
+  "iosBluetoothUsage": "TachoGo si collega al tachigrafo via Bluetooth e legge l’attività, i tempi e i dati della carta del conducente. Nel tachigrafo non viene modificato nulla."
 }

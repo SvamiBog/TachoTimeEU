@@ -3070,4 +3070,12 @@ class AppLocalizationsUz extends AppLocalizations {
   String tachoUpdateNeeded(String model) {
     return 'Taxograf dasturini $model gacha yangilash kerak.';
   }
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo mashina yurganda «Haydash»ni, toʻxtagandan keyin esa «Boshqa ish»ni oʻzi yoqadi. Koordinatalar saqlanmaydi va yuborilmaydi — harakatni aniqlash uchun faqat tezlik kerak.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo taxografga Bluetooth orqali ulanadi va undan rejim, vaqt hamda haydovchi kartasi maʼlumotlarini oʻqiydi. Taxografda hech narsa oʻzgarmaydi.';
 }

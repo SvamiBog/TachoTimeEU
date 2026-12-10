@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "Asocierea nu s-a încheiat. Ștergeți tahograful din setările Bluetooth ale telefonului și telefonul din lista de dispozitive a tahografului, apoi asociați-le din nou. După schimbarea cardului de șofer, asocierea trebuie refăcută.",
   "tachoUnverified": "Acest tahograf nu a fost încă verificat cu TachoGo: vă arătăm datele, dar nu ținem jurnalul după ele. Comparați cifrele cu ecranul tahografului; dacă ceva nu e în regulă, raportați problema.",
   "tachoSoftware": "Versiune software",
-  "tachoUpdateNeeded": "Software-ul tahografului trebuie actualizat la {model}."
+  "tachoUpdateNeeded": "Software-ul tahografului trebuie actualizat la {model}.",
+  "iosLocationUsage": "TachoGo pornește singur „Conducere” când vehiculul pleacă și „Altă muncă” după oprire. Coordonatele nu se salvează și nu se trimit — e nevoie doar de viteză pentru a detecta mișcarea.",
+  "iosBluetoothUsage": "TachoGo se conectează la tahograf prin Bluetooth și citește de pe el activitatea, timpii și datele cardului de conducător auto. În tahograf nu se schimbă nimic."
 }

@@ -3057,4 +3057,12 @@ class AppLocalizationsKa extends AppLocalizations {
   String tachoUpdateNeeded(String model) {
     return 'ტაქოგრაფის პროგრამა უნდა განახლდეს $model-მდე.';
   }
+
+  @override
+  String get iosLocationUsage =>
+      'TachoGo თავად ჩართავს „მართვას“, როცა მანქანა დაიძრება, და „სხვა სამუშაოს“ — გაჩერების შემდეგ. კოორდინატები არ ინახება და არ იგზავნება — მოძრაობის დასადგენად საჭიროა მხოლოდ სიჩქარე.';
+
+  @override
+  String get iosBluetoothUsage =>
+      'TachoGo ტაქოგრაფს Bluetooth-ით უკავშირდება და მისგან კითხულობს რეჟიმს, დროსა და მძღოლის ბარათის მონაცემებს. ტაქოგრაფში არაფერი იცვლება.';
 }

@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "Die Kopplung wurde nicht abgeschlossen. Entfernen Sie den Fahrtenschreiber in den Bluetooth-Einstellungen des Telefons und das Telefon aus der Geräteliste des Fahrtenschreibers und koppeln Sie neu. Nach einem Wechsel der Fahrerkarte ist eine neue Kopplung nötig.",
   "tachoUnverified": "Dieser Fahrtenschreiber ist mit TachoGo noch nicht geprüft: Wir zeigen seine Daten, führen danach aber kein Protokoll. Vergleichen Sie die Werte mit dem Display des Fahrtenschreibers und melden Sie ein Problem, wenn etwas nicht stimmt.",
   "tachoSoftware": "Softwareversion",
-  "tachoUpdateNeeded": "Die Software des Fahrtenschreibers muss auf {model} aktualisiert werden."
+  "tachoUpdateNeeded": "Die Software des Fahrtenschreibers muss auf {model} aktualisiert werden.",
+  "iosLocationUsage": "TachoGo schaltet von selbst auf „Lenken“, wenn das Fahrzeug losfährt, und nach dem Anhalten auf „Andere Arbeit“. Koordinaten werden weder gespeichert noch gesendet — nur die Geschwindigkeit dient zur Bewegungserkennung.",
+  "iosBluetoothUsage": "TachoGo verbindet sich per Bluetooth mit dem Fahrtenschreiber und liest Tätigkeit, Zeiten und Daten der Fahrerkarte aus. Am Fahrtenschreiber wird nichts verändert."
 }

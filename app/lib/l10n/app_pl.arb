@@ -780,5 +780,7 @@
   "tachoSeFailPairing": "Parowanie się nie zakończyło. Usuń tachograf w ustawieniach Bluetooth telefonu, a telefon — z listy urządzeń tachografu, i sparuj je ponownie. Po zmianie karty kierowcy trzeba sparować jeszcze raz.",
   "tachoUnverified": "Ten tachograf nie został jeszcze sprawdzony z TachoGo: pokażemy dane, ale nie będziemy według nich prowadzić dziennika. Porównaj liczby z ekranem tachografu; jeśli coś się nie zgadza, zgłoś problem.",
   "tachoSoftware": "Wersja oprogramowania",
-  "tachoUpdateNeeded": "Trzeba zaktualizować oprogramowanie tachografu do {model}."
+  "tachoUpdateNeeded": "Trzeba zaktualizować oprogramowanie tachografu do {model}.",
+  "iosLocationUsage": "Aplikacja TachoGo sama włącza „Jazdę”, gdy pojazd ruszy, i „Inną pracę” po zatrzymaniu. Współrzędne nie są zapisywane ani wysyłane — do wykrycia ruchu potrzebna jest tylko prędkość.",
+  "iosBluetoothUsage": "Aplikacja TachoGo łączy się z tachografem przez Bluetooth i odczytuje z niego tryb, czas i dane karty kierowcy. W tachografie nic się nie zmienia."
 }

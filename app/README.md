@@ -124,6 +124,7 @@ flutter gen-l10n
 - **Строк в коде нет** — тест L10N-04 ищет кириллицу и грузинские буквы в литералах `lib/`. Исключения — сообщения исключений для разработчика и `languages.dart`. Фразу не склеиваем из кусков: порядок слов в языках разный, поэтому «С 01.09» — одна строка `exportFromDay` с подстановкой.
 - **Язык**: из настроек, иначе телефона; телефон на языке без перевода — русский (`preferred-supported-locales` в `l10n.yaml`). Уведомления о лимитах и фоновый сервис берут строки через `appStrings` — тот же выбор без `BuildContext`.
 - **Форматы**: даты словами — шаблоны языка из intl (`DateFormat.MMMMEEEEd`, `yMMMM`, `MMMMd`); цифрами — во всех языках «02.09» и 24 часа, как на распечатке тахографа. Неделя — с понедельника (`weekStartUtc`), первый день недели из локали не берём.
+- **Тексты разрешений iOS** — ключи `iosLocationUsage` и `iosBluetoothUsage` (системные запросы доступа к геолокации и Bluetooth). После правки — `dart tool/ios_strings.dart`: он пишет `ios/Runner/<код>.lproj/InfoPlist.strings` на каждом языке; русский текст ещё и в `ios/Runner/Info.plist` — правится там вручную. Расхождение ловит CI-07. Новый язык — ещё в `CFBundleLocalizations` (`Info.plist`) и в проект Xcode (`knownRegions` и группа `InfoPlist.strings`).
 - **Проверка экранов**: `test/design/screen_conformance_test.dart` рисует каждый экран на каждом переводе при 360 dp и шрифте ×2. Строка не влезла — переносим, а не сокращаем перевод.
 
 ## Шрифты
@@ -212,6 +213,16 @@ flutter drive --profile --driver=test_driver/integration_test.dart \
 - **«Сообщить о проблеме»** (`features/more/problem_report.dart`) — в «Ещё», во всех сборках, кроме prod. Отчёт собирает `DiagnosticsCollector` (`core/diagnostics/`): версия, телефон (канал устройства в `MainActivity`), настройки, разрешения, расписание уведомлений, прогноз движка, журнал за 48 ч — и отдаёт в системное «Поделиться». Служебные подписи отчёта — по-английски: его читают разработчики, а не водитель.
 - **«Тахограф по Bluetooth»** (`features/tachograph/`) — в «Ещё», пока только в сборке разработчика (env `dev`: debug APK из CI, `flutter run`) и только на Android; в сборках для Google Play (staging, prod) строки нет, ступени — `tachographAvailable` и `docs/research/bluetooth-its.md`: поиск тахографа Smart 2, сопряжение (шаги для VDO и Stoneridge — выбор на первом экране), режим и время водителя за текущий день. Журнал режимов ведёт только проверенный тахограф (VDO DTCO 4.1a); Stoneridge SE5000, пока его не проверили на настоящем тахографе, только показывает данные. Работает только с тахографами Smart 2 (VDO DTCO 4.1a и новее, Stoneridge SE5000): версию ПО показывает, у DTCO 4.1 без обновления — «нужно обновить ПО», остальное, что не подключилось или не ответило, — «устройство не поддерживается»; адаптеры для тахографа (SmartLink и подобные) не подключает. Только чтение, ничего не сохраняется. Журнал обмена (байты по Bluetooth) хранится в памяти и уходит в «Сообщить о проблеме». Библиотека — `flutter_reactive_ble` (BSD): у `flutter_blue_plus` с версии 2 лицензия платная для коммерческих приложений.
 - **Вычитка переводов** — `tool/l10n_review.dart`: `export` — таблица CSV на язык для носителя, `import` — его исправления обратно в ARB с проверкой подстановок. Порядок — `docs/beta/translation-review.md`.
+
+## Сборка iOS
+
+iOS-версия — после релиза (Фаза 8); до него — только подготовка сборки (решение 2026-12-05). Собирается на macOS:
+
+```bash
+BYPASS_PERMISSION_LOCATION_ALWAYS=1 flutter build ios --debug --no-codesign --dart-define-from-file=env/dev.json
+```
+
+Без `BYPASS_PERMISSION_LOCATION_ALWAYS=1` плагин `geolocator_apple` оставляет в приложении запрос геолокации «всегда», и App Store Connect присылает ITMS-90683 о недостающем тексте для него. Флаг читает `Package.swift` плагина (Swift Package Manager поддерживает его с `geolocator_apple` 2.3.15, версию в `pubspec.lock` проверяет CI-07): если сборка уже была без него, сначала `flutter clean`. В CI — job «Сборка iOS (вручную)», CI-08. Только iPhone (`TARGETED_DEVICE_FAMILY = 1`), иконка и сплэш — `docs/brand/README.md`.
 
 ## Релиз Android
 
