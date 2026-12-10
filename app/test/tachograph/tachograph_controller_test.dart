@@ -494,6 +494,32 @@ void main() {
     );
   });
 
+  group('BT-36: к адаптерам не подключаемся', () {
+    test('адаптер — только во «Всех устройствах»', () async {
+      start(FakeTachographPlatform(devices: const [dtco, smartLink]));
+      await controller().search();
+      await settle();
+      expect((state() as TachoSearching).devices, [dtco]);
+      controller().showAll(value: true);
+      expect((state() as TachoSearching).devices, contains(smartLink));
+    });
+
+    test('выбрали адаптер — «не тахограф», соединения нет', () async {
+      start(FakeTachographPlatform(devices: const [smartLink]));
+      await controller().connect(smartLink);
+      await settle();
+      expect(
+        state(),
+        isA<TachoFailed>().having(
+          (s) => s.problem,
+          'problem',
+          TachoProblem.notTachograph,
+        ),
+      );
+      expect(platform.connections, isEmpty);
+    });
+  });
+
   group('BT-18: прошлое падение — в журнал обмена', () {
     test(
       'при поиске причина прошлого падения попадает в журнал один раз',

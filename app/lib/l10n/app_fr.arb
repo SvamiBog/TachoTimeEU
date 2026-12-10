@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Quand le tachygraphe indique que l’appairage est terminé, appuyez sur le bouton ci-dessous et choisissez le tachygraphe.",
   "tachoSeFailNotBonded": "Le téléphone n’est pas encore associé au tachygraphe. Dans le menu du tachygraphe : Réglages → Bluetooth → Appairer un nouvel appareil, puis, dans les 5 minutes, choisissez le tachygraphe dans les réglages Bluetooth du téléphone. Revenez ensuite ici.",
   "tachoSeFailPairing": "L’appairage n’a pas abouti. Supprimez le tachygraphe dans les réglages Bluetooth du téléphone et le téléphone dans la liste des appareils du tachygraphe, puis appairez-les à nouveau. Après un changement de carte conducteur, il faut appairer de nouveau.",
-  "tachoUnverified": "Ce tachygraphe n’a pas encore été testé avec TachoGo : nous affichons ses données, mais ne tenons pas le journal d’après elles. Comparez les chiffres avec l’écran du tachygraphe et, si quelque chose cloche, signalez un problème."
+  "tachoUnverified": "Ce tachygraphe n’a pas encore été testé avec TachoGo : nous affichons ses données, mais ne tenons pas le journal d’après elles. Comparez les chiffres avec l’écran du tachygraphe et, si quelque chose cloche, signalez un problème.",
+  "tachoSoftware": "Version du logiciel",
+  "tachoUpdateNeeded": "Le tachygraphe a besoin d’une mise à jour logicielle vers {model} : sans elle, la liaison avec les applications peut ne pas fonctionner. L’atelier l’installe, en général lors de l’étalonnage.",
+  "tachoUpdateHint": "Le tachygraphe n’apparaît pas ou ne répond pas ? Un VDO DTCO 4.1 ne fonctionne avec les applications qu’après la mise à jour vers 4.1a : l’atelier l’installe lors de l’étalonnage."
 }

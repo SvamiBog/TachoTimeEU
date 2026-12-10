@@ -3080,4 +3080,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tachoUnverified =>
       'Dieser Fahrtenschreiber ist mit TachoGo noch nicht geprüft: Wir zeigen seine Daten, führen danach aber kein Protokoll. Vergleichen Sie die Werte mit dem Display des Fahrtenschreibers und melden Sie ein Problem, wenn etwas nicht stimmt.';
+
+  @override
+  String get tachoSoftware => 'Softwareversion';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Der Fahrtenschreiber braucht ein Software-Update auf $model: Ohne es funktioniert die Verbindung mit Apps womöglich nicht. Die Werkstatt spielt es ein, meist bei der Kalibrierung.';
+  }
+
+  @override
+  String get tachoUpdateHint =>
+      'Fahrtenschreiber nicht sichtbar oder antwortet nicht? Ein VDO DTCO 4.1 arbeitet erst nach dem Update auf 4.1a mit Apps: Die Werkstatt spielt es bei der Kalibrierung ein.';
 }

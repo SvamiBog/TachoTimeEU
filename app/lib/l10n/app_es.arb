@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Cuando el tacógrafo indique que el emparejamiento ha terminado, pulse el botón de abajo y elija el tacógrafo.",
   "tachoSeFailNotBonded": "El teléfono aún no está emparejado con el tacógrafo. En el menú del tacógrafo: Ajustes → Bluetooth → Emparejar nuevo dispositivo; después, en 5 minutos, elija el tacógrafo en los ajustes de Bluetooth del teléfono. Luego vuelva aquí.",
   "tachoSeFailPairing": "El emparejamiento no terminó. Elimine el tacógrafo en los ajustes de Bluetooth del teléfono y el teléfono de la lista de dispositivos del tacógrafo, y vuelva a emparejarlos. Tras cambiar la tarjeta de conductor, hay que emparejar de nuevo.",
-  "tachoUnverified": "Este tacógrafo aún no se ha probado con TachoGo: mostramos sus datos, pero no llevamos el registro según ellos. Compare las cifras con la pantalla del tacógrafo y, si algo no cuadra, informe de un problema."
+  "tachoUnverified": "Este tacógrafo aún no se ha probado con TachoGo: mostramos sus datos, pero no llevamos el registro según ellos. Compare las cifras con la pantalla del tacógrafo y, si algo no cuadra, informe de un problema.",
+  "tachoSoftware": "Versión de software",
+  "tachoUpdateNeeded": "El tacógrafo necesita una actualización de software a {model}: sin ella, la conexión con las aplicaciones puede no funcionar. La instala el taller, normalmente en la calibración.",
+  "tachoUpdateHint": "¿El tacógrafo no aparece o no responde? Un VDO DTCO 4.1 solo funciona con aplicaciones tras la actualización a 4.1a: la instala el taller en la calibración."
 }

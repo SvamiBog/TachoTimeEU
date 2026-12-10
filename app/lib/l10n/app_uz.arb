@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Taxograf juftlash tugaganini koʻrsatgach, quyidagi tugmani bosing va taxografni tanlang.",
   "tachoSeFailNotBonded": "Telefon hali taxograf bilan juftlanmagan. Taxograf menyusida: Sozlamalar → Bluetooth → Yangi qurilmani juftlash, soʻng 5 daqiqa ichida telefonning Bluetooth sozlamalarida taxografni tanlang. Keyin bu yerga qayting.",
   "tachoSeFailPairing": "Juftlash tugamadi. Telefonning Bluetooth sozlamalarida taxografni, taxografning qurilmalar roʻyxatida esa telefonni oʻchiring va qaytadan juftlang. Haydovchi kartasi almashtirilgach, qaytadan juftlash kerak.",
-  "tachoUnverified": "Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering."
+  "tachoUnverified": "Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering.",
+  "tachoSoftware": "Dastur versiyasi",
+  "tachoUpdateNeeded": "Taxografga dasturni {model} gacha yangilash kerak: busiz ilovalar bilan aloqa ishlamasligi mumkin. Yangilanish ustaxonada, odatda kalibrlashda oʻrnatiladi.",
+  "tachoUpdateHint": "Taxograf koʻrinmayaptimi yoki javob bermayaptimi? VDO DTCO 4.1 ilovalar bilan faqat 4.1a gacha yangilangandan keyin ishlaydi: uni ustaxonada kalibrlashda oʻrnatishadi."
 }

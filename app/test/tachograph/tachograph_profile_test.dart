@@ -155,4 +155,56 @@ void main() {
       );
     });
   });
+
+  group('BT-35: нужно ли тахографу обновление ПО', () {
+    const vdo = TachographProfiles.vdoDtco;
+
+    test('VDO: DTCO 4.1 (04.01.26) — нужно, 4.1a (04.01.36) и новее — нет', () {
+      expect(vdo.updateTo, 'DTCO 4.1a');
+      expect(vdo.needsUpdate('04.01.26'), isTrue);
+      expect(vdo.needsUpdate('04.01.35'), isTrue);
+      expect(vdo.needsUpdate('04.01.36'), isFalse);
+      expect(vdo.needsUpdate('04.01.40'), isFalse);
+      expect(vdo.needsUpdate('04.02.00'), isFalse);
+      expect(vdo.needsUpdate('V04.01.40'), isFalse);
+    });
+
+    test('версии нет или она в другом виде — не знаем, не пугаем', () {
+      expect(vdo.needsUpdate(null), isNull);
+      expect(vdo.needsUpdate('1619'), isNull);
+      expect(vdo.needsUpdate('05.00.01'), isNull);
+      expect(vdo.needsUpdate('A2C1234567'), isNull);
+    });
+
+    test('Stoneridge и общий Smart 2 — минимум неизвестен', () {
+      expect(TachographProfiles.stoneridgeSe5000.needsUpdate('1014'), isNull);
+      expect(TachographProfiles.smart2.needsUpdate('04.01.26'), isNull);
+    });
+  });
+
+  group('BT-36: адаптеры к тахографу — не тахограф', () {
+    test(
+      'SmartLink, Tacholink, DLK — адаптеры, в списке тахографов их нет',
+      () {
+        for (final name in [
+          'VDO SmartLink',
+          'SMARTLINK-1234',
+          'Tacholink 2',
+          'TACHO LINK',
+          'DLK Pro BT',
+        ]) {
+          final device = named(name, its: true);
+          expect(device.isAdapter, isTrue, reason: name);
+          expect(device.looksLikeTachograph, isFalse, reason: name);
+        }
+      },
+    );
+
+    test('тахографы — не адаптеры', () {
+      for (final name in ['DTCO-ABC 1234X', 'SE5000-00000001', 'TACHO-1']) {
+        expect(named(name).isAdapter, isFalse, reason: name);
+        expect(named(name).looksLikeTachograph, isTrue, reason: name);
+      }
+    });
+  });
 }

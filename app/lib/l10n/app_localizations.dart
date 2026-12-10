@@ -4814,6 +4814,24 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Этот тахограф с TachoGo ещё не проверен: данные покажем, но журнал по ним вести не будем. Сверьте цифры с экраном тахографа; что-то не так — сообщите о проблеме.'**
   String get tachoUnverified;
+
+  /// Строка на экране подключённого тахографа: версия его ПО
+  ///
+  /// In ru, this message translates to:
+  /// **'Версия ПО'**
+  String get tachoSoftware;
+
+  /// Плашка: версия ПО тахографа старше нужной для приложений; model — до чего обновить, например «DTCO 4.1a»
+  ///
+  /// In ru, this message translates to:
+  /// **'Тахографу нужно обновление ПО до {model}: без него связь с приложениями может не работать. Обновление ставят в мастерской, обычно при калибровке.'**
+  String tachoUpdateNeeded(String model);
+
+  /// Подсказка при поиске и ошибках: VDO DTCO 4.1 работает с приложениями только после обновления до 4.1a в мастерской
+  ///
+  /// In ru, this message translates to:
+  /// **'Тахограф не виден или не отвечает? VDO DTCO 4.1 работает с приложениями только после обновления до 4.1a: его ставят в мастерской при калибровке.'**
+  String get tachoUpdateHint;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:tachogo/features/tachograph/tachograph_screen.dart';
 import 'package:tachogo/tachograph/exchange_log.dart';
 import 'package:tachogo/tachograph/tachograph_platform.dart';
 import 'package:tachogo/tachograph/tachograph_providers.dart';
+import 'package:tachogo/tachograph/tachograph_values.dart';
 
 import '../support/app_harness.dart';
 import 'fake_tachograph.dart';
@@ -294,6 +296,61 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(find.textContaining('переключается по тахографу'), findsNothing);
+      await unmount(tester);
+    });
+  });
+
+  group('BT-35: обновление ПО тахографа', () {
+    Future<void> connectWith(WidgetTester tester, String version) async {
+      await pump(
+        tester,
+        FakeTachographPlatform(
+          port: () => FakeTachographPort(
+            values: {
+              ...drivingValues(),
+              TachoDid.softwareVersion.id: ascii.encode(version),
+            },
+          ),
+        ),
+      );
+      await tester.tap(find.text('Найти тахограф'));
+      await exchange(tester);
+      await tester.tap(find.text('DTCO 4.1a'));
+      await exchange(tester);
+      await exchange(tester);
+    }
+
+    testWidgets('DTCO 4.1 без обновления — плашка «нужно обновление» и '
+        'версия ПО', (tester) async {
+      await connectWith(tester, '04.01.26');
+      expect(
+        find.textContaining('нужно обновление ПО до DTCO 4.1a'),
+        findsOneWidget,
+      );
+      expect(find.text('Версия ПО'), findsOneWidget);
+      expect(find.text('04.01.26'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('4.1a — версия есть, плашки нет', (tester) async {
+      await connectWith(tester, '04.01.40');
+      expect(find.text('04.01.40'), findsOneWidget);
+      expect(find.textContaining('нужно обновление'), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('поиск и «не тахограф» — подсказка про DTCO 4.1; у '
+        'Stoneridge её нет', (tester) async {
+      await pump(
+        tester,
+        FakeTachographPlatform(failure: ConnectFailure.notTachograph),
+      );
+      await tester.tap(find.text('Найти тахограф'));
+      await exchange(tester);
+      expect(find.textContaining('VDO DTCO 4.1 работает'), findsOneWidget);
+      await tester.tap(find.text('DTCO 4.1a'));
+      await exchange(tester);
+      expect(find.textContaining('VDO DTCO 4.1 работает'), findsOneWidget);
       await unmount(tester);
     });
   });

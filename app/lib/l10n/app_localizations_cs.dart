@@ -3072,4 +3072,16 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get tachoUnverified =>
       'Tento tachograf zatím není s TachoGo vyzkoušený: data ukážeme, ale deník podle nich vést nebudeme. Porovnejte čísla s displejem tachografu, a pokud něco nesedí, nahlaste problém.';
+
+  @override
+  String get tachoSoftware => 'Verze softwaru';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Tachograf potřebuje aktualizaci softwaru na $model: bez ní nemusí spojení s aplikacemi fungovat. Aktualizaci nahraje servis, obvykle při kalibraci.';
+  }
+
+  @override
+  String get tachoUpdateHint =>
+      'Tachograf není vidět nebo neodpovídá? VDO DTCO 4.1 funguje s aplikacemi až po aktualizaci na 4.1a: nahraje ji servis při kalibraci.';
 }

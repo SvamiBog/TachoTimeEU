@@ -67,7 +67,7 @@ class TachographScreen extends ConsumerWidget {
         _Readings(
           reading,
           report: !logVisible,
-          verified: TachographProfiles.forDevice(device).verified,
+          profile: TachographProfiles.forDevice(device),
         ),
       ],
       TachoConnected() => [
@@ -84,6 +84,10 @@ class TachographScreen extends ConsumerWidget {
           _problem(l, problem, pairingMaker(device, chosen)),
           tone: Tone.violation,
         ),
+        // Не тахограф или молчит — возможно, DTCO 4.1 без обновления
+        if (_maybeOutdated.contains(problem) &&
+            pairingMaker(device, chosen) != TachographMaker.stoneridge)
+          TachoNote(l.tachoUpdateHint),
         if (!logVisible) const _ReportRow(),
       ],
     };
@@ -148,6 +152,15 @@ String _blocked(AppLocalizations l, BluetoothReadiness reason) =>
       BluetoothReadiness.ready || BluetoothReadiness.unknown => l.tachoFailScan,
     };
 
+/// Ошибки, при которых тахограф VDO может быть DTCO 4.1 без обновления до
+/// 4.1a: с ним приложения по Bluetooth не работают.
+const Set<TachoProblem> _maybeOutdated = {
+  TachoProblem.connect,
+  TachoProblem.notTachograph,
+  TachoProblem.noAnswer,
+  TachoProblem.refused,
+};
+
 /// Что случилось; как сопрячь — по руководству тахографа [maker].
 String _problem(
   AppLocalizations l,
@@ -209,6 +222,10 @@ class _Searching extends ConsumerWidget {
           ],
         ),
         TachoNote(l.tachoSearchHint),
+        // Не виден — возможно, DTCO 4.1 без обновления до 4.1a
+        if (ref.watch(tachographMakerChoiceProvider) !=
+            TachographMaker.stoneridge)
+          TachoNote(l.tachoUpdateHint),
       ],
     );
   }
@@ -217,15 +234,16 @@ class _Searching extends ConsumerWidget {
 /// What the tachograph reports: the activity now, today, the week and what
 /// is left; a row is shown only if the tachograph gave its value.
 class _Readings extends StatelessWidget {
-  const new(this.reading, {required this.report, required this.verified});
+  const new(this.reading, {required this.report, required this.profile});
 
   final TachographReading reading;
 
   /// Строка «Сообщить о проблеме» под данными.
   final bool report;
 
-  /// Тахограф проверен и ведёт журнал (BT-20); нет — только показ.
-  final bool verified;
+  /// Профиль тахографа: проверен ли он и ведёт ли журнал (BT-20), какое ПО
+  /// ему нужно (BT-35).
+  final TachographProfile profile;
 
   @override
   Widget build(BuildContext context) {
@@ -246,9 +264,13 @@ class _Readings extends StatelessWidget {
       (l.tachoShiftLeft, r.shiftDrivingLeft),
       (l.tachoWeekLeft, r.weekDrivingLeft),
     ];
+    final software = r.softwareVersion;
+    final updateTo = profile.updateTo;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (updateTo != null && profile.needsUpdate(software) == true)
+          _Banner(l.tachoUpdateNeeded(updateTo)),
         if (r.consentMissing)
           _Banner(l.tachoNoConsent)
         else if (!r.hasDriverData)
@@ -261,13 +283,15 @@ class _Readings extends StatelessWidget {
               _DurationRow(label: l.tachoCurrentActivity, value: d),
             if (r.driver2Mode case final mode?)
               _TextRow(label: l.tachoCoDriver, value: l.modeName(mode)),
+            if (software != null)
+              _TextRow(label: l.tachoSoftware, value: software, digits: true),
           ],
         ),
         ..._section(l.sectionToday, today),
         ..._section(l.sectionWeek, week),
         ..._section(l.tachoLeftSection, left),
         // Непроверенный тахограф журнал не ведёт — так и пишем
-        TachoNote(verified ? l.tachoNote : l.tachoUnverified),
+        TachoNote(profile.verified ? l.tachoNote : l.tachoUnverified),
         if (report) const _ReportRow(),
       ],
     );
@@ -349,17 +373,23 @@ class _DurationRow extends StatelessWidget {
 
 /// "Label — text".
 class _TextRow extends StatelessWidget {
-  const new({required this.label, required this.value});
+  const new({required this.label, required this.value, this.digits = false});
 
   final String label;
   final String value;
+
+  /// Значение — цифры (версия ПО): моноширинным шрифтом.
+  final bool digits;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
     child: CardRow(
       child: ValueRowLayout(
         text: Text(label, style: AppTextStyles.rowTitle),
-        value: Text(value, style: AppTextStyles.rowTitle),
+        value: Text(
+          value,
+          style: digits ? AppTextStyles.value : AppTextStyles.rowTitle,
+        ),
       ),
     ),
   );

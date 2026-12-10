@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Až tachograf ukáže, že párování skončilo, klepněte na tlačítko níže a vyberte tachograf.",
   "tachoSeFailNotBonded": "Telefon zatím není spárovaný s tachografem. V menu tachografu: Nastavení → Bluetooth → Spárovat nové zařízení, pak do 5 minut vyberte tachograf v nastavení Bluetooth telefonu. Potom se sem vraťte.",
   "tachoSeFailPairing": "Párování se nedokončilo. Odeberte tachograf v nastavení Bluetooth telefonu a telefon ze seznamu zařízení tachografu a spárujte je znovu. Po výměně karty řidiče je třeba párovat znovu.",
-  "tachoUnverified": "Tento tachograf zatím není s TachoGo vyzkoušený: data ukážeme, ale deník podle nich vést nebudeme. Porovnejte čísla s displejem tachografu, a pokud něco nesedí, nahlaste problém."
+  "tachoUnverified": "Tento tachograf zatím není s TachoGo vyzkoušený: data ukážeme, ale deník podle nich vést nebudeme. Porovnejte čísla s displejem tachografu, a pokud něco nesedí, nahlaste problém.",
+  "tachoSoftware": "Verze softwaru",
+  "tachoUpdateNeeded": "Tachograf potřebuje aktualizaci softwaru na {model}: bez ní nemusí spojení s aplikacemi fungovat. Aktualizaci nahraje servis, obvykle při kalibraci.",
+  "tachoUpdateHint": "Tachograf není vidět nebo neodpovídá? VDO DTCO 4.1 funguje s aplikacemi až po aktualizaci na 4.1a: nahraje ji servis při kalibraci."
 }

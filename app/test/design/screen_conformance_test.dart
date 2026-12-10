@@ -47,9 +47,11 @@ import 'package:tachogo/l10n/app_localizations.dart';
 import 'package:tachogo/tachograph/tachograph_platform.dart';
 import 'package:tachogo/tachograph/tachograph_profile.dart';
 import 'package:tachogo/tachograph/tachograph_providers.dart';
+import 'package:tachogo/tachograph/tachograph_values.dart';
 
 import '../support/app_harness.dart';
 import '../support/journal_fixtures.dart';
+import '../tachograph/fake_tachograph.dart';
 import '../tachograph/fake_tachograph_platform.dart';
 import 'text_contrast.dart';
 
@@ -120,15 +122,27 @@ _Journal _repaidCompensation() {
 
 /// Экран тахографа на поддельном DTCO: поиск, подключение, ошибка; [log] —
 /// журнал обмена на экране, как в сборке разработчика; [devices] и [bond] —
-/// что найдёт поиск и сопряжён ли телефон.
+/// что найдёт поиск и сопряжён ли телефон; [software] — версия ПО, которую
+/// он сообщит.
 List<Override> _tachograph({
   ConnectFailure? failure,
   bool log = false,
   List<FoundDevice> devices = const [dtco, headphones],
   BondState bond = BondState.bonded,
+  String? software,
 }) => [
   tachographPlatformProvider.overrideWithValue(
-    FakeTachographPlatform(failure: failure, devices: devices, bond: bond),
+    FakeTachographPlatform(
+      failure: failure,
+      devices: devices,
+      bond: bond,
+      port: () => FakeTachographPort(
+        values: {
+          ...drivingValues(),
+          if (software != null) TachoDid.softwareVersion.id: software.codeUnits,
+        },
+      ),
+    ),
   ),
   tachographLogVisibleProvider.overrideWithValue(log),
   ...fastTachographSession(),
@@ -144,6 +158,7 @@ final _overrides = <String, List<Override> Function()>{
   'Тахограф · Stoneridge': _tachograph,
   'Тахограф · Stoneridge не сопряжён': () =>
       _tachograph(devices: const [se5000], bond: BondState.none),
+  'Тахограф · нужно обновление': () => _tachograph(software: '04.01.26'),
 };
 
 /// Обмен с поддельным тахографом идёт по поддельному времени теста.
@@ -362,6 +377,15 @@ final _screens = <String, _Screen>{
   'Тахограф · Stoneridge не сопряжён': (
     build: TachographScreen.new,
     open: _openTachograph(connect: true, device: se5000),
+  ),
+  'Тахограф · нужно обновление': (
+    build: TachographScreen.new,
+    open: (tester, l) async {
+      await _openTachograph(connect: true)(tester, l);
+      await _tachographExchange(tester);
+      // Плашка — то, ради чего экран: без неё проверять нечего
+      expect(find.text(l.tachoUpdateNeeded('DTCO 4.1a')), findsOneWidget);
+    },
   ),
   'Инструкция · своя перевозка': (
     build: GuideScreen.new,

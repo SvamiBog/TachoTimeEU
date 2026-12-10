@@ -3075,4 +3075,16 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get tachoUnverified =>
       'Цей тахограф із TachoGo ще не перевірено: дані покажемо, але журнал за ними вести не будемо. Звірте цифри з екраном тахографа; щось не так — повідомте про проблему.';
+
+  @override
+  String get tachoSoftware => 'Версія ПЗ';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Тахографу потрібне оновлення ПЗ до $model: без нього зв’язок із застосунками може не працювати. Оновлення встановлюють у майстерні, зазвичай під час калібрування.';
+  }
+
+  @override
+  String get tachoUpdateHint =>
+      'Тахограф не видно або він не відповідає? VDO DTCO 4.1 працює із застосунками лише після оновлення до 4.1a: його встановлюють у майстерні під час калібрування.';
 }

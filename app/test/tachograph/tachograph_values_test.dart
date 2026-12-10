@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tacho_engine/tacho_engine.dart';
 import 'package:tachogo/tachograph/tachograph_values.dart';
@@ -241,6 +243,48 @@ void main() {
         lastSeen: (mode: DriverMode.driving, at: before),
       );
       expect(target?.since, DateTime.utc(2026, 9, 22, 10, 30));
+    });
+  });
+
+  group('BT-35: версия ПО тахографа', () {
+    test('ASCII — как есть, пустые байты по краям отброшены', () {
+      expect(decodeSoftwareVersion(ascii.encode('04.01.40')), '04.01.40');
+      expect(
+        decodeSoftwareVersion([...ascii.encode(' 04.01.36 '), 0x00, 0xFF]),
+        '04.01.36',
+      );
+    });
+
+    test('двоичные байты — числами через точку', () {
+      expect(decodeSoftwareVersion([4, 1, 36]), '04.01.36');
+    });
+
+    test('пусто — версии нет', () {
+      expect(decodeSoftwareVersion([]), isNull);
+      expect(decodeSoftwareVersion([0xFF, 0xFF]), isNull);
+      expect(decodeSoftwareVersion(ascii.encode('   ')), isNull);
+    });
+
+    test('снимок: F195, без неё — F189', () {
+      TachographReading read(Map<TachoDid, List<int>> values) => decodeReading(
+        at: DateTime.utc(2026, 12, 10),
+        values: values,
+        consentMissing: false,
+      );
+      expect(read({}).softwareVersion, isNull);
+      expect(
+        read({
+          TachoDid.vehicleManufacturerSoftwareVersion: ascii.encode('04.01.26'),
+        }).softwareVersion,
+        '04.01.26',
+      );
+      expect(
+        read({
+          TachoDid.softwareVersion: ascii.encode('04.01.40'),
+          TachoDid.vehicleManufacturerSoftwareVersion: ascii.encode('X'),
+        }).softwareVersion,
+        '04.01.40',
+      );
     });
   });
 }

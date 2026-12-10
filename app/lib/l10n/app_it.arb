@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Quando il tachigrafo mostra che l’associazione è completata, tocca il pulsante qui sotto e scegli il tachigrafo.",
   "tachoSeFailNotBonded": "Il telefono non è ancora associato al tachigrafo. Nel menu del tachigrafo: Impostazioni → Bluetooth → Associa nuovo dispositivo, poi entro 5 minuti scegli il tachigrafo nelle impostazioni Bluetooth del telefono. Quindi torna qui.",
   "tachoSeFailPairing": "L’associazione non è riuscita. Rimuovi il tachigrafo nelle impostazioni Bluetooth del telefono e il telefono dall’elenco dei dispositivi del tachigrafo, poi associali di nuovo. Dopo un cambio di carta del conducente bisogna associarli di nuovo.",
-  "tachoUnverified": "Questo tachigrafo non è ancora stato provato con TachoGo: mostriamo i suoi dati, ma non teniamo il registro in base a essi. Confronta i valori con il display del tachigrafo e, se qualcosa non torna, segnala un problema."
+  "tachoUnverified": "Questo tachigrafo non è ancora stato provato con TachoGo: mostriamo i suoi dati, ma non teniamo il registro in base a essi. Confronta i valori con il display del tachigrafo e, se qualcosa non torna, segnala un problema.",
+  "tachoSoftware": "Versione software",
+  "tachoUpdateNeeded": "Il tachigrafo ha bisogno dell’aggiornamento software a {model}: senza, il collegamento con le app potrebbe non funzionare. Lo installa l’officina, di solito alla taratura.",
+  "tachoUpdateHint": "Il tachigrafo non si vede o non risponde? Un VDO DTCO 4.1 funziona con le app solo dopo l’aggiornamento a 4.1a: lo installa l’officina alla taratura."
 }

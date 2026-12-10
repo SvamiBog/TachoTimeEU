@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Zodra de tachograaf toont dat het koppelen klaar is, tik op de knop hieronder en kies de tachograaf.",
   "tachoSeFailNotBonded": "De telefoon is nog niet gekoppeld met de tachograaf. In het menu van de tachograaf: Instellingen → Bluetooth → Nieuw apparaat koppelen, kies daarna binnen 5 minuten de tachograaf in de Bluetooth-instellingen van de telefoon. Kom dan hier terug.",
   "tachoSeFailPairing": "Het koppelen is niet gelukt. Verwijder de tachograaf in de Bluetooth-instellingen van de telefoon en de telefoon uit de apparatenlijst van de tachograaf, en koppel opnieuw. Na het wisselen van de bestuurderskaart moet je opnieuw koppelen.",
-  "tachoUnverified": "Deze tachograaf is nog niet getest met TachoGo: we tonen de gegevens, maar houden het logboek er niet mee bij. Vergelijk de cijfers met het scherm van de tachograaf en meld een probleem als er iets niet klopt."
+  "tachoUnverified": "Deze tachograaf is nog niet getest met TachoGo: we tonen de gegevens, maar houden het logboek er niet mee bij. Vergelijk de cijfers met het scherm van de tachograaf en meld een probleem als er iets niet klopt.",
+  "tachoSoftware": "Softwareversie",
+  "tachoUpdateNeeded": "De tachograaf heeft een software-update naar {model} nodig: zonder werkt de verbinding met apps mogelijk niet. De werkplaats installeert die, meestal bij de kalibratie.",
+  "tachoUpdateHint": "Tachograaf niet zichtbaar of reageert hij niet? Een VDO DTCO 4.1 werkt pas met apps na de update naar 4.1a: de werkplaats installeert die bij de kalibratie."
 }

@@ -3060,4 +3060,16 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get tachoUnverified =>
       'Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering.';
+
+  @override
+  String get tachoSoftware => 'Dastur versiyasi';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Taxografga dasturni $model gacha yangilash kerak: busiz ilovalar bilan aloqa ishlamasligi mumkin. Yangilanish ustaxonada, odatda kalibrlashda oʻrnatiladi.';
+  }
+
+  @override
+  String get tachoUpdateHint =>
+      'Taxograf koʻrinmayaptimi yoki javob bermayaptimi? VDO DTCO 4.1 ilovalar bilan faqat 4.1a gacha yangilangandan keyin ishlaydi: uni ustaxonada kalibrlashda oʻrnatishadi.';
 }

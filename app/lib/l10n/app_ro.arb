@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Când tahograful arată că asocierea s-a încheiat, apăsați butonul de mai jos și alegeți tahograful.",
   "tachoSeFailNotBonded": "Telefonul nu este încă asociat cu tahograful. În meniul tahografului: Setări → Bluetooth → Asociere dispozitiv nou, apoi în 5 minute alegeți tahograful în setările Bluetooth ale telefonului. După aceea reveniți aici.",
   "tachoSeFailPairing": "Asocierea nu s-a încheiat. Ștergeți tahograful din setările Bluetooth ale telefonului și telefonul din lista de dispozitive a tahografului, apoi asociați-le din nou. După schimbarea cardului de șofer, asocierea trebuie refăcută.",
-  "tachoUnverified": "Acest tahograf nu a fost încă verificat cu TachoGo: vă arătăm datele, dar nu ținem jurnalul după ele. Comparați cifrele cu ecranul tahografului; dacă ceva nu e în regulă, raportați problema."
+  "tachoUnverified": "Acest tahograf nu a fost încă verificat cu TachoGo: vă arătăm datele, dar nu ținem jurnalul după ele. Comparați cifrele cu ecranul tahografului; dacă ceva nu e în regulă, raportați problema.",
+  "tachoSoftware": "Versiune software",
+  "tachoUpdateNeeded": "Tahograful are nevoie de actualizarea software-ului la {model}: fără ea, legătura cu aplicațiile poate să nu funcționeze. Actualizarea se face în atelier, de obicei la calibrare.",
+  "tachoUpdateHint": "Tahograful nu apare sau nu răspunde? VDO DTCO 4.1 funcționează cu aplicațiile doar după actualizarea la 4.1a: o face atelierul la calibrare."
 }

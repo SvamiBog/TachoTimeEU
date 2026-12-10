@@ -33,7 +33,15 @@ enum TachoDid {
   driver1TimeLeftUntilNewDailyRestPeriod(0xF99C),
   driver1TimeLeftUntilNewWeeklyRestPeriod(0xF9A1),
   driver1RemainingDrivingTimeOnCurrentShift(0xF9AF),
-  driver1RemainingDrivingTimeOfCurrentWeek(0xF9B1);
+  driver1RemainingDrivingTimeOfCurrentWeek(0xF9B1),
+
+  /// Версия ПО поставщика (ISO 14229-1, F195): по ней видно, обновлён ли
+  /// тахограф (BT-35). Отдаёт ли её DTCO по ITS — проверяем.
+  softwareVersion(0xF195, personal: false),
+
+  /// Версия ПО по номеру производителя машины (ISO 14229-1, F189) — если
+  /// F195 тахограф не отдаёт.
+  vehicleManufacturerSoftwareVersion(0xF189, personal: false);
 
   new(this.id, {this.personal = true});
 
@@ -111,6 +119,18 @@ String? decodeVin(List<int> value) {
   return text.isEmpty ? null : text;
 }
 
+/// Версия ПО: текст ASCII, как «04.01.40»; двоичные байты — числами через
+/// точку, по две цифры. Пустые байты (0, 0xFF) по краям отброшены.
+String? decodeSoftwareVersion(List<int> value) {
+  final bytes = value.where((b) => b != 0x00 && b != 0xFF).toList();
+  if (bytes.isEmpty) return null;
+  if (bytes.every((b) => b >= 0x20 && b < 0x7F)) {
+    final text = ascii.decode(bytes).trim();
+    return text.isEmpty ? null : text;
+  }
+  return [for (final b in bytes) b.toString().padLeft(2, '0')].join('.');
+}
+
 /// One poll of the tachograph: what it reports for the driver in slot 1 now.
 /// A missing value is null: the tachograph does not support it, the driver
 /// gave no consent, or the answer did not come.
@@ -134,6 +154,7 @@ class TachographReading {
     this.shiftDrivingLeft,
     this.weekDrivingLeft,
     this.coDriverCard,
+    this.softwareVersion,
     this.consentMissing = false,
   });
 
@@ -165,6 +186,9 @@ class TachographReading {
 
   /// Карта водителя во 2-м слоте; null — тахограф не сказал.
   final bool? coDriverCard;
+
+  /// Версия ПО тахографа; null — не отдаёт.
+  final String? softwareVersion;
 
   /// Тахограф не даёт данные водителя: в его меню не включено согласие ITS.
   final bool consentMissing;
@@ -213,6 +237,9 @@ TachographReading decodeReading({
     null => null,
   };
   final vin = values[TachoDid.vehicleIdentificationNumber];
+  final software =
+      values[TachoDid.softwareVersion] ??
+      values[TachoDid.vehicleManufacturerSoftwareVersion];
   final time = values[TachoDid.timeDate];
   final moving = values[TachoDid.driveRecognize];
   final driver1 = values[TachoDid.driver1WorkingState];
@@ -244,6 +271,7 @@ TachographReading decodeReading({
     ),
     weekDrivingLeft: minutes(TachoDid.driver1RemainingDrivingTimeOfCurrentWeek),
     coDriverCard: coDriverCard,
+    softwareVersion: software == null ? null : decodeSoftwareVersion(software),
     consentMissing: consentMissing,
   );
 }

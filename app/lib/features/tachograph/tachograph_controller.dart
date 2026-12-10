@@ -269,6 +269,11 @@ class TachographController extends Notifier<TachoState> {
   Future<void> connect(FoundDevice device) async {
     final attempt = await _restart();
     state = TachoConnecting(device);
+    // К адаптерам не подключаемся — только к тахографам Smart 2
+    if (device.isAdapter) {
+      _fail(attempt, device, TachoProblem.notTachograph, 'adapter');
+      return;
+    }
     // Без сопряжения не подключаемся: тахограф посчитает это неудачной
     // попыткой и после нескольких перестанет отвечать на сопряжение
     final bond = await _platform.bondState(device.id);

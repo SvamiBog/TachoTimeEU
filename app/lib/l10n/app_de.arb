@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Sobald der Fahrtenschreiber die abgeschlossene Kopplung anzeigt, tippen Sie unten auf die Schaltfläche und wählen Sie den Fahrtenschreiber.",
   "tachoSeFailNotBonded": "Das Telefon ist noch nicht mit dem Fahrtenschreiber gekoppelt. Im Menü des Fahrtenschreibers: Einstellungen → Bluetooth → Neues Gerät koppeln, dann innerhalb von 5 Minuten den Fahrtenschreiber in den Bluetooth-Einstellungen des Telefons wählen. Kehren Sie danach hierher zurück.",
   "tachoSeFailPairing": "Die Kopplung wurde nicht abgeschlossen. Entfernen Sie den Fahrtenschreiber in den Bluetooth-Einstellungen des Telefons und das Telefon aus der Geräteliste des Fahrtenschreibers und koppeln Sie neu. Nach einem Wechsel der Fahrerkarte ist eine neue Kopplung nötig.",
-  "tachoUnverified": "Dieser Fahrtenschreiber ist mit TachoGo noch nicht geprüft: Wir zeigen seine Daten, führen danach aber kein Protokoll. Vergleichen Sie die Werte mit dem Display des Fahrtenschreibers und melden Sie ein Problem, wenn etwas nicht stimmt."
+  "tachoUnverified": "Dieser Fahrtenschreiber ist mit TachoGo noch nicht geprüft: Wir zeigen seine Daten, führen danach aber kein Protokoll. Vergleichen Sie die Werte mit dem Display des Fahrtenschreibers und melden Sie ein Problem, wenn etwas nicht stimmt.",
+  "tachoSoftware": "Softwareversion",
+  "tachoUpdateNeeded": "Der Fahrtenschreiber braucht ein Software-Update auf {model}: Ohne es funktioniert die Verbindung mit Apps womöglich nicht. Die Werkstatt spielt es ein, meist bei der Kalibrierung.",
+  "tachoUpdateHint": "Fahrtenschreiber nicht sichtbar oder antwortet nicht? Ein VDO DTCO 4.1 arbeitet erst nach dem Update auf 4.1a mit Apps: Die Werkstatt spielt es bei der Kalibrierung ein."
 }

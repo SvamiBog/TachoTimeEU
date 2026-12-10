@@ -780,5 +780,8 @@
   "tachoSeStepConnect": "Gdy tachograf pokaże, że parowanie zakończone, naciśnij przycisk poniżej i wybierz tachograf.",
   "tachoSeFailNotBonded": "Telefon nie jest jeszcze sparowany z tachografem. W menu tachografu: Ustawienia → Bluetooth → Sparuj nowe urządzenie, potem w ciągu 5 minut wybierz tachograf w ustawieniach Bluetooth telefonu. Następnie wróć tutaj.",
   "tachoSeFailPairing": "Parowanie się nie zakończyło. Usuń tachograf w ustawieniach Bluetooth telefonu, a telefon — z listy urządzeń tachografu, i sparuj je ponownie. Po zmianie karty kierowcy trzeba sparować jeszcze raz.",
-  "tachoUnverified": "Ten tachograf nie został jeszcze sprawdzony z TachoGo: pokażemy dane, ale nie będziemy według nich prowadzić dziennika. Porównaj liczby z ekranem tachografu; jeśli coś się nie zgadza, zgłoś problem."
+  "tachoUnverified": "Ten tachograf nie został jeszcze sprawdzony z TachoGo: pokażemy dane, ale nie będziemy według nich prowadzić dziennika. Porównaj liczby z ekranem tachografu; jeśli coś się nie zgadza, zgłoś problem.",
+  "tachoSoftware": "Wersja oprogramowania",
+  "tachoUpdateNeeded": "Tachograf potrzebuje aktualizacji oprogramowania do {model}: bez niej połączenie z aplikacjami może nie działać. Aktualizację instaluje warsztat, zwykle przy kalibracji.",
+  "tachoUpdateHint": "Tachografu nie widać albo nie odpowiada? VDO DTCO 4.1 działa z aplikacjami dopiero po aktualizacji do 4.1a: instaluje ją warsztat przy kalibracji."
 }

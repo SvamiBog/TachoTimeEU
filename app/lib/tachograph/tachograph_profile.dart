@@ -75,6 +75,8 @@ class TachographProfile {
     ),
     this.cardBusyAroundUtc = const [Duration.zero, Duration(hours: 12)],
     this.cardBusyMargin = const Duration(minutes: 10),
+    this.minSoftware,
+    this.updateTo,
   });
 
   /// Имя профиля в журнале обмена.
@@ -105,6 +107,29 @@ class TachographProfile {
   /// Сколько минут до и после [cardBusyAroundUtc] карту не трогать.
   final Duration cardBusyMargin;
 
+  /// Наименьшая версия ПО, с которой тахограф работает с приложениями;
+  /// null — не знаем.
+  final List<int>? minSoftware;
+
+  /// До чего обновить — для водителя: «DTCO 4.1a».
+  final String? updateTo;
+
+  /// Нужно ли тахографу обновление ПО по его версии [version]: null — не
+  /// знаем (версии нет, минимум не известен или версия в другом виде).
+  bool? needsUpdate(String? version) {
+    final min = minSoftware;
+    if (min == null || version == null) return null;
+    final parts = [
+      for (final m in RegExp(r'\d+').allMatches(version)) int.parse(m[0]!),
+    ];
+    // Другой вид или другая линейка — не сравниваем, чтобы не напугать зря
+    if (parts.length != min.length || parts.first != min.first) return null;
+    for (var i = 0; i < min.length; i++) {
+      if (parts[i] != min[i]) return parts[i] < min[i];
+    }
+    return false;
+  }
+
   @override
   String toString() => 'TachographProfile($id)';
 }
@@ -113,10 +138,16 @@ class TachographProfile {
 abstract final class TachographProfiles {
   /// VDO DTCO 4.1a — проверен на тахографе владельца (BT-11…BT-24): все
   /// паузы и окна — оттуда.
+  ///
+  /// ПО по списку совместимости JRC: DTCO 4.1 — 04.01.26, 4.1a — 04.01.36;
+  /// с 4.1 приложения по Bluetooth не работают, обновление до функций 4.1a
+  /// ставят в мастерской при калибровке (VDO, с лета 2025).
   static const vdoDtco = TachographProfile(
     id: 'vdo-dtco',
     maker: TachographMaker.vdo,
     verified: true,
+    minSoftware: [4, 1, 36],
+    updateTo: 'DTCO 4.1a',
   );
 
   /// Stoneridge SE5000 Smart 2 — не проверен: протокол тот же, паузы и окно

@@ -3047,4 +3047,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tachoUnverified =>
       'This tachograph has not been tested with TachoGo yet: we show its data but do not keep the log from it. Check the figures against the tachograph screen, and if something is off, report a problem.';
+
+  @override
+  String get tachoSoftware => 'Software version';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'The tachograph needs a software update to $model: without it, the link with apps may not work. Workshops install it, usually at calibration.';
+  }
+
+  @override
+  String get tachoUpdateHint =>
+      'Tachograph not visible or not answering? A VDO DTCO 4.1 works with apps only after the update to 4.1a: workshops install it at calibration.';
 }

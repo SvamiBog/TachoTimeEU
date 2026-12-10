@@ -21,6 +21,14 @@ const dtco = FoundDevice(id: 'AA:BB', name: 'DTCO 4.1a', its: true, rssi: -50);
 /// Наушники рядом: не тахограф.
 const headphones = FoundDevice(id: 'CC:DD', name: 'Buds', rssi: -40);
 
+/// Адаптер к тахографу: к нему не подключаемся.
+const smartLink = FoundDevice(
+  id: '11:22',
+  name: 'VDO SmartLink',
+  its: true,
+  rssi: -45,
+);
+
 /// Stoneridge SE5000 Smart 2: имя в рекламе — «SE5000-<серийный>».
 const se5000 = FoundDevice(
   id: 'EE:FF',

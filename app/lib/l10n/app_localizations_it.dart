@@ -3057,4 +3057,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tachoUnverified =>
       'Questo tachigrafo non è ancora stato provato con TachoGo: mostriamo i suoi dati, ma non teniamo il registro in base a essi. Confronta i valori con il display del tachigrafo e, se qualcosa non torna, segnala un problema.';
+
+  @override
+  String get tachoSoftware => 'Versione software';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Il tachigrafo ha bisogno dell’aggiornamento software a $model: senza, il collegamento con le app potrebbe non funzionare. Lo installa l’officina, di solito alla taratura.';
+  }
+
+  @override
+  String get tachoUpdateHint =>
+      'Il tachigrafo non si vede o non risponde? Un VDO DTCO 4.1 funziona con le app solo dopo l’aggiornamento a 4.1a: lo installa l’officina alla taratura.';
 }
