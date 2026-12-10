@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: kunlik haydash {time} — 10 soatdan koʻp",
   "reportViolationSpan": "{date}: ish kuni {time} — {limit} soatdan koʻp",
   "reportViolationRest": "{date}: smenadan keyingi dam olish {time} — yetarli emas",
+  "reportViolationDayDrive": "{date}: kunlik haydash {time} {parts, plural, one{{parts} smenada} other{{parts} smenada}} — 10 soatdan koʻp",
+  "reportViolationDaySpan": "{date}: ish kuni {time} — {limit} soatdan koʻp. Smenalar orasidagi dam olish {rest}, kamida 9 soat kerak",
   "reportViolationWeek": "Hafta {range}: haydash {time} — 56 soatdan koʻp",
   "reportViolationFortnight": "Hafta {range}: ikki haftada {time} — 90 soatdan koʻp",
   "reportMarks": "Belgilar",

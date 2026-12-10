@@ -1580,6 +1580,27 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts diensten',
+      one: '$parts dienst',
+    );
+    return '$date: dagelijkse rijtijd $time in $_temp0 — meer dan 10 u';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: werkdag $time — meer dan $limit u. Rust tussen de diensten $rest, minstens 9 u nodig';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Week $range: rijden $time — meer dan 56 u';
   }

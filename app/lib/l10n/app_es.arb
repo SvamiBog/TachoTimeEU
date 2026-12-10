@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: conducción diaria {time} — más de 10 h",
   "reportViolationSpan": "{date}: jornada de trabajo {time} — más de {limit} h",
   "reportViolationRest": "{date}: descanso tras la jornada {time} — insuficiente",
+  "reportViolationDayDrive": "{date}: conducción diaria {time} en {parts, plural, one{{parts} jornada} other{{parts} jornadas}} — más de 10 h",
+  "reportViolationDaySpan": "{date}: jornada de trabajo {time} — más de {limit} h. Descanso entre jornadas {rest}, se necesitan al menos 9 h",
   "reportViolationWeek": "Semana {range}: conducción {time} — más de 56 h",
   "reportViolationFortnight": "Semana {range}: en dos semanas {time} — más de 90 h",
   "reportMarks": "Signos",

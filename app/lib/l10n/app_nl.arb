@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: dagelijkse rijtijd {time} — meer dan 10 u",
   "reportViolationSpan": "{date}: werkdag {time} — meer dan {limit} u",
   "reportViolationRest": "{date}: rust na de dienst {time} — onvoldoende",
+  "reportViolationDayDrive": "{date}: dagelijkse rijtijd {time} in {parts, plural, one{{parts} dienst} other{{parts} diensten}} — meer dan 10 u",
+  "reportViolationDaySpan": "{date}: werkdag {time} — meer dan {limit} u. Rust tussen de diensten {rest}, minstens 9 u nodig",
   "reportViolationWeek": "Week {range}: rijden {time} — meer dan 56 u",
   "reportViolationFortnight": "Week {range}: in twee weken {time} — meer dan 90 u",
   "reportMarks": "Tekens",

@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date} : conduite journalière {time} — plus de 10 h",
   "reportViolationSpan": "{date} : journée de travail {time} — plus de {limit} h",
   "reportViolationRest": "{date} : repos après le poste {time} — insuffisant",
+  "reportViolationDayDrive": "{date} : conduite journalière {time} sur {parts, plural, one{{parts} poste} other{{parts} postes}} — plus de 10 h",
+  "reportViolationDaySpan": "{date} : journée de travail {time} — plus de {limit} h. Repos entre les postes {rest}, il faut au moins 9 h",
   "reportViolationWeek": "Semaine {range} : conduite {time} — plus de 56 h",
   "reportViolationFortnight": "Semaine {range} : sur deux semaines {time} — plus de 90 h",
   "reportMarks": "Légende",

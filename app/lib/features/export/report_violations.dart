@@ -52,31 +52,51 @@ final class _ViolationTexts {
     article: article ?? type.article,
   );
 
-  /// Вождение за день, рабочий день и отдых после рабочего дня [s].
-  List<ReportViolation> ofDay(JournalDay s) => [
-    if (s.driveLevel == JournalLevel.bad)
-      _of(
-        l.reportViolationDrive(_date(s.start), formatHm(s.driving)),
-        InfringementType.dailyDriveExceeded,
-      ),
-    if (s.spanLevel == JournalLevel.bad)
-      _of(
-        l.reportViolationSpan(
-          _date(s.start),
-          formatHm(s.span),
-          extendedWorkday(crew).inHours,
+  /// Вождение за день, рабочий день и отдых после рабочего дня [s]. У дня
+  /// из нескольких смен текст говорит, за сколько смен вождение и какой был
+  /// отдых между ними: водитель видит причину, а не только сумму (решение
+  /// владельца 10.12.2026).
+  List<ReportViolation> ofDay(JournalDay s) {
+    final date = _date(s.start);
+    final parts = s.parts.length;
+    final limit = extendedWorkday(crew).inHours;
+    return [
+      if (s.driveLevel == JournalLevel.bad)
+        _of(
+          parts > 1
+              ? l.reportViolationDayDrive(date, formatHm(s.driving), parts)
+              : l.reportViolationDrive(date, formatHm(s.driving)),
+          InfringementType.dailyDriveExceeded,
         ),
-        InfringementType.shiftExceeded,
-        workdayArticle(crew),
-      ),
-    // У отдыха отдельного вида нарушения нет — регламент и статья из журнала
-    if (s.restLevel == JournalLevel.bad)
-      (
-        text: l.reportViolationRest(_date(s.start), formatHm(s.rest.duration)),
-        regulation: s.rest.regulation,
-        article: s.rest.article,
-      ),
-  ];
+      if (s.spanLevel == JournalLevel.bad)
+        _of(
+          parts > 1
+              ? l.reportViolationDaySpan(
+                  date,
+                  formatHm(s.span),
+                  limit,
+                  formatHm(_longestRestBetween(s)),
+                )
+              : l.reportViolationSpan(date, formatHm(s.span), limit),
+          InfringementType.shiftExceeded,
+          workdayArticle(crew),
+        ),
+      // У отдыха отдельного вида нарушения нет — регламент и статья из журнала
+      if (s.restLevel == JournalLevel.bad)
+        (
+          text: l.reportViolationRest(date, formatHm(s.rest.duration)),
+          regulation: s.rest.regulation,
+          article: s.rest.article,
+        ),
+    ];
+  }
+
+  /// Самый долгий отдых между сменами дня: из-за него, короче 9 ч, смены
+  /// сложились в один рабочий день.
+  static Duration _longestRestBetween(JournalDay s) => s.parts
+      .take(s.parts.length - 1)
+      .map((p) => p.rest.duration)
+      .fold(Duration.zero, (a, b) => a > b ? a : b);
 
   /// Вождение за неделю [w] и за две недели, которыми она кончается.
   List<ReportViolation> ofWeek(JournalWeek w) {

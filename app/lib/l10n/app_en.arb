@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: daily driving {time} — over 10 h",
   "reportViolationSpan": "{date}: working day {time} — over {limit} h",
   "reportViolationRest": "{date}: rest after the shift {time} — insufficient",
+  "reportViolationDayDrive": "{date}: daily driving {time} across {parts, plural, one{{parts} shift} other{{parts} shifts}} — over 10 h",
+  "reportViolationDaySpan": "{date}: working day {time} — over {limit} h. Rest between shifts was {rest}, at least 9 h is needed",
   "reportViolationWeek": "Week {range}: driving {time} — over 56 h",
   "reportViolationFortnight": "Week {range}: over two weeks {time} — over 90 h",
   "reportMarks": "Marks",

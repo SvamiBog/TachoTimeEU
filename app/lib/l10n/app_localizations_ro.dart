@@ -1588,6 +1588,28 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts de ture',
+      few: '$parts ture',
+      one: '$parts tură',
+    );
+    return '$date: conducere zilnică $time în $_temp0 — peste 10 h';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: zi de lucru $time — peste $limit h. Repaus între ture $rest, dar e nevoie de cel puțin 9 h';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Săptămâna $range: conducere $time — peste 56 h';
   }

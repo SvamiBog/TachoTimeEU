@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: conducere zilnică {time} — peste 10 h",
   "reportViolationSpan": "{date}: zi de lucru {time} — peste {limit} h",
   "reportViolationRest": "{date}: repaus după tură {time} — insuficient",
+  "reportViolationDayDrive": "{date}: conducere zilnică {time} în {parts, plural, one{{parts} tură} few{{parts} ture} other{{parts} de ture}} — peste 10 h",
+  "reportViolationDaySpan": "{date}: zi de lucru {time} — peste {limit} h. Repaus între ture {rest}, dar e nevoie de cel puțin 9 h",
   "reportViolationWeek": "Săptămâna {range}: conducere {time} — peste 56 h",
   "reportViolationFortnight": "Săptămâna {range}: în două săptămâni {time} — peste 90 h",
   "reportMarks": "Marcaje",
