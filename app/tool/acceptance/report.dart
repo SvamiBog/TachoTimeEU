@@ -10,8 +10,8 @@
 /// analyze and pub get step), the JSON reporter output of the engine, app and
 /// device-free integration runs (`engine.json`, `app.json`,
 /// `integration.json`), the lcov reports (`engine.lcov`, `app.lcov`) and the
-/// branch diff of the test folders (`tests.diff`). Prints the Markdown block
-/// «Проверки» for the PR description and exits with 1 when anything failed:
+/// branch diff of the test files (`tests.diff`). Prints the Markdown checks
+/// block for the PR description and exits with 1 when anything failed:
 /// a step, a test, a run that did not finish, or coverage below the
 /// threshold or missing.
 library;
@@ -31,8 +31,13 @@ const _logTail = 5;
 /// Длина первой строки ошибки теста в отчёте.
 const _errorWidth = 160;
 
-/// ID теста в начале названия: `ENG-38: …`, `L10N-09 …` (`docs/testing.md`).
-final _testIdAtStart = RegExp(r'''['"]([A-Z][A-Z0-9]{1,4}-\d{2})\b''');
+/// Название теста с ID в начале (`docs/testing.md`) в строке кода: после
+/// `test(`, `testWidgets(`, `group(` или в начале строки — когда название
+/// перенесено на следующую строку. Строки с ID внутри других строк (данные
+/// тестов, ожидания) не в счёт.
+final _testName = RegExp(
+  r'''^\s*(?:(?:test|testWidgets|group)\w*\(\s*)?['"]([A-Z][A-Z0-9]{1,4}-\d{2})\b''',
+);
 
 /// One failed test, or a test file that did not load.
 class TestFailure {
@@ -203,16 +208,15 @@ Coverage? parseCoverage(String lcov, String part) {
   return found == 0 ? null : Coverage(hit, found);
 }
 
-/// ID тестов, названия которых появились в диффе ветки: строки «+» с
-/// названием, которое начинается с ID (`'ENG-38: …'`). Без повторов, по
-/// порядку.
+/// ID тестов, названия которых появились в диффе ветки: добавленные строки
+/// с названием теста, которое начинается с ID (`test('ENG-38: …'`). Без
+/// повторов, по порядку.
 List<String> addedTestIds(String diff) {
   final ids = <String>{};
   for (final line in const LineSplitter().convert(diff)) {
     if (!line.startsWith('+') || line.startsWith('+++')) continue;
-    for (final match in _testIdAtStart.allMatches(line)) {
-      ids.add(match[1]!);
-    }
+    final match = _testName.firstMatch(line.substring(1));
+    if (match != null) ids.add(match[1]!);
   }
   return ids.toList()..sort(_compareIds);
 }

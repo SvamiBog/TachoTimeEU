@@ -1,0 +1,17 @@
+diff --git a/packages/tacho_engine/test/workday_test.dart b/packages/tacho_engine/test/workday_test.dart
+--- a/packages/tacho_engine/test/workday_test.dart
++++ b/packages/tacho_engine/test/workday_test.dart
+@@ -1,3 +1,14 @@
++// ENG-29 и ENG-30 — в комментарии не считаются
++  test('ENG-38: смена итогом и следующая — один день', () {});
++  test(
++    'ENG-38: отдых 9:00 — два дня',
++    () {},
++  );
++  testWidgets("JRN-16: день из частей", (tester) async {});
++  group('ENG-14 свойства', () {});
++    expect(ids, ['ENG-39', 'ENG-40']);
++    const name = 'ENG-41: данные теста';
+-  test('ENG-37: удалённый тест', () {});
+   test('ENG-36: не изменён', () {});
++  test('L10N-10: новый язык', () {});

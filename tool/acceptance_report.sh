@@ -72,7 +72,8 @@ if [ -z "$base" ]; then
     base=origin/main
   fi
 fi
-git -C "$root" diff "$base...HEAD" -- \
-  "$engine/test" app/test app/integration_test >"$out/tests.diff" 2>/dev/null
+# Только код тестов: в записанных выводах (fixtures) ID — не новые тесты
+git -C "$root" diff "$base...HEAD" -- "$engine/test/*.dart" \
+  'app/test/*.dart' 'app/integration_test/*.dart' >"$out/tests.diff" 2>/dev/null
 
 cd "$root/app" && dart run tool/acceptance/report.dart "$out"

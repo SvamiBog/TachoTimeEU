@@ -12,6 +12,10 @@ import '../../tool/acceptance/report.dart';
 String recorded(String name) =>
     File('test/tool/acceptance/$name').readAsStringSync();
 
+/// Упавший тест из записанного вывода: название — переменной, иначе
+/// отчёт этой ветки посчитал бы его новым тестом JRN-16.
+const _failedTest = 'JRN-16: день из частей — сумма вождения';
+
 const _lcov = '''
 SF:/work/TachoTimeEU/app/lib/data/journal/journal_repository.dart
 LF:100
@@ -84,7 +88,7 @@ void main() {
       expect(run.failures, hasLength(1));
       final failure = run.failures.single;
       expect(failure.file, 'packages/tacho_engine/test/fail_test.dart');
-      expect(failure.name, 'JRN-16: день из частей — сумма вождения');
+      expect(failure.name, _failedTest);
       expect(failure.error, 'Expected: <3>');
     });
 
@@ -141,24 +145,9 @@ void main() {
   });
 
   group('CI-15: ID новых тестов из диффа', () {
-    test('CI-15: только добавленные названия, начинающиеся с ID', () {
-      const diff = '''
-diff --git a/packages/tacho_engine/test/workday_test.dart b/packages/tacho_engine/test/workday_test.dart
---- a/packages/tacho_engine/test/workday_test.dart
-+++ b/packages/tacho_engine/test/workday_test.dart
-@@ -1,3 +1,12 @@
-+// ENG-29 и ENG-30 — в комментарии не считаются
-+  test('ENG-38: смена итогом и следующая — один день', () {});
-+  test(
-+    'ENG-38: отдых 9:00 — два дня',
-+    () {},
-+  );
-+  testWidgets("JRN-16: день из частей", (tester) async {});
-+  group('ENG-14 свойства', () {});
--  test('ENG-37: удалённый тест', () {});
-   test('ENG-36: не изменён', () {});
-+  test('L10N-10: новый язык', () {});
-''';
+    test('CI-15: только добавленные названия тестов, начинающиеся с ID', () {
+      // Дифф — в файле: строки с ID внутри кода теста сами попали бы в отчёт
+      final diff = recorded('branch.diff');
 
       expect(addedTestIds(diff), ['ENG-14', 'ENG-38', 'JRN-16', 'L10N-10']);
     });
@@ -198,7 +187,7 @@ diff --git a/packages/tacho_engine/test/workday_test.dart b/packages/tacho_engin
         text,
         contains(
           '- `packages/tacho_engine/test/fail_test.dart`: '
-          'JRN-16: день из частей — сумма вождения — `Expected: <3>`',
+          '$_failedTest — `Expected: <3>`',
         ),
       );
       expect(text, contains('- итог: **есть ошибки**'));
