@@ -22,13 +22,19 @@ Journal _journal(
   DateTime now, {
   CrewMode crew = CrewMode.solo,
   Map<DateTime, ShiftMeta> meta = const {},
+  List<ManualShift> manual = const [],
 }) {
   final timeline = analyzeTimeline(periods, now);
   return Journal(
     now: now,
     periods: periods,
     timeline: timeline,
-    weeks: buildJournal(timeline: timeline, now: now, crew: crew),
+    weeks: buildJournal(
+      timeline: timeline,
+      now: now,
+      crew: crew,
+      manualShifts: manual,
+    ),
     recordedMeta: meta,
     manualMeta: const {},
   );
@@ -273,6 +279,37 @@ void main() {
       expect(
         around(DateTime.utc(2026, 9, 21, 6), DateTime.utc(2026, 9, 21, 18)),
         [monday],
+      );
+    });
+
+    test('EXP-05: смена итогом и смена по записям после отдыха 2 ч — '
+        'нарушение по сумме дня, отдых между ними — не нарушение', () {
+      final manual = ManualShift(
+        start: DateTime.utc(2026, 9, 23, 6),
+        end: DateTime.utc(2026, 9, 23, 12),
+        driving: const Duration(hours: 6),
+        restKind: RestKind.daily,
+      );
+      final periods = consecutive(DateTime.utc(2026, 9, 23, 14), [
+        (DriverMode.driving, const Duration(hours: 4, minutes: 30)),
+        (DriverMode.rest, const Duration(minutes: 45)),
+        (DriverMode.driving, const Duration(minutes: 30)),
+        (DriverMode.rest, const Duration(hours: 11)),
+      ], open: true);
+      final now = DateTime.utc(2026, 9, 24, 6, 45);
+
+      final violations = reportViolations(
+        _journal(periods, now, manual: [manual]),
+        reportRange(ReportPeriod.week, now),
+        crew: CrewMode.solo,
+        l: l,
+        locale: 'ru',
+      );
+
+      expect(violations.map((v) => v.article), ['6(1)']);
+      expect(
+        violations.single.text,
+        'ср 23.09: суточное вождение 11:00 — больше 10 ч',
       );
     });
 

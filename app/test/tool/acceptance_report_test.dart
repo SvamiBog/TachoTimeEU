@@ -32,7 +32,7 @@ end_of_record
 ''';
 
 AcceptanceInput input({
-  List<StepResult> steps = const [],
+  List<StepResult> steps = const [StepResult('Формат движка', 0, [])],
   TestRun? engine,
   TestRun? app,
   TestRun? integration,
@@ -92,6 +92,24 @@ void main() {
       expect(failure.error, 'Expected: <3>');
     });
 
+    test('CI-15: упавший виджет-тест — причина из напечатанного '
+        'исключения, а не «See exception logs above»', () {
+      final run = parseTestRun(
+        recorded('app_widget_failure.json'),
+        base: 'app',
+      );
+
+      final failure = run.failures.single;
+      expect(failure.file, 'app/test/journal/day_test.dart');
+      expect(
+        failure.error,
+        startsWith(
+          'Expected: exactly one matching candidate; '
+          'Actual: _TextWidgetFinder:<Found 0 widgets',
+        ),
+      );
+    });
+
     test('CI-15: файл не загрузился — это падение, а не тест', () {
       final run = parseTestRun(
         recorded('engine_load_error.json'),
@@ -115,6 +133,43 @@ void main() {
 
       expect(run.finished, isFalse);
       expect(run.ok, isFalse);
+    });
+
+    test('CI-15: ни одного теста или раннер сообщил о неудаче — не '
+        'зелёный', () {
+      const empty =
+          '{"protocolVersion":"0.1.1","type":"start","time":0}\n'
+          '{"count":0,"time":1,"type":"allSuites"}\n'
+          '{"success":true,"type":"done","time":2}\n';
+      final unsuccessful = recorded('app_success.json')
+          .replaceFirst('"success":true', '"success":false');
+
+      final none = parseTestRun(empty, base: 'app');
+      final failed = parseTestRun(unsuccessful, base: 'app');
+
+      expect(none.ok, isFalse);
+      expect(
+        renderReport(input(integration: none)),
+        contains('сценарии без устройства: 0 тестов, **тесты не запускались**'),
+      );
+      expect(failed.ok, isFalse);
+      expect(
+        renderReport(input(app: failed)),
+        contains('4 теста, **раннер сообщил о неудаче**'),
+      );
+    });
+
+    test('CI-15: путь от папки тестов пакета, даже если выше есть папка с '
+        'тем же именем', () {
+      final run = parseTestRun(
+        recorded('engine_failure.json').replaceAll(
+          '"path":"test/fail_test.dart"',
+          '"path":"/home/app/TachoTimeEU/app/test/app/fail_test.dart"',
+        ),
+        base: 'app',
+      );
+
+      expect(run.failures.single.file, 'app/test/app/fail_test.dart');
     });
 
     test('CI-15: строки не из JSON (вывод flutter) пропускаются', () {
@@ -150,6 +205,13 @@ void main() {
       final diff = recorded('branch.diff');
 
       expect(addedTestIds(diff), ['ENG-14', 'ENG-38', 'JRN-16', 'L10N-10']);
+    });
+
+    test('CI-15: несколько ID в начале названия — все', () {
+      expect(addedTestIds("+  test('ENG-14, ENG-38: свойства', () {});\n"), [
+        'ENG-14',
+        'ENG-38',
+      ]);
     });
   });
 
@@ -223,6 +285,28 @@ void main() {
       expect(line(22), endsWith(': 22 теста'));
       expect(line(112), endsWith(': 112 тестов'));
       expect(line(1521), endsWith(': 1521 тест'));
+    });
+
+    test('CI-15: нет шагов формата и анализа или диффа с main — так и '
+        'написано', () {
+      final noSteps = AcceptanceInput(
+        steps: const [],
+        engine: input().engine,
+        app: input().app,
+        integration: input().integration,
+        engineCoverage: const Coverage(1, 1),
+        dataCoverage: const Coverage(1, 1),
+        newTestIds: null,
+      );
+
+      expect(noSteps.ok, isFalse);
+      expect(
+        renderReport(noSteps),
+        allOf(
+          contains('analyze --fatal-infos: **нет вывода шагов**'),
+          contains('новые тесты с ID: **не удалось сравнить ветку с main**'),
+        ),
+      );
     });
 
     test('CI-15: нет вывода тестов — не зелёное', () {

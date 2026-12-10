@@ -116,7 +116,10 @@ class JournalShift {
 /// A working day in the journal: one shift, or several when the rest after a
 /// manual shift was shorter than 9 h and the next shift went on with the same
 /// day (ENG-29). Totals and highlights are the day's; the rest after the day
-/// is the rest after its last part.
+/// is the rest after its last part. As on the home screen, only a manual
+/// shift is continued: a recorded shift ends with a rest of 9 h or more by
+/// definition. In a corrupted journal with two manual shifts overlapping
+/// before one shift, the farther one keeps a day of its own (`ManualDays`).
 @immutable
 class JournalDay {
   const new({

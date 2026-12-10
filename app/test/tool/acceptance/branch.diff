@@ -15,3 +15,4 @@ diff --git a/packages/tacho_engine/test/workday_test.dart b/packages/tacho_engin
 -  test('ENG-37: удалённый тест', () {});
    test('ENG-36: не изменён', () {});
 +  test('L10N-10: новый язык', () {});
++  test('ENG-14, ENG-38: два ID в одном названии', () {});

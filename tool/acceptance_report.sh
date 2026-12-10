@@ -10,7 +10,8 @@
 #   ACCEPTANCE_BASE=origin/main tool/acceptance_report.sh
 #
 # ACCEPTANCE_BASE — с чем сравнивать ветку для списка новых ID тестов
-# (по умолчанию main, если есть, иначе origin/main).
+# (по умолчанию origin/main, если есть, иначе main); сравниваются только
+# закоммиченные изменения.
 
 set -u
 
@@ -64,16 +65,22 @@ tests 'Тесты приложения' app app-test.log \
 [ -f "$root/app/coverage/lcov.info" ] &&
   cp "$root/app/coverage/lcov.info" "$out/app.lcov"
 
+# С чем сравнивать: origin/main — свежее локального main, если тот давно
+# не обновляли
 base=${ACCEPTANCE_BASE:-}
 if [ -z "$base" ]; then
-  if git -C "$root" rev-parse -q --verify main >/dev/null; then
-    base=main
-  else
+  if git -C "$root" rev-parse -q --verify origin/main >/dev/null; then
     base=origin/main
+  else
+    base=main
   fi
 fi
-# Только код тестов: в записанных выводах (fixtures) ID — не новые тесты
-git -C "$root" diff "$base...HEAD" -- "$engine/test/*.dart" \
-  'app/test/*.dart' 'app/integration_test/*.dart' >"$out/tests.diff" 2>/dev/null
+# Только код тестов: в записанных выводах (fixtures) ID — не новые тесты.
+# Нет базы — файла нет, и отчёт так и скажет
+if ! git -C "$root" diff "$base...HEAD" -- "$engine/test/*.dart" \
+  'app/test/*.dart' 'app/integration_test/*.dart' >"$out/tests.diff" \
+  2>"$out/tests-diff.log"; then
+  rm -f "$out/tests.diff"
+fi
 
 cd "$root/app" && dart run tool/acceptance/report.dart "$out"

@@ -16,11 +16,18 @@ List<JournalDay> journalDays(
   List<ActivityPeriod> periods,
   DateTime now, {
   List<ManualShift> manual = const [],
+  CrewMode crew = CrewMode.solo,
 }) => [
   for (final w in buildJournal(
-    timeline: calc(periods, now, manual: manual).timeline,
+    timeline: calc(
+      periods,
+      now,
+      manual: manual,
+      settings: ComplianceSettings(crew: crew),
+    ).timeline,
     now: now,
     manualShifts: manual,
+    crew: crew,
   ))
     ...w.days,
 ]..sort((a, b) => a.start.compareTo(b.start));
@@ -225,6 +232,48 @@ void main() {
     expect(current.shifts, hasLength(2));
   });
 
+  group('ENG-38: отдых после дня из частей', () {
+    final manual = totals('2026-09-23 06:00', '2026-09-23 11:00', '4:00');
+
+    test('ENG-38: недельный — после последней части, сокращённый', () {
+      final log = recordedFrom('2026-09-23 13:00', [
+        drive('3:00'),
+        rest('30:00'),
+        drive('1:00'),
+      ]);
+
+      final weeks = buildJournal(
+        timeline: calc(log.periods, log.now, manual: [manual]).timeline,
+        now: log.now,
+        manualShifts: [manual],
+      );
+      final wednesday = weeks.single.days.last;
+
+      expect(wednesday.parts, hasLength(2));
+      expect(wednesday.rest.kind, RestKind.weekly);
+      expect(wednesday.rest.status, RestStatus.reduced);
+      expect(wednesday.restLevel, JournalLevel.warn);
+      expect(weeks.single.weeklyRests.single.start, wednesday.end);
+    });
+
+    test('ENG-38: отдых после дня идёт — день «живой», статуса нет', () {
+      final log = recordedFrom('2026-09-23 13:00', [
+        drive('3:00'),
+        rest('10:00'),
+      ]);
+
+      final day = journalDays(log.periods, log.now, manual: [manual]).single;
+
+      expect(day.parts, hasLength(2));
+      expect(day.end, utc('2026-09-23 16:00'));
+      expect(day.span, dur('10:00'));
+      expect(day.live, isTrue);
+      expect(day.rest.ongoing, isTrue);
+      expect(day.rest.status, isNull);
+      expect(day.restEnd, isNull);
+    });
+  });
+
   group('ENG-38: подсветка — по сумме дня', () {
     List<JournalDay> day(Object manualDriving, {String end = '17:00'}) {
       final manual = totals(
@@ -342,6 +391,82 @@ void main() {
       expect(wednesday.rest.status, RestStatus.full);
       expect(calc(log.periods, log.now, manual: [manual]).reducedRestsUsed, 0);
     });
+
+    test('ENG-38: отдых 2:59 между частями — не первая часть 3 + 9: 9 ч в '
+        'окне — сокращённый', () {
+      final manual = totals('2026-09-23 06:00', '2026-09-23 10:00', '3:00');
+      final log = recordedFrom('2026-09-23 12:59', [
+        drive('2:00'),
+        work('5:00'),
+        rest('9:00'),
+        drive('1:00'),
+      ]);
+
+      final wednesday = journalDays(
+        log.periods,
+        log.now,
+        manual: [manual],
+      ).first;
+
+      expect(wednesday.rest.split, isFalse);
+      expect(wednesday.rest.status, RestStatus.reduced);
+      expect(calc(log.periods, log.now, manual: [manual]).reducedRestsUsed, 1);
+    });
+
+    for (final (end, status) in [
+      ('21:00', RestStatus.reduced),
+      ('21:01', RestStatus.insufficient),
+    ]) {
+      test('ENG-38: день 06:00–$end, отдых 11 ч — в окне до 06:00 '
+          '${status == RestStatus.reduced ? '9:00, сокращённый' : '8:59, '
+                    'недостаточный'}', () {
+        final manual = totals('2026-09-23 06:00', '2026-09-23 12:00', '4:00');
+        final log = recordedFrom('2026-09-23 14:00', [
+          drive('2:00'),
+          work(
+            durationBetween(utc('2026-09-23 16:00'), utc('2026-09-23 $end')),
+          ),
+          rest('11:00'),
+          drive('1:00'),
+        ]);
+
+        final wednesday = journalDays(
+          log.periods,
+          log.now,
+          manual: [manual],
+        ).first;
+
+        expect(wednesday.rest.status, status);
+      });
+    }
+
+    for (final (end, status) in [
+      ('03:00', RestStatus.reduced),
+      ('03:01', RestStatus.insufficient),
+    ]) {
+      test('ENG-38: экипаж — окно 30 ч от начала дня: конец дня в $end, '
+          'отдых 10 ч — ${status.name}', () {
+        final manual = totals('2026-09-23 06:00', '2026-09-23 12:00', '4:00');
+        final log = recordedFrom('2026-09-23 14:00', [
+          drive('2:00'),
+          work(
+            durationBetween(utc('2026-09-23 16:00'), utc('2026-09-24 $end')),
+          ),
+          rest('10:00'),
+          drive('1:00'),
+        ]);
+
+        final wednesday = journalDays(
+          log.periods,
+          log.now,
+          manual: [manual],
+          crew: CrewMode.team,
+        ).first;
+
+        expect(wednesday.parts, hasLength(2));
+        expect(wednesday.rest.status, status);
+      });
+    }
 
     test('ENG-38: обе части итогом — окно тоже от начала первой', () {
       final first = totals('2026-09-23 06:00', '2026-09-23 12:00', '4:00');

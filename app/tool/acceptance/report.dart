@@ -36,8 +36,12 @@ const _errorWidth = 160;
 /// перенесено на следующую строку. Строки с ID внутри других строк (данные
 /// тестов, ожидания) не в счёт.
 final _testName = RegExp(
-  r'''^\s*(?:(?:test|testWidgets|group)\w*\(\s*)?['"]([A-Z][A-Z0-9]{1,4}-\d{2})\b''',
+  '^\\s*(?:(?:test|testWidgets|group)\\w*\\(\\s*)?[\'"]'
+  '($_id(?:,\\s*$_id)*)\\b',
 );
+
+/// ID теста: серия и номер (`ENG-38`, `L10N-09`).
+const _id = r'[A-Z][A-Z0-9]{1,4}-\d{2}';
 
 /// One failed test, or a test file that did not load.
 class TestFailure {
@@ -60,6 +64,7 @@ class TestRun {
     required this.skipped,
     required this.failures,
     required this.finished,
+    this.success = true,
   });
 
   /// Тесты без служебных «loading …», которые прошли успешно.
@@ -73,7 +78,13 @@ class TestRun {
   /// В выводе есть событие `done`: прогон дошёл до конца, а не оборвался.
   final bool finished;
 
-  bool get ok => finished && failures.isEmpty;
+  /// Итог прогона из события `done`: false — раннер счёл прогон неудачным,
+  /// даже если упавших тестов в выводе нет.
+  final bool success;
+
+  /// Зелёный — дошёл до конца, успешен, без падений и хотя бы один тест
+  /// прошёл: пустой прогон («No tests ran») — не зелёный.
+  bool get ok => finished && success && failures.isEmpty && total > 0;
 }
 
 /// Line coverage of the files under one path.
@@ -107,10 +118,13 @@ TestRun parseTestRun(String log, {required String base}) {
   final names = <int, String>{};
   final suiteOf = <int, int>{};
   final errors = <int, String>{};
+  // Виджет-тест пишет причину в вывод, а в ошибке — «See exception logs»
+  final printed = <int, String>{};
   final failures = <TestFailure>[];
   var total = 0;
   var skipped = 0;
   var finished = false;
+  var success = false;
 
   for (final line in const LineSplitter().convert(log)) {
     final event = _decode(line);
@@ -127,11 +141,17 @@ TestRun parseTestRun(String log, {required String base}) {
         final id = test['id']! as int;
         names[id] = test['name']! as String;
         suiteOf[id] = test['suiteID']! as int;
+      case 'print':
+        final message = event['message'];
+        if (message is String && message.contains(_flutterException)) {
+          printed.putIfAbsent(event['testID']! as int, () => message);
+        }
       case 'error':
         // Первая ошибка теста — причина, следующие обычно её следствие.
+        final id = event['testID']! as int;
         errors.putIfAbsent(
-          event['testID']! as int,
-          () => _firstLine(event['error']! as String),
+          id,
+          () => _reason(event['error']! as String, printed[id]),
         );
       case 'testDone':
         final id = event['testID']! as int;
@@ -151,6 +171,7 @@ TestRun parseTestRun(String log, {required String base}) {
         }
       case 'done':
         finished = true;
+        success = event['success'] == true;
     }
   }
   return TestRun(
@@ -158,6 +179,7 @@ TestRun parseTestRun(String log, {required String base}) {
     skipped: skipped,
     failures: failures,
     finished: finished,
+    success: success,
   );
 }
 
@@ -172,10 +194,45 @@ Map<String, Object?>? _decode(String line) {
 
 String _displayPath(String path, String base) {
   final normalized = path.replaceAll(r'\', '/');
-  final marker = '/$base/';
-  final at = normalized.lastIndexOf(marker);
-  if (at >= 0) return normalized.substring(at + 1);
-  return '$base/$normalized';
+  if (!normalized.startsWith('/') && !normalized.contains(':/')) {
+    return '$base/$normalized';
+  }
+  // Абсолютный путь: от папки тестов пакета — папка с тем же именем выше
+  // по пути или внутри тестов не мешает
+  for (final folder in ['test', 'integration_test']) {
+    final at = normalized.indexOf('/$base/$folder/');
+    if (at >= 0) return normalized.substring(at + 1);
+  }
+  return normalized;
+}
+
+/// Заголовок исключения, которое flutter_test печатает перед ошибкой
+/// «Test failed. See exception logs above.».
+const _flutterException = 'EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK';
+
+/// Причина падения: первая строка ошибки, а у виджет-теста — «Expected: …;
+/// Actual: …» или первая строка исключения из напечатанного [printed].
+String _reason(String error, String? printed) {
+  if (printed == null || !error.startsWith('Test failed.')) {
+    return _firstLine(error);
+  }
+  final lines = [
+    for (final l in printed.split('\n'))
+      if (l.trim().isNotEmpty) l.trim(),
+  ];
+  final expected = lines.indexWhere((l) => l.startsWith('Expected:'));
+  if (expected >= 0) {
+    final actual = expected + 1 < lines.length ? lines[expected + 1] : '';
+    return _firstLine(
+      actual.startsWith('Actual:')
+          ? '${lines[expected]}; $actual'
+          : lines[expected],
+    );
+  }
+  final thrown = lines.indexWhere((l) => l.contains('was thrown'));
+  return _firstLine(
+    thrown >= 0 && thrown + 1 < lines.length ? lines[thrown + 1] : error,
+  );
 }
 
 String _firstLine(String text) {
@@ -216,7 +273,7 @@ List<String> addedTestIds(String diff) {
   for (final line in const LineSplitter().convert(diff)) {
     if (!line.startsWith('+') || line.startsWith('+++')) continue;
     final match = _testName.firstMatch(line.substring(1));
-    if (match != null) ids.add(match[1]!);
+    if (match != null) ids.addAll(match[1]!.split(RegExp(r',\s*')));
   }
   return ids.toList()..sort(_compareIds);
 }
@@ -269,9 +326,12 @@ class AcceptanceInput {
   final TestRun? integration;
   final Coverage? engineCoverage;
   final Coverage? dataCoverage;
-  final List<String> newTestIds;
+
+  /// null — дифф ветки против `main` не получен.
+  final List<String>? newTestIds;
 
   bool get ok =>
+      steps.isNotEmpty &&
       steps.every((s) => s.ok) &&
       [engine, app, integration].every((r) => r != null && r.ok) &&
       _meets(engineCoverage, engineCoverageMin) &&
@@ -288,7 +348,9 @@ String renderReport(AcceptanceInput input) {
     ..writeln('### Проверки')
     ..writeln()
     ..writeln(
-      failedSteps.isEmpty
+      input.steps.isEmpty
+          ? '- dart format, analyze --fatal-infos: **нет вывода шагов**'
+          : failedSteps.isEmpty
           ? '- dart format, analyze --fatal-infos: чисто'
           : '- dart format, analyze --fatal-infos: **упало** — '
                 '${failedSteps.map((s) => s.label).join(', ')}',
@@ -304,7 +366,7 @@ String renderReport(AcceptanceInput input) {
     ..writeln('- сценарии без устройства: ${_run(input.integration)}')
     ..writeln(
       '- новые тесты с ID: '
-      '${input.newTestIds.isEmpty ? 'нет' : input.newTestIds.join(', ')}',
+      '${_ids(input.newTestIds)}',
     )
     ..writeln(
       input.ok ? '- итог: всё зелёное' : '- итог: **есть ошибки** — ниже',
@@ -340,13 +402,25 @@ String renderReport(AcceptanceInput input) {
   return out.toString();
 }
 
+String _ids(List<String>? ids) => switch (ids) {
+  null => '**не удалось сравнить ветку с main**',
+  [] => 'нет',
+  _ => ids.join(', '),
+};
+
 String _run(TestRun? run) {
   if (run == null) return '**нет вывода тестов**';
   final skipped = run.skipped == 0 ? '' : ', пропущено ${run.skipped}';
   final failed = run.failures.isEmpty
       ? ''
       : ', **упало ${run.failures.length}**';
-  final aborted = run.finished ? '' : ', **прогон оборвался**';
+  final aborted = !run.finished
+      ? ', **прогон оборвался**'
+      : run.total == 0
+      ? ', **тесты не запускались**'
+      : !run.success && run.failures.isEmpty
+      ? ', **раннер сообщил о неудаче**'
+      : '';
   return '${_tests(run.total)}$skipped$failed$aborted';
 }
 
@@ -396,7 +470,10 @@ AcceptanceInput readInput(Directory dir) {
     integration: run('integration.json', 'app'),
     engineCoverage: coverage('engine.lcov', 'lib/'),
     dataCoverage: coverage('app.lcov', 'lib/data/'),
-    newTestIds: addedTestIds(read('tests.diff') ?? ''),
+    newTestIds: switch (read('tests.diff')) {
+      final diff? => addedTestIds(diff),
+      null => null,
+    },
   );
 }
 

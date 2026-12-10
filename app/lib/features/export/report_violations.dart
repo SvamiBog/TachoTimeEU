@@ -12,7 +12,9 @@ typedef ReportViolation = ({String text, String regulation, String article});
 
 /// Нарушения по оценке журнала: больше 10 ч вождения, больше 15 ч (экипаж —
 /// 21 ч) рабочего дня, недостаточный отдых, больше 56 ч за неделю и 90 ч за
-/// две. Правила не повторяются — берутся оценки `buildJournal`.
+/// две. Правила не повторяются — берутся оценки `buildJournal`. Вождение,
+/// рабочий день и отдых — по рабочим дням: день из нескольких смен
+/// оценивается по сумме, отдых между ними — перерыв (ENG-38).
 List<ReportViolation> reportViolations(
   Journal journal,
   TimeRange range, {
@@ -22,15 +24,15 @@ List<ReportViolation> reportViolations(
 }) {
   final texts = _ViolationTexts(crew: crew, l: l, locale: locale);
   return [
-    for (final s in shiftsInRange(journal.shifts, range)) ...texts.ofShift(s),
+    for (final d in daysInRange(journal.days, range)) ...texts.ofDay(d),
     for (final w in journal.weeks.reversed)
       if (w.start.add(week).isAfter(range.start) && w.start.isBefore(range.end))
         ...texts.ofWeek(w),
   ];
 }
 
-/// Infringements of one shift or week in the report's words, with the
-/// article of the regulation.
+/// Infringements of one working day or week in the report's words, with
+/// the article of the regulation.
 final class _ViolationTexts {
   const new({required this.crew, required this.l, required this.locale});
 
@@ -50,8 +52,8 @@ final class _ViolationTexts {
     article: article ?? type.article,
   );
 
-  /// Вождение за день, рабочий день и отдых после смены [s].
-  List<ReportViolation> ofShift(JournalShift s) => [
+  /// Вождение за день, рабочий день и отдых после рабочего дня [s].
+  List<ReportViolation> ofDay(JournalDay s) => [
     if (s.driveLevel == JournalLevel.bad)
       _of(
         l.reportViolationDrive(_date(s.start), formatHm(s.driving)),
@@ -95,7 +97,7 @@ final class _ViolationTexts {
 }
 
 /// Нарушения вокруг смены [start]–[end] (null — идёт) после её сохранения:
-/// в самой смене, в отдыхе перед ней (новая смена его завершила) и в
+/// в её рабочем дне, в отдыхе перед ней (новая смена его завершила) и в
 /// неделях, куда она попала.
 List<ReportViolation> violationsAroundShift(
   Journal journal, {
@@ -106,12 +108,13 @@ List<ReportViolation> violationsAroundShift(
   required AppLocalizations l,
   required String locale,
 }) {
-  // Отдых перед сменой — у предыдущей смены журнала
+  // Отдых перед сменой — у предыдущего рабочего дня журнала; смена,
+  // продолжившая день, — в этом дне, он начат раньше неё (ENG-38)
   DateTime? previous;
-  for (final s in journal.shifts) {
-    if (s.start.isBefore(start) &&
-        (previous == null || s.start.isAfter(previous))) {
-      previous = s.start;
+  for (final d in journal.days) {
+    if (d.start.isBefore(start) &&
+        (previous == null || d.start.isAfter(previous))) {
+      previous = d.start;
     }
   }
   return reportViolations(
