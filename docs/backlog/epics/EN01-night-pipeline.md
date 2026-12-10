@@ -53,8 +53,8 @@
 - Каждый файл эпика есть в таблице README, и каждая строка таблицы ведёт на существующий файл; относительные ссылки в `docs/backlog/` открываются.
 
 Задачи:
-- [ ] EN01.3.1 `app/test/code/backlog_docs_test.dart` (рядом с `source_docs_test.dart`) — DOC-08.
-- [ ] EN01.3.2 DOC-08 — в `docs/testing.md`, раздел 13.
+- [x] EN01.3.1 `app/test/code/backlog_docs_test.dart` (рядом с `source_docs_test.dart`) — DOC-08.
+- [x] EN01.3.2 DOC-08 — в `docs/testing.md`, раздел 13.
 
 ### EN01.4. Шаблон PR
 Как владелец, я хочу, чтобы любой PR, не только ночной, приходил с эпиком и планом проверки.
