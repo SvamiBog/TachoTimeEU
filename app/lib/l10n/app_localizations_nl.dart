@@ -335,7 +335,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Begin de wekelijkse rust uiterlijk 144 u (6 dagen) na het einde van de vorige. Art. 8, lid 6, Verordening 561/2006.';
+      'Begin de wekelijkse rust uiterlijk 144 u (6 dagen) na het einde van de vorige.';
 
   @override
   String get cardTitle => 'Kaart uitlezen';
@@ -358,7 +358,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'De kaart moet minstens elke 28 dagen worden uitgelezen. Verordening (EU) nr. 581/2010.';
+      'De kaart moet minstens elke 28 dagen worden uitgelezen.';
 
   @override
   String get cardMarkToday => 'Vandaag uitgelezen';
@@ -768,7 +768,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'De rust mag hoogstens twee keer worden onderbroken, samen hoogstens 1 u (art. 9). Zolang de veerboot vaart, gaat rijden niet vanzelf aan.';
+      'De rust mag hoogstens twee keer worden onderbroken, samen hoogstens 1 u. Zolang de veerboot vaart, gaat rijden niet vanzelf aan.';
 
   @override
   String get ferryOn => 'veerboot';
@@ -954,7 +954,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Het land bij begin en einde van de dienst voert de bestuurder in de tachograaf in (Verordening (EU) nr. 165/2014, art. 34).';
+      'Het land bij begin en einde van de dienst voert de bestuurder in de tachograaf in.';
 
   @override
   String countryName(String code) {
@@ -1580,6 +1580,27 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts diensten',
+      one: '$parts dienst',
+    );
+    return '$date: dagelijkse rijtijd $time in $_temp0 — meer dan 10 u';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: werkdag $time — meer dan $limit u. Rust tussen de diensten $rest, minstens 9 u nodig';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Week $range: rijden $time — meer dan 56 u';
   }
@@ -1954,7 +1975,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'We berekenen rijtijd, pauzes en rust volgens de regels EU 561/2006 en AETR en waarschuwen tijdig voor limieten.';
+      'We berekenen rijtijd, pauzes en rust volgens de EU- en AETR-regels en waarschuwen tijdig voor limieten.';
 
   @override
   String get onbStart => 'Beginnen';
@@ -2051,7 +2072,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'We waarschuwen tijdig voor de pauze en het einde van de dag. Vergist? De tijd kunt u corrigeren.';
 
   @override
-  String get guideRules => 'Regels EU 561/2006 en AETR';
+  String get guideRules => 'EU- en AETR-regels';
 
   @override
   String get guideContinuous => 'Rijden zonder pauze';
@@ -2240,11 +2261,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Uitzondering: vervoer zonder betaling of inkomsten, niet voor het werk.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Verordening 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2875,16 +2891,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tachoFailScan => 'Het zoeken is niet gestart.';
 
   @override
-  String get tachoFailConnect =>
-      'Verbinden mislukt. Ga dichter bij de tachograaf staan en probeer het opnieuw.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Dit is geen Smart 2-tachograaf. Kies een ander apparaat.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'De tachograaf reageert niet. Controleer of de verbinding op de tachograaf is bevestigd en of er geen andere telefoon mee verbonden is.';
+  String get tachoFailUnsupported => 'Dit apparaat wordt niet ondersteund.';
 
   @override
   String get tachoFailLost => 'De verbinding met de tachograaf is verbroken.';
@@ -2900,10 +2907,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Log gekopieerd — plak het in een bericht.';
-
-  @override
-  String get tachoFailRefused =>
-      'De tachograaf geeft de telefoon geen toegang tot de gegevens. Controleer bij stilstand in het menu van de tachograaf of Bluetooth en het delen van gegevens (ITS) aan staan, sluit andere tachograaf-apps en probeer het opnieuw.';
 
   @override
   String get tachoFailPairing =>
@@ -3028,6 +3031,45 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'De kaart gaat voor het logboek: die ziet de controleur. „Naar het logboek overzetten” vervangt de TachoGo-regels door de kaartgegevens.';
+
+  @override
+  String get tachoMakerTitle => 'Jouw tachograaf';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Als de tachograaf vraagt of hij persoonlijke gegevens mag delen, antwoord dan ‘ja’. Heb je ‘nee’ gekozen: menu Instellingen → Toestemming bestuurder.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Zet in het menu van de tachograaf Bluetooth aan: Instellingen → Bluetooth → Bluetooth inschakelen.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Kies daar ‘Nieuw apparaat koppelen’: je hebt 5 minuten om te koppelen. Kies in de Bluetooth-instellingen van de telefoon SE5000-… en bevestig het koppelen op de telefoon en op de tachograaf.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Zodra de tachograaf toont dat het koppelen klaar is, tik op de knop hieronder en kies de tachograaf.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'De telefoon is nog niet gekoppeld met de tachograaf. In het menu van de tachograaf: Instellingen → Bluetooth → Nieuw apparaat koppelen, kies daarna binnen 5 minuten de tachograaf in de Bluetooth-instellingen van de telefoon. Kom dan hier terug.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Het koppelen is niet gelukt. Verwijder de tachograaf in de Bluetooth-instellingen van de telefoon en de telefoon uit de apparatenlijst van de tachograaf, en koppel opnieuw. Na het wisselen van de bestuurderskaart moet je opnieuw koppelen.';
+
+  @override
+  String get tachoUnverified =>
+      'Deze tachograaf is nog niet getest met TachoGo: we tonen de gegevens, maar houden het logboek er niet mee bij. Vergelijk de cijfers met het scherm van de tachograaf en meld een probleem als er iets niet klopt.';
+
+  @override
+  String get tachoSoftware => 'Softwareversie';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'De software van de tachograaf moet worden bijgewerkt naar $model.';
+  }
 
   @override
   String get iosLocationUsage =>

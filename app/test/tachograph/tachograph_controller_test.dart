@@ -367,6 +367,208 @@ void main() {
     });
   });
 
+  group('BT-34: новый режим со старой длительностью', () {
+    test('прошлую запись журнала не стирает: новый режим — не раньше '
+        'прошлого снимка', () async {
+      final port = FakeTachographPort(
+        values: {
+          ...drivingValues(),
+          TachoDid.driver2Card.id: [0],
+        },
+      );
+      start(FakeTachographPlatform(port: () => port));
+      await journal.switchMode(
+        DriverMode.rest,
+        at: DateTime.utc(2026, 9, 22, 8),
+      );
+      await controller().connect(dtco);
+      await settle(const Duration(milliseconds: 300));
+      // Тахограф уже показывает отдых, а длительность — ещё вождения
+      port.values[TachoDid.driver1WorkingState.id] = [0];
+      await settle(const Duration(milliseconds: 1500));
+      final periods = await journal.periods();
+      final driving = periods.singleWhere((p) => p.mode == DriverMode.driving);
+      // Опрос в тестах — в 12:00 (fastTachographSession): вождение с 10:30
+      // осталось, отдых — с прошлого снимка, а не с 10:30
+      expect(driving.start, DateTime.utc(2026, 9, 22, 10, 30));
+      expect(driving.end, DateTime.utc(2026, 9, 22, 12));
+      expect(periods.last.mode, DriverMode.rest);
+      expect(periods.last.start, DateTime.utc(2026, 9, 22, 12));
+      expect(periods.last.end, isNull);
+    });
+    test('после обрыва — тоже: первый снимок новой связи не раньше '
+        'последнего снимка старой', () async {
+      final ports = [
+        FakeTachographPort(
+          values: {
+            ...drivingValues(),
+            TachoDid.driver2Card.id: [0],
+          },
+        ),
+        FakeTachographPort(
+          values: {
+            ...drivingValues(),
+            TachoDid.driver2Card.id: [0],
+            // Отдых, длительность — ещё вождения
+            TachoDid.driver1WorkingState.id: [0],
+          },
+        ),
+      ];
+      var next = 0;
+      start(FakeTachographPlatform(port: () => ports[next++]));
+      await journal.switchMode(
+        DriverMode.rest,
+        at: DateTime.utc(2026, 9, 22, 8),
+      );
+      await controller().connect(dtco);
+      await settle(const Duration(milliseconds: 300));
+      platform.last!.drop();
+      await settle();
+      expect(state(), isA<TachoFailed>());
+      await controller().connect(dtco);
+      await settle(const Duration(milliseconds: 300));
+      final periods = await journal.periods();
+      final driving = periods.singleWhere((p) => p.mode == DriverMode.driving);
+      expect(driving.start, DateTime.utc(2026, 9, 22, 10, 30));
+      expect(driving.end, DateTime.utc(2026, 9, 22, 12));
+      expect(periods.last.mode, DriverMode.rest);
+      expect(periods.last.start, DateTime.utc(2026, 9, 22, 12));
+    });
+  });
+
+  group('BT-31: Stoneridge SE5000 — профиль, ещё не проверенный', () {
+    void startSe5000() => start(
+      FakeTachographPlatform(
+        devices: const [se5000],
+        port: () => FakeTachographPort(
+          values: {
+            ...drivingValues(),
+            TachoDid.driver2Card.id: [0],
+          },
+        ),
+      ),
+    );
+
+    test('в поиске — среди похожих на тахограф', () async {
+      startSe5000();
+      await controller().search();
+      await settle();
+      expect((state() as TachoSearching).devices, [se5000]);
+    });
+
+    test('подключение: данные на экране, профиль — в журнале обмена; '
+        'журнал режимов и главную не трогаем', () async {
+      startSe5000();
+      await journal.switchMode(
+        DriverMode.rest,
+        at: DateTime.utc(2026, 9, 22, 8),
+      );
+      final before = await journal.periods();
+      await controller().connect(se5000);
+      await settle(const Duration(milliseconds: 300));
+      final connected = state() as TachoConnected;
+      expect(connected.reading?.driver1Mode, DriverMode.driving);
+      expect(await journal.periods(), before);
+      expect(container.read(tachographLinkProvider), isNull);
+      expect(
+        container.read(tachographLogProvider).lines,
+        contains(
+          endsWith(
+            'connecting SE5000-00000001 EE:FF '
+            '(stoneridge-se5000)',
+          ),
+        ),
+      );
+    });
+
+    test(
+      'экран закрыли — связь закрыта: без журнала держать её незачем',
+      () async {
+        startSe5000();
+        await controller().connect(se5000);
+        await settle(const Duration(milliseconds: 300));
+        subscription.close();
+        await settle();
+        expect(platform.last!.closed, isTrue);
+      },
+    );
+  });
+
+  group('BT-35: только 4.1a и новее', () {
+    void startWith(String version) => start(
+      FakeTachographPlatform(
+        port: () => FakeTachographPort(
+          values: {
+            ...drivingValues(),
+            TachoDid.softwareVersion.id: version.codeUnits,
+          },
+        ),
+      ),
+    );
+
+    test('DTCO 4.1 без обновления — «нужно обновить», связь закрыта, '
+        'журнал и главную не трогаем', () async {
+      startWith('04.01.26');
+      await journal.switchMode(
+        DriverMode.rest,
+        at: DateTime.utc(2026, 9, 22, 8),
+      );
+      final before = await journal.periods();
+      await controller().connect(dtco);
+      await settle(const Duration(milliseconds: 300));
+      expect(
+        state(),
+        isA<TachoFailed>().having(
+          (s) => s.problem,
+          'problem',
+          TachoProblem.outdated,
+        ),
+      );
+      expect(platform.last!.closed, isTrue);
+      expect(await journal.periods(), before);
+      expect(container.read(tachographLinkProvider), isNull);
+      expect(
+        container.read(tachographLogProvider).lines,
+        contains(endsWith('failed: outdated (software 04.01.26)')),
+      );
+    });
+
+    test('4.1a — подключён, журнал по нему', () async {
+      startWith('04.01.40');
+      await controller().connect(dtco);
+      await settle(const Duration(milliseconds: 300));
+      final connected = state() as TachoConnected;
+      expect(connected.reading?.softwareVersion, '04.01.40');
+      expect(container.read(tachographLinkProvider), dtco);
+    });
+  });
+
+  group('BT-36: к адаптерам не подключаемся', () {
+    test('адаптер — только во «Всех устройствах»', () async {
+      start(FakeTachographPlatform(devices: const [dtco, smartLink]));
+      await controller().search();
+      await settle();
+      expect((state() as TachoSearching).devices, [dtco]);
+      controller().showAll(value: true);
+      expect((state() as TachoSearching).devices, contains(smartLink));
+    });
+
+    test('выбрали адаптер — «не тахограф», соединения нет', () async {
+      start(FakeTachographPlatform(devices: const [smartLink]));
+      await controller().connect(smartLink);
+      await settle();
+      expect(
+        state(),
+        isA<TachoFailed>().having(
+          (s) => s.problem,
+          'problem',
+          TachoProblem.notTachograph,
+        ),
+      );
+      expect(platform.connections, isEmpty);
+    });
+  });
+
   group('BT-18: прошлое падение — в журнал обмена', () {
     test(
       'при поиске причина прошлого падения попадает в журнал один раз',

@@ -340,7 +340,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Odpoczynek tygodniowy trzeba zacząć najpóźniej 144 h (6 dób) po końcu poprzedniego. Art. 8 ust. 6 rozporządzenia 561/2006.';
+      'Odpoczynek tygodniowy trzeba zacząć najpóźniej 144 h (6 dób) po końcu poprzedniego.';
 
   @override
   String get cardTitle => 'Odczyt karty';
@@ -363,7 +363,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'Kartę trzeba odczytywać co najmniej raz na 28 dni. Rozporządzenie (UE) nr 581/2010.';
+      'Kartę trzeba odczytywać co najmniej raz na 28 dni.';
 
   @override
   String get cardMarkToday => 'Odczytano dziś';
@@ -783,7 +783,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Odpoczynek można przerwać do dwóch razy, łącznie najwyżej na 1 h (art. 9). Gdy prom płynie, jazda sama się nie włączy.';
+      'Odpoczynek można przerwać do dwóch razy, łącznie najwyżej na 1 h. Gdy prom płynie, jazda sama się nie włączy.';
 
   @override
   String get ferryOn => 'prom';
@@ -969,7 +969,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Kraj początku i końca zmiany kierowca wprowadza do tachografu (rozporządzenie (UE) nr 165/2014, art. 34).';
+      'Kraj początku i końca zmiany kierowca wprowadza do tachografu.';
 
   @override
   String countryName(String code) {
@@ -1595,6 +1595,29 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts zmiany',
+      many: '$parts zmian',
+      few: '$parts zmiany',
+      one: '$parts zmianę',
+    );
+    return '$date: jazda dzienna $time przez $_temp0 — ponad 10 h';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: dzień pracy $time — ponad $limit h. Odpoczynek między zmianami $rest, a potrzeba co najmniej 9 h';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Tydzień $range: jazda $time — ponad 56 h';
   }
@@ -1973,7 +1996,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Liczymy jazdę, przerwy i odpoczynek według przepisów UE 561/2006 i AETR i z wyprzedzeniem ostrzegamy o limitach.';
+      'Liczymy jazdę, przerwy i odpoczynek według przepisów UE i AETR i z wyprzedzeniem ostrzegamy o limitach.';
 
   @override
   String get onbStart => 'Zacznij';
@@ -2071,7 +2094,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Z wyprzedzeniem ostrzeżemy o przerwie i końcu dnia. Pomyłka? Czas można poprawić.';
 
   @override
-  String get guideRules => 'Przepisy UE 561/2006 i AETR';
+  String get guideRules => 'Przepisy UE i AETR';
 
   @override
   String get guideContinuous => 'Jazda bez przerwy';
@@ -2262,11 +2285,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Wyjątek: przewóz bez zapłaty i dochodu, niezwiązany z pracą.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Rozporządzenie 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2897,16 +2915,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tachoFailScan => 'Nie udało się rozpocząć wyszukiwania.';
 
   @override
-  String get tachoFailConnect =>
-      'Nie udało się połączyć. Podejdź bliżej tachografu i spróbuj ponownie.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'To nie jest tachograf Smart 2. Wybierz inne urządzenie.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Tachograf nie odpowiada. Sprawdź, czy połączenie jest potwierdzone na tachografie i czy nie jest z nim połączony inny telefon.';
+  String get tachoFailUnsupported => 'To urządzenie nie jest obsługiwane.';
 
   @override
   String get tachoFailLost => 'Połączenie z tachografem zostało przerwane.';
@@ -2923,10 +2932,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Dziennik skopiowany — wklej go do wiadomości.';
-
-  @override
-  String get tachoFailRefused =>
-      'Tachograf nie dopuszcza telefonu do danych. Na postoju sprawdź w menu tachografu, czy włączone są Bluetooth i przesyłanie danych (ITS), zamknij inne aplikacje do tachografu i spróbuj ponownie.';
 
   @override
   String get tachoFailPairing =>
@@ -3050,6 +3055,45 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta jest ważniejsza niż dziennik: to ją widzi kontroler. „Przenieś do dziennika” zastąpi wpisy TachoGo danymi karty.';
+
+  @override
+  String get tachoMakerTitle => 'Twój tachograf';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Gdy tachograf zapyta, czy może przekazywać dane osobowe, odpowiedz „tak”. Jeśli odpowiedziałeś „nie” — menu: Ustawienia → Zgoda kierowcy.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'W menu tachografu włącz Bluetooth: Ustawienia → Bluetooth → Włącz Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Tam wybierz „Sparuj nowe urządzenie”: na parowanie masz 5 minut. W ustawieniach Bluetooth telefonu wybierz SE5000-… i potwierdź parowanie na telefonie i na tachografie.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Gdy tachograf pokaże, że parowanie zakończone, naciśnij przycisk poniżej i wybierz tachograf.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefon nie jest jeszcze sparowany z tachografem. W menu tachografu: Ustawienia → Bluetooth → Sparuj nowe urządzenie, potem w ciągu 5 minut wybierz tachograf w ustawieniach Bluetooth telefonu. Następnie wróć tutaj.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Parowanie się nie zakończyło. Usuń tachograf w ustawieniach Bluetooth telefonu, a telefon — z listy urządzeń tachografu, i sparuj je ponownie. Po zmianie karty kierowcy trzeba sparować jeszcze raz.';
+
+  @override
+  String get tachoUnverified =>
+      'Ten tachograf nie został jeszcze sprawdzony z TachoGo: pokażemy dane, ale nie będziemy według nich prowadzić dziennika. Porównaj liczby z ekranem tachografu; jeśli coś się nie zgadza, zgłoś problem.';
+
+  @override
+  String get tachoSoftware => 'Wersja oprogramowania';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Trzeba zaktualizować oprogramowanie tachografu do $model.';
+  }
 
   @override
   String get iosLocationUsage =>

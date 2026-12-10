@@ -629,7 +629,7 @@ abstract class AppLocalizations {
   /// Правило рабочей недели внизу экрана «Рабочая неделя»
   ///
   /// In ru, this message translates to:
-  /// **'Недельный отдых нужно начать не позже чем через 144 ч (6 суток) после конца прошлого. Ст. 8(6) Регламента 561/2006.'**
+  /// **'Недельный отдых нужно начать не позже чем через 144 ч (6 суток) после конца прошлого.'**
   String get workWeekRule;
 
   /// No description provided for @cardTitle.
@@ -665,7 +665,7 @@ abstract class AppLocalizations {
   /// No description provided for @cardSheetRule.
   ///
   /// In ru, this message translates to:
-  /// **'Карту нужно считывать хотя бы раз в 28 дней. Регламент (ЕС) 581/2010.'**
+  /// **'Карту нужно считывать хотя бы раз в 28 дней.'**
   String get cardSheetRule;
 
   /// No description provided for @cardMarkToday.
@@ -1211,7 +1211,7 @@ abstract class AppLocalizations {
   /// No description provided for @ferryHint.
   ///
   /// In ru, this message translates to:
-  /// **'Отдых можно прервать до двух раз, всего не дольше 1 ч (ст. 9). Пока паром идёт, вождение само не включится.'**
+  /// **'Отдых можно прервать до двух раз, всего не дольше 1 ч. Пока паром идёт, вождение само не включится.'**
   String get ferryHint;
 
   /// Рядом с текущим режимом, когда включён режим «паром / поезд»
@@ -1493,7 +1493,7 @@ abstract class AppLocalizations {
   /// No description provided for @countryFooter.
   ///
   /// In ru, this message translates to:
-  /// **'Страну начала и конца смены вводят и в тахограф — ст. 34 Регламента (ЕС) 165/2014.'**
+  /// **'Страну начала и конца смены вводят и в тахограф.'**
   String get countryFooter;
 
   /// Название страны по коду тахографа (TachoCountries.codes)
@@ -2445,6 +2445,23 @@ abstract class AppLocalizations {
   /// **'{date}: отдых после смены {time} — недостаточный'**
   String reportViolationRest(String date, String time);
 
+  /// Рабочий день из нескольких смен: отдых между ними короче 9 ч, вождение считается за день (ENG-38)
+  ///
+  /// In ru, this message translates to:
+  /// **'{date}: суточное вождение {time} за {parts, plural, one{{parts} смену} few{{parts} смены} many{{parts} смен} other{{parts} смены}} — больше 10 ч'**
+  String reportViolationDayDrive(String date, String time, int parts);
+
+  /// Рабочий день из нескольких смен длиннее лимита; rest — самый долгий отдых между сменами (ENG-38)
+  ///
+  /// In ru, this message translates to:
+  /// **'{date}: рабочий день {time} — больше {limit} ч. Отдых между сменами {rest}, а нужен от 9 ч'**
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  );
+
   /// No description provided for @reportViolationWeek.
   ///
   /// In ru, this message translates to:
@@ -3054,7 +3071,7 @@ abstract class AppLocalizations {
   /// No description provided for @onbWelcomeText.
   ///
   /// In ru, this message translates to:
-  /// **'Считаем вождение, перерывы и отдых по правилам ЕС 561/2006 и ЕСТР и заранее предупреждаем о лимитах.'**
+  /// **'Считаем вождение, перерывы и отдых по правилам ЕС и ЕСТР и заранее предупреждаем о лимитах.'**
   String get onbWelcomeText;
 
   /// No description provided for @onbStart.
@@ -3210,7 +3227,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideRules.
   ///
   /// In ru, this message translates to:
-  /// **'Правила ЕС 561/2006 и ЕСТР'**
+  /// **'Правила ЕС и ЕСТР'**
   String get guideRules;
 
   /// No description provided for @guideContinuous.
@@ -3512,12 +3529,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Исключение: перевозка без оплаты и дохода, не связанная с работой.'**
   String get guideVanNonCommercialText;
-
-  /// No description provided for @guideArticle.
-  ///
-  /// In ru, this message translates to:
-  /// **'Регламент 561/2006, ст. {article}'**
-  String guideArticle(String article);
 
   /// No description provided for @guideVanNotes.
   ///
@@ -4515,23 +4526,11 @@ abstract class AppLocalizations {
   /// **'Поиск не запустился.'**
   String get tachoFailScan;
 
-  /// Ошибка: не удалось подключиться к устройству
+  /// Ошибка: устройство не подключилось, не ответило или это не тахограф Smart 2 (VDO DTCO 4.1a и новее, Stoneridge SE5000) — одно сообщение на все такие случаи
   ///
   /// In ru, this message translates to:
-  /// **'Не удалось подключиться. Подойдите ближе к тахографу и попробуйте снова.'**
-  String get tachoFailConnect;
-
-  /// Ошибка: выбранное устройство — не тахограф Smart 2
-  ///
-  /// In ru, this message translates to:
-  /// **'Это не тахограф Smart 2. Выберите другое устройство.'**
-  String get tachoFailNotTacho;
-
-  /// Ошибка: тахограф подключился, но не отвечает
-  ///
-  /// In ru, this message translates to:
-  /// **'Тахограф не отвечает. Проверьте, что подключение подтверждено на тахографе и к нему не подключён другой телефон.'**
-  String get tachoFailNoAnswer;
+  /// **'Это устройство не поддерживается.'**
+  String get tachoFailUnsupported;
 
   /// Ошибка: связь с тахографом оборвалась
   ///
@@ -4562,12 +4561,6 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Журнал скопирован — вставьте его в сообщение.'**
   String get tachoLogCopied;
-
-  /// Ошибка: тахограф отклоняет запись телефона и не даёт читать данные (ответ «запись не разрешена»)
-  ///
-  /// In ru, this message translates to:
-  /// **'Тахограф не пускает телефон к данным. На стоянке проверьте в меню тахографа, что включены Bluetooth и передача данных (ITS), закройте другие приложения для тахографа и попробуйте снова.'**
-  String get tachoFailRefused;
 
   /// Ошибка: сопряжение не завершилось; как сопрячь заново и не повторять подряд
   ///
@@ -4766,6 +4759,66 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Карта главнее журнала: её видит инспектор. «Перенести в журнал» заменит записи TachoGo данными карты.'**
   String get tachoReconcileImportNote;
+
+  /// Заголовок раздела (заглавными) над переключателем производителя тахографа (VDO / Stoneridge) на первом экране
+  ///
+  /// In ru, this message translates to:
+  /// **'Ваш тахограф'**
+  String get tachoMakerTitle;
+
+  /// Шаг 2 для Stoneridge SE5000: разрешить передачу личных данных (вопрос при вставке карты или меню «Согласие водителя»)
+  ///
+  /// In ru, this message translates to:
+  /// **'Когда тахограф спросит, можно ли передавать личные данные, ответьте «да». Ответили «нет» — меню: Настройки → Согласие водителя.'**
+  String get tachoSeStepConsent;
+
+  /// Шаг 3 для Stoneridge SE5000: включить Bluetooth в меню тахографа
+  ///
+  /// In ru, this message translates to:
+  /// **'В меню тахографа включите Bluetooth: Настройки → Bluetooth → Включить Bluetooth.'**
+  String get tachoSeStepBluetooth;
+
+  /// Шаг 4 для Stoneridge SE5000: «Сопрячь новое устройство» (окно 5 минут), выбрать SE5000-… в настройках Bluetooth телефона и подтвердить
+  ///
+  /// In ru, this message translates to:
+  /// **'Там же выберите «Сопрячь новое устройство»: на сопряжение 5 минут. В настройках Bluetooth телефона выберите SE5000-… и подтвердите сопряжение на телефоне и на тахографе.'**
+  String get tachoSeStepPair;
+
+  /// Шаг 5 для Stoneridge SE5000: после «сопряжение завершено» нажать «Найти тахограф»
+  ///
+  /// In ru, this message translates to:
+  /// **'Когда тахограф покажет, что сопряжение завершено, нажмите кнопку ниже и выберите тахограф.'**
+  String get tachoSeStepConnect;
+
+  /// Ошибка для Stoneridge SE5000: телефон ещё не сопряжён; как сопрячь за 5 минут и вернуться
+  ///
+  /// In ru, this message translates to:
+  /// **'Телефон ещё не сопряжён с тахографом. В меню тахографа: Настройки → Bluetooth → Сопрячь новое устройство, затем за 5 минут выберите тахограф в настройках Bluetooth телефона. Потом вернитесь сюда.'**
+  String get tachoSeFailNotBonded;
+
+  /// Ошибка для Stoneridge SE5000: сопряжение не завершилось; удалить сопряжение на обоих и сопрячь заново; после смены карты — снова
+  ///
+  /// In ru, this message translates to:
+  /// **'Сопряжение не завершилось. Удалите тахограф в настройках Bluetooth телефона, а телефон — в списке устройств тахографа, и сопрягите заново. После смены карты водителя сопрягать нужно снова.'**
+  String get tachoSeFailPairing;
+
+  /// Тахограф ещё не проверен с приложением: данные показываем, журнал по ним не ведём; сверить с экраном тахографа
+  ///
+  /// In ru, this message translates to:
+  /// **'Этот тахограф с TachoGo ещё не проверен: данные покажем, но журнал по ним вести не будем. Сверьте цифры с экраном тахографа; что-то не так — сообщите о проблеме.'**
+  String get tachoUnverified;
+
+  /// Строка на экране подключённого тахографа: версия его ПО
+  ///
+  /// In ru, this message translates to:
+  /// **'Версия ПО'**
+  String get tachoSoftware;
+
+  /// Ошибка: тахограф сообщил версию ПО старше нужной, приложение с ним не работает; model — до чего обновить, например «DTCO 4.1a»
+  ///
+  /// In ru, this message translates to:
+  /// **'Нужно обновить ПО тахографа до {model}.'**
+  String tachoUpdateNeeded(String model);
 
   /// iOS: системный запрос доступа к геолокации «при использовании» (Info.plist, NSLocationWhenInUseUsageDescription). После правки — dart tool/ios_strings.dart
   ///

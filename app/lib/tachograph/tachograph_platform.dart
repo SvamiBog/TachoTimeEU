@@ -35,11 +35,22 @@ class FoundDevice {
   final bool its;
   final int rssi;
 
-  /// Похоже на тахограф: объявляет ITS или называется как тахограф.
-  bool get looksLikeTachograph => its || _tachographName.hasMatch(name);
+  /// Похоже на тахограф: объявляет ITS или называется как тахограф. Адаптеры
+  /// к тахографу — нет.
+  bool get looksLikeTachograph =>
+      !isAdapter && (its || _tachographName.hasMatch(name));
+
+  /// Адаптер к тахографу (VDO SmartLink, DLK, Stoneridge Tacholink): к ним
+  /// не подключаемся — только к тахографам Smart 2 (решение 2026-12-10).
+  bool get isAdapter => _adapterName.hasMatch(name);
 
   static final _tachographName = RegExp(
     'DTCO|VDO|SE5000|STONERIDGE|TACHO',
+    caseSensitive: false,
+  );
+
+  static final _adapterName = RegExp(
+    r'SMART\s*LINK|TACHO\s*LINK|\bDLK',
     caseSensitive: false,
   );
 }

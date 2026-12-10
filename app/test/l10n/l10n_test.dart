@@ -1,7 +1,8 @@
 // Локализация Tier 1 и 2: полнота переводов, плюрали, тексты предупреждений
 // движка, строки только в ARB, неделя с понедельника, форматы дат по
-// локали. План тестов: L10N-01…07 в docs/testing.md. Переполнение экранов
-// на переводах (L10N-06) — в design/screen_conformance_test.dart.
+// локали, ссылки на законы. План тестов: L10N-01…07 и L10N-10 в
+// docs/testing.md. Переполнение экранов на переводах (L10N-06) — в
+// design/screen_conformance_test.dart.
 
 import 'dart:convert';
 import 'dart:io';
@@ -286,6 +287,23 @@ void main() {
       expect(count('pl', 5), '5 zmian w raporcie');
       expect(count('pl', 22), '22 zmiany w raporcie');
     });
+
+    test('смены рабочего дня в нарушении отчёта: ru, uk, pl, cs', () {
+      String drive(String code, int parts) =>
+          lookupAppLocalizations(Locale(code))
+              .reportViolationDayDrive('d', '11:00', parts);
+      expect(
+        drive('ru', 2),
+        'd: суточное вождение 11:00 за 2 смены — больше 10 ч',
+      );
+      expect(drive('ru', 5), contains('за 5 смен —'));
+      expect(drive('ru', 21), contains('за 21 смену —'));
+      expect(drive('uk', 3), contains('за 3 зміни —'));
+      expect(drive('pl', 2), contains('przez 2 zmiany —'));
+      expect(drive('pl', 5), contains('przez 5 zmian —'));
+      expect(drive('cs', 2), contains('za 2 směny —'));
+      expect(drive('cs', 5), contains('za 5 směn —'));
+    });
   });
 
   group('L10N-03: предупреждения движка на каждом языке', () {
@@ -512,6 +530,35 @@ void main() {
       }
       expect(formatUtcDate(DateTime.utc(2026, 7)), '01.07.2026');
     });
+  });
+
+  group('L10N-10: ссылки на законы — только в отчёте и источниках правил', () {
+    // Водителю — что случилось и что делать, без номера регламента и статьи
+    // (решение владельца 10.12.2026). Статья — в «Нарушениях» и PDF
+    // (infrArticle), регламент — в подзаголовке отчёта, ссылке на
+    // официальный текст и отказе от ответственности (требование Google Play).
+    const allowed = {
+      'infrArticle',
+      'reportSubtitle',
+      'guideDisclaimer',
+      'guideOfficialText',
+    };
+    final reference = RegExp(
+      // \b в Dart — только для латиницы: перед «ст.» — начало или пробел
+      r'\d{3}/20\d\d|(^|[\s(])(ст|Ст|Art|art|čl|Čl|alin)\.\s*\(?\d|'
+      r'\d-modda|მუხ\.\s*\d|მუხლ',
+    );
+
+    for (final locale in locales) {
+      final code = locale.languageCode;
+      test(code, () {
+        final found = [
+          for (final MapEntry(:key, :value) in _messages(_arb(code)).entries)
+            if (!allowed.contains(key) && reference.hasMatch(value)) key,
+        ];
+        expect(found, isEmpty);
+      });
+    }
   });
 
   group('языки: список и выбор', () {

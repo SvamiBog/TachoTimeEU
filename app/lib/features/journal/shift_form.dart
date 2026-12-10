@@ -160,7 +160,9 @@ final class ShiftForm {
       start: start,
       end: end,
       restKind: restKind,
-      split: manual?.splitRest ?? shift?.rest.split ?? false,
+      // Своя отметка смены: `rest.split` с ENG-38 учитывает и отдых между
+      // частями дня — в смену его не переносим
+      split: manual?.splitRest ?? shift?.recorded?.splitFirstPart ?? false,
       driving: floorToMinute(shift?.driving ?? Duration.zero),
       continuous: floorToMinute(shift?.continuousDrivingAtEnd ?? Duration.zero),
       startCountry: startCountry,

@@ -142,3 +142,17 @@ class ManualDays {
   /// Смена [shift] день не закончила: её продолжает следующая смена.
   bool continues(ManualShift shift) => _continuing.contains(shift);
 }
+
+/// Начало рабочего дня смены, начатой в [shiftStart]: начало первой ручной
+/// смены дня из [carried] ([ManualDays.before]) или сама смена.
+DateTime dayStartOf(List<CarriedShift> carried, DateTime shiftStart) =>
+    carried.firstOrNull?.shift.start ?? shiftStart;
+
+/// В рабочем дне до смены уже был отдых от 3 ч — первая часть раздельного
+/// суточного отдыха 3 + 9 (ст. 8(2)): отмечен у ручной смены из [carried] или
+/// это отдых после неё.
+bool splitBefore(List<CarriedShift> carried) => carried.any(
+  (part) =>
+      part.shift.splitRest ||
+      part.rest.duration >= EuLimits.dailyRestSplitFirst,
+);

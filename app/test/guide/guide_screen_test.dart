@@ -174,7 +174,12 @@ void main() {
       await pump(tester);
       await showCheck(tester);
       expect(verdict(), 'Правила действуют');
-      expect(find.text('Регламент 561/2006, ст. 2(1)(aa)'), findsOneWidget);
+      expect(
+        find.text('Нужны тахограф и карта водителя, лимиты — как у грузовика.'),
+        findsOneWidget,
+      );
+      // Ответ — простым текстом, без статьи регламента (решение 10.12.2026)
+      expect(find.textContaining('Регламент 561/2006, ст.'), findsNothing);
       expect(find.text('Вождение — ваша основная работа?'), findsNothing);
 
       await tapText(tester, 'Внутри страны');
@@ -182,8 +187,8 @@ void main() {
       expect(find.textContaining('Проверьте правила своей страны'), findsOne);
     });
 
-    testWidgets('свой груз: исключение ст. 3(ha), только если вождение — не '
-        'основная работа', (tester) async {
+    testWidgets('свой груз: исключение, только если вождение — не основная '
+        'работа', (tester) async {
       await pump(tester);
       await showCheck(tester);
       await tapText(tester, 'Свой груз');
@@ -192,21 +197,29 @@ void main() {
 
       await tapText(tester, 'Нет');
       expect(verdict(), 'Правила не действуют');
-      expect(find.text('Регламент 561/2006, ст. 3(ha)'), findsOneWidget);
+      expect(
+        find.text(
+          'Исключение: своя перевозка, и вождение — не основная работа.',
+        ),
+        findsOneWidget,
+      );
 
       await tapText(tester, 'По найму');
       expect(find.text('Вождение — ваша основная работа?'), findsNothing);
       expect(verdict(), 'Правила действуют');
     });
 
-    testWidgets('некоммерческая перевозка — исключение ст. 3(h)', (
-      tester,
-    ) async {
+    testWidgets('некоммерческая перевозка — исключение', (tester) async {
       await pump(tester);
       await showCheck(tester);
       await tapText(tester, 'Некоммерческая');
       expect(verdict(), 'Правила не действуют');
-      expect(find.text('Регламент 561/2006, ст. 3(h)'), findsOneWidget);
+      expect(
+        find.text(
+          'Исключение: перевозка без оплаты и дохода, не связанная с работой.',
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('до 01.07.2026 — фургоны в правила не входили', (tester) async {

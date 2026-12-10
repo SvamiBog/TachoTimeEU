@@ -340,7 +340,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Týždenný odpočinok začnite najneskôr 144 h (6 dní) po konci predchádzajúceho. Čl. 8 ods. 6 nariadenia 561/2006.';
+      'Týždenný odpočinok začnite najneskôr 144 h (6 dní) po konci predchádzajúceho.';
 
   @override
   String get cardTitle => 'Stiahnutie karty';
@@ -362,8 +362,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get cardSheetNever => 'Stiahnutie zatiaľ nebolo zadané.';
 
   @override
-  String get cardSheetRule =>
-      'Kartu treba sťahovať aspoň raz za 28 dní. Nariadenie (EÚ) č. 581/2010.';
+  String get cardSheetRule => 'Kartu treba sťahovať aspoň raz za 28 dní.';
 
   @override
   String get cardMarkToday => 'Stiahnuté dnes';
@@ -782,7 +781,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Odpočinok možno prerušiť najviac dvakrát, spolu najdlhšie na 1 h (čl. 9). Kým trajekt pláva, jazda sa sama nezapne.';
+      'Odpočinok možno prerušiť najviac dvakrát, spolu najdlhšie na 1 h. Kým trajekt pláva, jazda sa sama nezapne.';
 
   @override
   String get ferryOn => 'trajekt';
@@ -968,7 +967,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Krajinu začiatku a konca zmeny zadáva vodič do tachografu (nariadenie (EÚ) č. 165/2014, čl. 34).';
+      'Krajinu začiatku a konca zmeny zadáva vodič do tachografu.';
 
   @override
   String countryName(String code) {
@@ -1593,6 +1592,29 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts zmien',
+      many: '$parts zmeny',
+      few: '$parts zmeny',
+      one: '$parts zmenu',
+    );
+    return '$date: denná jazda $time za $_temp0 — viac ako 10 h';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: pracovný deň $time — viac ako $limit h. Odpočinok medzi zmenami $rest, treba aspoň 9 h';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Týždeň $range: jazda $time — viac ako 56 h';
   }
@@ -1969,7 +1991,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Počítame jazdu, prestávky a odpočinok podľa pravidiel EÚ 561/2006 a AETR a vopred upozorňujeme na limity.';
+      'Počítame jazdu, prestávky a odpočinok podľa pravidiel EÚ a AETR a vopred upozorňujeme na limity.';
 
   @override
   String get onbStart => 'Začať';
@@ -2068,7 +2090,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Na prestávku a koniec dňa vás vopred upozorníme. Pomýlili ste sa? Čas sa dá opraviť.';
 
   @override
-  String get guideRules => 'Pravidlá EÚ 561/2006 a AETR';
+  String get guideRules => 'Pravidlá EÚ a AETR';
 
   @override
   String get guideContinuous => 'Jazda bez prestávky';
@@ -2259,11 +2281,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Výnimka: preprava bez platby a príjmu, nesúvisí s prácou.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Nariadenie 561/2006, čl. $article';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2893,16 +2910,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tachoFailScan => 'Hľadanie sa nespustilo.';
 
   @override
-  String get tachoFailConnect =>
-      'Pripojenie sa nepodarilo. Priblížte sa k tachografu a skúste to znova.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Toto nie je tachograf Smart 2. Vyberte iné zariadenie.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Tachograf neodpovedá. Skontrolujte, či je pripojenie na tachografe potvrdené a či k nemu nie je pripojený iný telefón.';
+  String get tachoFailUnsupported => 'Toto zariadenie nie je podporované.';
 
   @override
   String get tachoFailLost => 'Spojenie s tachografom sa prerušilo.';
@@ -2918,10 +2926,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Protokol skopírovaný — vložte ho do správy.';
-
-  @override
-  String get tachoFailRefused =>
-      'Tachograf nepúšťa telefón k údajom. Počas státia skontrolujte v menu tachografu, že je zapnutý Bluetooth a prenos údajov (ITS), zatvorte iné aplikácie pre tachograf a skúste to znova.';
 
   @override
   String get tachoFailPairing =>
@@ -3045,6 +3049,45 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo údajmi z karty.';
+
+  @override
+  String get tachoMakerTitle => 'Váš tachograf';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Keď sa tachograf opýta, či môže odovzdávať osobné údaje, odpovedzte „áno“. Ak ste odpovedali „nie“: menu Nastavenia → Súhlas vodiča.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'V menu tachografu zapnite Bluetooth: Nastavenia → Bluetooth → Zapnúť Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Tamže vyberte „Spárovať nové zariadenie“: na párovanie máte 5 minút. V nastaveniach Bluetooth telefónu vyberte SE5000-… a potvrďte párovanie na telefóne aj na tachografe.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Keď tachograf ukáže, že párovanie skončilo, ťuknite na tlačidlo nižšie a vyberte tachograf.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefón ešte nie je spárovaný s tachografom. V menu tachografu: Nastavenia → Bluetooth → Spárovať nové zariadenie, potom do 5 minút vyberte tachograf v nastaveniach Bluetooth telefónu. Nakoniec sa sem vráťte.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Párovanie sa nedokončilo. Odstráňte tachograf v nastaveniach Bluetooth telefónu a telefón zo zoznamu zariadení tachografu a spárujte ich znova. Po výmene karty vodiča treba párovať znova.';
+
+  @override
+  String get tachoUnverified =>
+      'Tento tachograf zatiaľ nie je s TachoGo vyskúšaný: údaje ukážeme, ale denník podľa nich viesť nebudeme. Porovnajte čísla s displejom tachografu, a ak niečo nesedí, nahláste problém.';
+
+  @override
+  String get tachoSoftware => 'Verzia softvéru';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Softvér tachografu treba aktualizovať na $model.';
+  }
 
   @override
   String get iosLocationUsage =>

@@ -110,8 +110,9 @@ class AlertsSection extends ConsumerWidget {
   }
 }
 
-/// An infringement card: title, text and the article an inspector sees. A tap
-/// opens the screen of the limit ([openAlertDetails]).
+/// An infringement card: title and what to do, without a reference to the
+/// regulation (that is in "Infringements" and the PDF report). A tap opens the
+/// screen of the limit ([openAlertDetails]).
 class AlertCard extends StatelessWidget {
   const new(this.infringement, {this.onTap, super.key});
 
@@ -181,7 +182,7 @@ class AlertCard extends StatelessWidget {
   }
 }
 
-/// The texts of an infringement card: title, what happened and the article.
+/// The texts of an infringement card: title and what happened.
 class _AlertText extends StatelessWidget {
   const new(this.copy, {required this.color});
 
@@ -201,8 +202,6 @@ class _AlertText extends StatelessWidget {
       ),
       const SizedBox(height: 2),
       Text(copy.text, style: AppTextStyles.caption.copyWith(color: color)),
-      const SizedBox(height: AppSpacing.s4),
-      Text(copy.article, style: AppTextStyles.small.copyWith(color: color)),
     ],
   );
 }

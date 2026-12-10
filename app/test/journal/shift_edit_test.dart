@@ -343,15 +343,21 @@ void main() {
       await tap(tester, find.byTooltip('Сохранить'));
 
       expect(find.text('Смена сохранена. Есть нарушения'), findsOneWidget);
+      // Отдых 8 ч день не закончил: новая смена — в рабочем дне предыдущей,
+      // нарушения — по сумме дня пн 06:00 – вт 11:00 (ENG-29, ENG-38)
       expect(
-        find.textContaining('суточное вождение 10:30 — больше 10 ч'),
+        find.textContaining('суточное вождение 18:30 за 2 смены — больше 10 ч'),
         findsOneWidget,
       );
       expect(
-        find.textContaining('отдых после смены 8:00 — недостаточный'),
+        find.textContaining(
+          'рабочий день 29:00 — больше 15 ч. '
+          'Отдых между сменами 8:00, а нужен от 9 ч',
+        ),
         findsOneWidget,
-        reason: 'отдых предыдущей смены закончился началом новой',
+        reason: 'суточного отдыха в окне 24 ч не было',
       );
+      expect(find.textContaining('недостаточный'), findsNothing);
       await tap(tester, find.text('Понятно'));
       expect(find.byType(ShiftEditScreen), findsNothing);
       final saved = await manual(tester);

@@ -337,7 +337,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Die wöchentliche Ruhezeit muss spätestens 144 Std. (6 Tage) nach dem Ende der letzten beginnen. Art. 8 Abs. 6 VO 561/2006.';
+      'Die wöchentliche Ruhezeit muss spätestens 144 Std. (6 Tage) nach dem Ende der letzten beginnen.';
 
   @override
   String get cardTitle => 'Fahrerkarte auslesen';
@@ -360,7 +360,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'Die Fahrerkarte muss mindestens alle 28 Tage ausgelesen werden. Verordnung (EU) Nr. 581/2010.';
+      'Die Fahrerkarte muss mindestens alle 28 Tage ausgelesen werden.';
 
   @override
   String get cardMarkToday => 'Heute ausgelesen';
@@ -772,7 +772,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Die Ruhezeit darf bis zu zweimal unterbrochen werden, insgesamt höchstens 1 Std. (Art. 9). Solange die Fähre fährt, schaltet sich Lenken nicht von selbst ein.';
+      'Die Ruhezeit darf bis zu zweimal unterbrochen werden, insgesamt höchstens 1 Std.. Solange die Fähre fährt, schaltet sich Lenken nicht von selbst ein.';
 
   @override
   String get ferryOn => 'Fähre';
@@ -957,7 +957,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Das Land bei Beginn und Ende der Schicht gibt der Fahrer in den Fahrtenschreiber ein (Verordnung (EU) Nr. 165/2014, Art. 34).';
+      'Das Land bei Beginn und Ende der Schicht gibt der Fahrer in den Fahrtenschreiber ein.';
 
   @override
   String countryName(String code) {
@@ -1589,6 +1589,27 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts Schichten',
+      one: '$parts Schicht',
+    );
+    return '$date: Tageslenkzeit $time in $_temp0 — mehr als 10 Std.';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: Arbeitstag $time — mehr als $limit Std. Ruhezeit zwischen den Schichten $rest, nötig sind mindestens 9 Std.';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Woche $range: Lenken $time — mehr als 56 Std.';
   }
@@ -1965,7 +1986,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Wir berechnen Lenkzeit, Pausen und Ruhezeiten nach den Regeln EU 561/2006 und AETR und warnen rechtzeitig vor Limits.';
+      'Wir berechnen Lenkzeit, Pausen und Ruhezeiten nach den EU- und AETR-Regeln und warnen rechtzeitig vor Limits.';
 
   @override
   String get onbStart => 'Los geht’s';
@@ -2064,7 +2085,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wir warnen rechtzeitig vor der Pause und dem Tagesende. Vertippt? Die Zeit lässt sich korrigieren.';
 
   @override
-  String get guideRules => 'Regeln EU 561/2006 und AETR';
+  String get guideRules => 'EU- und AETR-Regeln';
 
   @override
   String get guideContinuous => 'Lenken ohne Pause';
@@ -2255,11 +2276,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Ausnahme: Beförderung ohne Bezahlung und Einnahmen, nicht beruflich.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Verordnung 561/2006, Art. $article';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2891,16 +2907,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tachoFailScan => 'Die Suche ist nicht gestartet.';
 
   @override
-  String get tachoFailConnect =>
-      'Verbindung fehlgeschlagen. Gehen Sie näher an den Fahrtenschreiber und versuchen Sie es erneut.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Das ist kein Smart-2-Fahrtenschreiber. Wählen Sie ein anderes Gerät.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Der Fahrtenschreiber antwortet nicht. Prüfen Sie, dass die Verbindung am Fahrtenschreiber bestätigt ist und kein anderes Telefon verbunden ist.';
+  String get tachoFailUnsupported => 'Dieses Gerät wird nicht unterstützt.';
 
   @override
   String get tachoFailLost =>
@@ -2919,10 +2926,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tachoLogCopied =>
       'Protokoll kopiert — fügen Sie es in eine Nachricht ein.';
-
-  @override
-  String get tachoFailRefused =>
-      'Der Fahrtenschreiber lässt das Telefon nicht an die Daten. Prüfen Sie im Stand im Menü des Fahrtenschreibers, ob Bluetooth und die Datenübertragung (ITS) eingeschaltet sind, schließen Sie andere Fahrtenschreiber-Apps und versuchen Sie es erneut.';
 
   @override
   String get tachoFailPairing =>
@@ -3049,6 +3052,45 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge durch die Kartendaten.';
+
+  @override
+  String get tachoMakerTitle => 'Ihr Fahrtenschreiber';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Wenn der Fahrtenschreiber fragt, ob er persönliche Daten weitergeben darf, antworten Sie mit „Ja“. Haben Sie „Nein“ gewählt: Menü Einstellungen → Fahrereinwilligung.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Schalten Sie im Menü des Fahrtenschreibers Bluetooth ein: Einstellungen → Bluetooth → Bluetooth aktivieren.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Wählen Sie dort „Neues Gerät koppeln“: Für die Kopplung haben Sie 5 Minuten. Wählen Sie in den Bluetooth-Einstellungen des Telefons SE5000-… und bestätigen Sie die Kopplung auf Telefon und Fahrtenschreiber.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Sobald der Fahrtenschreiber die abgeschlossene Kopplung anzeigt, tippen Sie unten auf die Schaltfläche und wählen Sie den Fahrtenschreiber.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Das Telefon ist noch nicht mit dem Fahrtenschreiber gekoppelt. Im Menü des Fahrtenschreibers: Einstellungen → Bluetooth → Neues Gerät koppeln, dann innerhalb von 5 Minuten den Fahrtenschreiber in den Bluetooth-Einstellungen des Telefons wählen. Kehren Sie danach hierher zurück.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Die Kopplung wurde nicht abgeschlossen. Entfernen Sie den Fahrtenschreiber in den Bluetooth-Einstellungen des Telefons und das Telefon aus der Geräteliste des Fahrtenschreibers und koppeln Sie neu. Nach einem Wechsel der Fahrerkarte ist eine neue Kopplung nötig.';
+
+  @override
+  String get tachoUnverified =>
+      'Dieser Fahrtenschreiber ist mit TachoGo noch nicht geprüft: Wir zeigen seine Daten, führen danach aber kein Protokoll. Vergleichen Sie die Werte mit dem Display des Fahrtenschreibers und melden Sie ein Problem, wenn etwas nicht stimmt.';
+
+  @override
+  String get tachoSoftware => 'Softwareversion';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Die Software des Fahrtenschreibers muss auf $model aktualisiert werden.';
+  }
 
   @override
   String get iosLocationUsage =>

@@ -336,7 +336,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Empiece el descanso semanal como muy tarde 144 h (6 días) después del final del anterior. Art. 8, apdo. 6, del Reglamento 561/2006.';
+      'Empiece el descanso semanal como muy tarde 144 h (6 días) después del final del anterior.';
 
   @override
   String get cardTitle => 'Descarga de la tarjeta';
@@ -359,7 +359,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'La tarjeta debe descargarse al menos cada 28 días. Reglamento (UE) n.º 581/2010.';
+      'La tarjeta debe descargarse al menos cada 28 días.';
 
   @override
   String get cardMarkToday => 'Descargada hoy';
@@ -771,7 +771,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'El descanso puede interrumpirse hasta dos veces, 1 h en total como máximo (art. 9). Mientras el ferry navega, la conducción no se activa sola.';
+      'El descanso puede interrumpirse hasta dos veces, 1 h en total como máximo. Mientras el ferry navega, la conducción no se activa sola.';
 
   @override
   String get ferryOn => 'ferry';
@@ -957,7 +957,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'El conductor introduce en el tacógrafo el país de inicio y de fin de la jornada (Reglamento (UE) n.º 165/2014, art. 34).';
+      'El conductor introduce en el tacógrafo el país de inicio y de fin de la jornada.';
 
   @override
   String countryName(String code) {
@@ -1585,6 +1585,27 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts jornadas',
+      one: '$parts jornada',
+    );
+    return '$date: conducción diaria $time en $_temp0 — más de 10 h';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: jornada de trabajo $time — más de $limit h. Descanso entre jornadas $rest, se necesitan al menos 9 h';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Semana $range: conducción $time — más de 56 h';
   }
@@ -1959,7 +1980,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Calculamos la conducción, las pausas y el descanso según las normas UE 561/2006 y AETR y avisamos de los límites con antelación.';
+      'Calculamos la conducción, las pausas y el descanso según las normas de la UE y del AETR y avisamos de los límites con antelación.';
 
   @override
   String get onbStart => 'Empezar';
@@ -2055,7 +2076,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Le avisamos con antelación de la pausa y del fin del día. ¿Se equivocó? La hora se puede corregir.';
 
   @override
-  String get guideRules => 'Normas UE 561/2006 y AETR';
+  String get guideRules => 'Normas de la UE y del AETR';
 
   @override
   String get guideContinuous => 'Conducción sin pausa';
@@ -2245,11 +2266,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Excepción: transporte sin pago ni ingresos, sin relación con el trabajo.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Reglamento 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2882,16 +2898,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tachoFailScan => 'La búsqueda no se ha iniciado.';
 
   @override
-  String get tachoFailConnect =>
-      'No se pudo conectar. Acérquese al tacógrafo e inténtelo de nuevo.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'No es un tacógrafo Smart 2. Elija otro dispositivo.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'El tacógrafo no responde. Compruebe que la conexión está confirmada en el tacógrafo y que no hay otro teléfono conectado.';
+  String get tachoFailUnsupported => 'Este dispositivo no es compatible.';
 
   @override
   String get tachoFailLost => 'Se ha perdido la conexión con el tacógrafo.';
@@ -2908,10 +2915,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Registro copiado: péguelo en un mensaje.';
-
-  @override
-  String get tachoFailRefused =>
-      'El tacógrafo no deja que el teléfono lea los datos. Con el vehículo parado, compruebe en el menú del tacógrafo que el Bluetooth y la transmisión de datos (ITS) están activados, cierre otras apps de tacógrafo e inténtelo de nuevo.';
 
   @override
   String get tachoFailPairing =>
@@ -3037,6 +3040,45 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'La tarjeta prevalece sobre el registro: es la que ve el inspector. «Pasar al registro» sustituye las entradas de TachoGo por los datos de la tarjeta.';
+
+  @override
+  String get tachoMakerTitle => 'Su tacógrafo';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Cuando el tacógrafo pregunte si puede transmitir datos personales, responda «sí». Si respondió «no»: menú Ajustes → Consentimiento del conductor.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'En el menú del tacógrafo, active el Bluetooth: Ajustes → Bluetooth → Activar Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Ahí mismo, elija «Emparejar nuevo dispositivo»: tiene 5 minutos para emparejar. En los ajustes de Bluetooth del teléfono, elija SE5000-… y confirme el emparejamiento en el teléfono y en el tacógrafo.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Cuando el tacógrafo indique que el emparejamiento ha terminado, pulse el botón de abajo y elija el tacógrafo.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'El teléfono aún no está emparejado con el tacógrafo. En el menú del tacógrafo: Ajustes → Bluetooth → Emparejar nuevo dispositivo; después, en 5 minutos, elija el tacógrafo en los ajustes de Bluetooth del teléfono. Luego vuelva aquí.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'El emparejamiento no terminó. Elimine el tacógrafo en los ajustes de Bluetooth del teléfono y el teléfono de la lista de dispositivos del tacógrafo, y vuelva a emparejarlos. Tras cambiar la tarjeta de conductor, hay que emparejar de nuevo.';
+
+  @override
+  String get tachoUnverified =>
+      'Este tacógrafo aún no se ha probado con TachoGo: mostramos sus datos, pero no llevamos el registro según ellos. Compare las cifras con la pantalla del tacógrafo y, si algo no cuadra, informe de un problema.';
+
+  @override
+  String get tachoSoftware => 'Versión de software';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Hay que actualizar el software del tacógrafo a $model.';
+  }
 
   @override
   String get iosLocationUsage =>

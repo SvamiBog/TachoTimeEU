@@ -21,6 +21,22 @@ const dtco = FoundDevice(id: 'AA:BB', name: 'DTCO 4.1a', its: true, rssi: -50);
 /// Наушники рядом: не тахограф.
 const headphones = FoundDevice(id: 'CC:DD', name: 'Buds', rssi: -40);
 
+/// Адаптер к тахографу: к нему не подключаемся.
+const smartLink = FoundDevice(
+  id: '11:22',
+  name: 'VDO SmartLink',
+  its: true,
+  rssi: -45,
+);
+
+/// Stoneridge SE5000 Smart 2: имя в рекламе — «SE5000-<серийный>».
+const se5000 = FoundDevice(
+  id: 'EE:FF',
+  name: 'SE5000-00000001',
+  its: true,
+  rssi: -55,
+);
+
 /// Значения тахографа, водитель за рулём.
 Map<int, List<int>> drivingValues() => {
   TachoDid.vehicleIdentificationNumber.id: 'WDB9634031L123456'.codeUnits,
@@ -169,7 +185,7 @@ class FakeConnection implements TachographConnection {
 
 /// Быстрый обмен для тестов: короткие ожидания, опрос раз в секунду.
 List<Override> fastTachographSession() => [
-  tachographSessionProvider.overrideWithValue((port, log) {
+  tachographSessionProvider.overrideWithValue((port, log, _) {
     final client = ItsClient(
       port,
       log: log,
@@ -190,7 +206,7 @@ List<Override> fastTachographSession() => [
     );
   }),
   tachographDownloadClientProvider.overrideWithValue(
-    (port, log) => ItsClient(
+    (port, log, _) => ItsClient(
       port,
       log: log,
       timeout: const Duration(milliseconds: 300),

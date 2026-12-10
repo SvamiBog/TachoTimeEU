@@ -310,10 +310,17 @@ Duration restInWindow(Duration span, Duration rest, CrewMode crew) =>
     clampToZero(shorter(rest, workdayWindow(crew) - span));
 
 /// То же для смены из записей: прерывания отдыха на пароме в окно не входят.
-Duration shiftRestInWindow(List<Block> blocks, Shift shift, CrewMode crew) {
+/// Окно — от начала рабочего дня [from]; по умолчанию — от начала смены, а
+/// если день начала ручная смена (`ManualDays`), — от её начала.
+Duration shiftRestInWindow(
+  List<Block> blocks,
+  Shift shift,
+  CrewMode crew, {
+  DateTime? from,
+}) {
   final rest = shift.restAfter;
   if (rest == null) return Duration.zero;
-  final windowEnd = shift.start.add(workdayWindow(crew));
+  final windowEnd = (from ?? shift.start).add(workdayWindow(crew));
   var total = Duration.zero;
   for (var k = rest.firstBlock; k <= rest.lastBlock; k++) {
     final b = blocks[k];

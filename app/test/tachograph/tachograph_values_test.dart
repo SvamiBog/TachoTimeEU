@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tacho_engine/tacho_engine.dart';
 import 'package:tachogo/tachograph/tachograph_values.dart';
@@ -199,6 +201,90 @@ void main() {
       expect(reading.consentMissing, isTrue);
       expect(reading.moving, isFalse);
       expect(reading.hasDriverData, isFalse);
+    });
+  });
+
+  group('BT-34: режим журнала по снимку — не раньше прошлого снимка', () {
+    final at = DateTime.utc(2026, 9, 22, 12);
+    TachographReading reading(DriverMode mode, int minutes) =>
+        TachographReading(
+          at: at,
+          driver1Mode: mode,
+          currentActivity: Duration(minutes: minutes),
+          coDriverCard: false,
+        );
+    final before = at.subtract(const Duration(seconds: 5));
+
+    test('первый снимок — начало по длительности тахографа', () {
+      final target = journalModeFrom(reading(DriverMode.rest, 30));
+      expect(target?.mode, DriverMode.rest);
+      expect(target?.since, DateTime.utc(2026, 9, 22, 11, 30));
+    });
+
+    test('режим сменился, длительность старая — начало с прошлого снимка', () {
+      final target = journalModeFrom(
+        reading(DriverMode.rest, 120),
+        lastSeen: (mode: DriverMode.driving, at: before),
+      );
+      expect(target?.since, before);
+    });
+
+    test('режим сменился, длительность новая — начало по ней', () {
+      final target = journalModeFrom(
+        reading(DriverMode.rest, 0),
+        lastSeen: (mode: DriverMode.driving, at: before),
+      );
+      expect(target?.since, at);
+    });
+
+    test('режим тот же — начало по длительности, как раньше', () {
+      final target = journalModeFrom(
+        reading(DriverMode.driving, 90),
+        lastSeen: (mode: DriverMode.driving, at: before),
+      );
+      expect(target?.since, DateTime.utc(2026, 9, 22, 10, 30));
+    });
+  });
+
+  group('BT-35: версия ПО тахографа', () {
+    test('ASCII — как есть, пустые байты по краям отброшены', () {
+      expect(decodeSoftwareVersion(ascii.encode('04.01.40')), '04.01.40');
+      expect(
+        decodeSoftwareVersion([...ascii.encode(' 04.01.36 '), 0x00, 0xFF]),
+        '04.01.36',
+      );
+    });
+
+    test('двоичные байты — числами через точку', () {
+      expect(decodeSoftwareVersion([4, 1, 36]), '04.01.36');
+    });
+
+    test('пусто — версии нет', () {
+      expect(decodeSoftwareVersion([]), isNull);
+      expect(decodeSoftwareVersion([0xFF, 0xFF]), isNull);
+      expect(decodeSoftwareVersion(ascii.encode('   ')), isNull);
+    });
+
+    test('снимок: F195, без неё — F189', () {
+      TachographReading read(Map<TachoDid, List<int>> values) => decodeReading(
+        at: DateTime.utc(2026, 12, 10),
+        values: values,
+        consentMissing: false,
+      );
+      expect(read({}).softwareVersion, isNull);
+      expect(
+        read({
+          TachoDid.vehicleManufacturerSoftwareVersion: ascii.encode('04.01.26'),
+        }).softwareVersion,
+        '04.01.26',
+      );
+      expect(
+        read({
+          TachoDid.softwareVersion: ascii.encode('04.01.40'),
+          TachoDid.vehicleManufacturerSoftwareVersion: ascii.encode('X'),
+        }).softwareVersion,
+        '04.01.40',
+      );
     });
   });
 }

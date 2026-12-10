@@ -334,7 +334,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Start the weekly rest no later than 144 h (6 days) after the end of the last one. Art. 8(6) of Regulation 561/2006.';
+      'Start the weekly rest no later than 144 h (6 days) after the end of the last one.';
 
   @override
   String get cardTitle => 'Card download';
@@ -356,8 +356,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardSheetNever => 'No download marked yet.';
 
   @override
-  String get cardSheetRule =>
-      'Download the card at least every 28 days. Regulation (EU) No 581/2010.';
+  String get cardSheetRule => 'Download the card at least every 28 days.';
 
   @override
   String get cardMarkToday => 'Downloaded today';
@@ -765,7 +764,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Rest may be interrupted up to twice, for no more than 1 h in total (Art. 9). While the ferry is moving, driving will not switch on by itself.';
+      'Rest may be interrupted up to twice, for no more than 1 h in total. While the ferry is moving, driving will not switch on by itself.';
 
   @override
   String get ferryOn => 'ferry';
@@ -950,7 +949,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'The driver enters the country at the start and end of the shift in the tachograph (Regulation (EU) No 165/2014, Art. 34).';
+      'The driver enters the country at the start and end of the shift in the tachograph.';
 
   @override
   String countryName(String code) {
@@ -1574,6 +1573,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts shifts',
+      one: '$parts shift',
+    );
+    return '$date: daily driving $time across $_temp0 — over 10 h';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: working day $time — over $limit h. Rest between shifts was $rest, at least 9 h is needed';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Week $range: driving $time — over 56 h';
   }
@@ -1947,7 +1967,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'We count driving, breaks and rest under the EU 561/2006 and AETR rules and warn about limits in advance.';
+      'We count driving, breaks and rest under EU and AETR rules and warn about limits in advance.';
 
   @override
   String get onbStart => 'Start';
@@ -2043,7 +2063,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'We warn you ahead of a break and the end of the day. Made a mistake? The time can be corrected.';
 
   @override
-  String get guideRules => 'EU 561/2006 and AETR rules';
+  String get guideRules => 'EU and AETR rules';
 
   @override
   String get guideContinuous => 'Driving without a break';
@@ -2234,11 +2254,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Exception: carriage without payment or income, not work-related.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Regulation 561/2006, Art. $article';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2863,16 +2878,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tachoFailScan => 'The search did not start.';
 
   @override
-  String get tachoFailConnect =>
-      'Could not connect. Move closer to the tachograph and try again.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'This is not a Smart 2 tachograph. Choose another device.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'The tachograph is not answering. Check that the connection is confirmed on the tachograph and no other phone is connected to it.';
+  String get tachoFailUnsupported => 'This device is not supported.';
 
   @override
   String get tachoFailLost => 'The connection to the tachograph was lost.';
@@ -2889,10 +2895,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Log copied — paste it into a message.';
-
-  @override
-  String get tachoFailRefused =>
-      'The tachograph won’t let the phone read its data. When parked, check in the tachograph menu that Bluetooth and data sharing (ITS) are on, close other tachograph apps and try again.';
 
   @override
   String get tachoFailPairing =>
@@ -3016,6 +3018,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'The card takes precedence over the log: it is what an inspector sees. “Move into the log” replaces the TachoGo entries with the card data.';
+
+  @override
+  String get tachoMakerTitle => 'Your tachograph';
+
+  @override
+  String get tachoSeStepConsent =>
+      'When the tachograph asks whether it may share personal data, answer “yes”. If you answered “no”, go to Settings → Driver’s consent in its menu.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'In the tachograph menu, turn Bluetooth on: Settings → Bluetooth → Enable Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'In the same menu, choose “Pair new device”: you have 5 minutes to pair. In the phone’s Bluetooth settings, pick SE5000-… and confirm the pairing on the phone and on the tachograph.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'When the tachograph shows that pairing is complete, tap the button below and pick the tachograph.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'The phone is not paired with the tachograph yet. In the tachograph menu, open Settings → Bluetooth → Pair new device, then within 5 minutes pick the tachograph in the phone’s Bluetooth settings. Then come back here.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Pairing did not finish. Remove the tachograph in the phone’s Bluetooth settings and the phone from the tachograph’s device list, then pair again. After a driver card change, you need to pair again.';
+
+  @override
+  String get tachoUnverified =>
+      'This tachograph has not been tested with TachoGo yet: we show its data but do not keep the log from it. Check the figures against the tachograph screen, and if something is off, report a problem.';
+
+  @override
+  String get tachoSoftware => 'Software version';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'The tachograph software needs updating to $model.';
+  }
 
   @override
   String get iosLocationUsage =>

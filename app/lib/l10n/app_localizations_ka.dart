@@ -335,7 +335,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'კვირეული დასვენება უნდა დაიწყოს წინას დასრულებიდან არაუგვიანეს 144 სთ-ში (6 დღე-ღამე). რეგლამენტ 561/2006-ის მე-8 მუხლის მე-6 პუნქტი.';
+      'კვირეული დასვენება უნდა დაიწყოს წინას დასრულებიდან არაუგვიანეს 144 სთ-ში (6 დღე-ღამე).';
 
   @override
   String get cardTitle => 'ბარათის წაკითხვა';
@@ -358,7 +358,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'ბარათი უნდა წაიკითხოთ სულ მცირე 28 დღეში ერთხელ. რეგულაცია (EU) 581/2010.';
+      'ბარათი უნდა წაიკითხოთ სულ მცირე 28 დღეში ერთხელ.';
 
   @override
   String get cardMarkToday => 'წაკითხულია დღეს';
@@ -768,7 +768,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'დასვენების შეწყვეტა შეიძლება ორჯერ, ჯამში არაუმეტეს 1 სთ-ით (მუხ. 9). სანამ ბორანი მოძრაობს, მართვა თავისით არ ჩაირთვება.';
+      'დასვენების შეწყვეტა შეიძლება ორჯერ, ჯამში არაუმეტეს 1 სთ-ით. სანამ ბორანი მოძრაობს, მართვა თავისით არ ჩაირთვება.';
 
   @override
   String get ferryOn => 'ბორანი';
@@ -953,7 +953,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'ცვლის დაწყებისა და დასრულების ქვეყანას მძღოლი ტაქოგრაფში შეიყვანს (რეგულაცია (EU) 165/2014, მუხ. 34).';
+      'ცვლის დაწყებისა და დასრულების ქვეყანას მძღოლი ტაქოგრაფში შეიყვანს.';
 
   @override
   String countryName(String code) {
@@ -1575,6 +1575,27 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts ცვლაში',
+      one: '$parts ცვლაში',
+    );
+    return '$date: დღიური მართვა $time $_temp0 — 10 სთ-ზე მეტი';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: სამუშაო დღე $time — $limit სთ-ზე მეტი. ცვლებს შორის დასვენება $rest, საჭიროა მინიმუმ 9 სთ';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'კვირა $range: მართვა $time — 56 სთ-ზე მეტი';
   }
@@ -1947,7 +1968,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'ვითვლით მართვას, შესვენებებს და დასვენებას EU 561/2006-ისა და AETR-ის წესებით და წინასწარ გაფრთხილებთ ლიმიტებზე.';
+      'ვითვლით მართვას, შესვენებებს და დასვენებას EU-სა და AETR-ის წესებით და წინასწარ გაფრთხილებთ ლიმიტებზე.';
 
   @override
   String get onbStart => 'დაწყება';
@@ -2044,7 +2065,7 @@ class AppLocalizationsKa extends AppLocalizations {
       'შესვენებასა და დღის დასასრულზე წინასწარ გაგაფრთხილებთ. შეცდით? დრო შეიძლება შესწორდეს.';
 
   @override
-  String get guideRules => 'EU 561/2006-ისა და AETR-ის წესები';
+  String get guideRules => 'EU-სა და AETR-ის წესები';
 
   @override
   String get guideContinuous => 'უწყვეტი მართვა';
@@ -2234,11 +2255,6 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'გამონაკლისი: გადაზიდვა ანაზღაურებისა და შემოსავლის გარეშე, სამუშაოსთან კავშირის გარეშე.';
-
-  @override
-  String guideArticle(String article) {
-    return 'რეგულაცია 561/2006, მუხ. $article';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2863,16 +2879,7 @@ class AppLocalizationsKa extends AppLocalizations {
   String get tachoFailScan => 'ძებნა ვერ დაიწყო.';
 
   @override
-  String get tachoFailConnect =>
-      'დაკავშირება ვერ მოხერხდა. მიუახლოვდით ტაქოგრაფს და სცადეთ ხელახლა.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'ეს არ არის Smart 2 ტაქოგრაფი. აირჩიეთ სხვა მოწყობილობა.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'ტაქოგრაფი არ პასუხობს. შეამოწმეთ, რომ დაკავშირება ტაქოგრაფზე დადასტურებულია და მას სხვა ტელეფონი არ უკავშირდება.';
+  String get tachoFailUnsupported => 'ეს მოწყობილობა არ არის მხარდაჭერილი.';
 
   @override
   String get tachoFailLost => 'ტაქოგრაფთან კავშირი გაწყდა.';
@@ -2888,10 +2895,6 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'ჟურნალი დაკოპირდა — ჩასვით შეტყობინებაში.';
-
-  @override
-  String get tachoFailRefused =>
-      'ტაქოგრაფი ტელეფონს მონაცემებთან არ უშვებს. გაჩერებისას შეამოწმეთ ტაქოგრაფის მენიუში, რომ ჩართულია Bluetooth და მონაცემების გადაცემა (ITS), დახურეთ ტაქოგრაფის სხვა აპები და სცადეთ ხელახლა.';
 
   @override
   String get tachoFailPairing =>
@@ -3015,6 +3018,45 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'ბარათი ჟურნალზე მთავარია: მას ინსპექტორი ხედავს. „ჟურნალში გადატანა“ TachoGo-ს ჩანაწერებს ბარათის მონაცემებით შეცვლის.';
+
+  @override
+  String get tachoMakerTitle => 'თქვენი ტაქოგრაფი';
+
+  @override
+  String get tachoSeStepConsent =>
+      'როცა ტაქოგრაფი გკითხავთ, შეიძლება თუ არა პირადი მონაცემების გადაცემა, უპასუხეთ „დიახ“. თუ „არა“ უპასუხეთ — მენიუ: პარამეტრები → მძღოლის თანხმობა.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'ტაქოგრაფის მენიუში ჩართეთ Bluetooth: პარამეტრები → Bluetooth → Bluetooth-ის ჩართვა.';
+
+  @override
+  String get tachoSeStepPair =>
+      'იქვე აირჩიეთ „ახალი მოწყობილობის დაწყვილება“: დაწყვილებისთვის 5 წუთი გაქვთ. ტელეფონის Bluetooth-ის პარამეტრებში აირჩიეთ SE5000-… და დაადასტურეთ დაწყვილება ტელეფონზეც და ტაქოგრაფზეც.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'როცა ტაქოგრაფი აჩვენებს, რომ დაწყვილება დასრულდა, დააჭირეთ ქვემოთ ღილაკს და აირჩიეთ ტაქოგრაფი.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'ტელეფონი ჯერ არ არის დაწყვილებული ტაქოგრაფთან. ტაქოგრაფის მენიუში: პარამეტრები → Bluetooth → ახალი მოწყობილობის დაწყვილება, შემდეგ 5 წუთში აირჩიეთ ტაქოგრაფი ტელეფონის Bluetooth-ის პარამეტრებში. ამის შემდეგ დაბრუნდით აქ.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'დაწყვილება არ დასრულდა. წაშალეთ ტაქოგრაფი ტელეფონის Bluetooth-ის პარამეტრებში, ტელეფონი კი — ტაქოგრაფის მოწყობილობების სიიდან, და ხელახლა დააწყვილეთ. მძღოლის ბარათის შეცვლის შემდეგ დაწყვილება თავიდან არის საჭირო.';
+
+  @override
+  String get tachoUnverified =>
+      'ეს ტაქოგრაფი TachoGo-სთან ჯერ არ არის შემოწმებული: მონაცემებს გაჩვენებთ, მაგრამ მათით ჟურნალს არ ვაწარმოებთ. შეადარეთ ციფრები ტაქოგრაფის ეკრანს; თუ რამე არასწორია, შეგვატყობინეთ პრობლემის შესახებ.';
+
+  @override
+  String get tachoSoftware => 'პროგრამის ვერსია';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'ტაქოგრაფის პროგრამა უნდა განახლდეს $model-მდე.';
+  }
 
   @override
   String get iosLocationUsage =>

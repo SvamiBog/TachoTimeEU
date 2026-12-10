@@ -320,6 +320,9 @@ class Journal {
   /// Все смены, от новых к старым.
   Iterable<JournalShift> get shifts => weeks.expand((w) => w.shifts);
 
+  /// Рабочие дни — смена или смены одного дня (ENG-38), от новых к старым.
+  Iterable<JournalDay> get days => weeks.expand((w) => w.days);
+
   ShiftMeta metaOf(JournalShift shift) {
     final manual = shift.manual;
     if (manual != null) return manualMeta[manual.id] ?? ShiftMeta.empty;

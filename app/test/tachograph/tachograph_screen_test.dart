@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:tachogo/features/tachograph/tachograph_screen.dart';
 import 'package:tachogo/tachograph/exchange_log.dart';
 import 'package:tachogo/tachograph/tachograph_platform.dart';
 import 'package:tachogo/tachograph/tachograph_providers.dart';
+import 'package:tachogo/tachograph/tachograph_values.dart';
 
 import '../support/app_harness.dart';
 import 'fake_tachograph.dart';
@@ -142,7 +144,8 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('ошибка: «не тахограф», снова — новый поиск', (tester) async {
+    testWidgets('ошибка: «не тахограф» — «не поддерживается», снова — новый '
+        'поиск', (tester) async {
       await pump(
         tester,
         FakeTachographPlatform(failure: ConnectFailure.notTachograph),
@@ -151,7 +154,7 @@ void main() {
       await exchange(tester);
       await tester.tap(find.text('DTCO 4.1a'));
       await exchange(tester);
-      expect(find.textContaining('Это не тахограф Smart 2'), findsOneWidget);
+      expect(find.text('Это устройство не поддерживается.'), findsOneWidget);
       expect(find.text('Сообщить о проблеме'), findsOneWidget);
       await tester.tap(find.text('Попробовать снова'));
       await exchange(tester);
@@ -160,8 +163,8 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('BT-13: тахограф отклоняет запись — «не пускает телефон», '
-        'что проверить', (tester) async {
+    testWidgets('BT-13, BT-35: тахограф отклоняет запись — «не '
+        'поддерживается», можно повторить', (tester) async {
       await pump(
         tester,
         FakeTachographPlatform(
@@ -174,10 +177,7 @@ void main() {
       await tester.tap(find.text('DTCO 4.1a'));
       await exchange(tester);
       await exchange(tester);
-      expect(
-        find.textContaining('Тахограф не пускает телефон к данным'),
-        findsOneWidget,
-      );
+      expect(find.text('Это устройство не поддерживается.'), findsOneWidget);
       expect(find.text('Попробовать снова'), findsOneWidget);
       await unmount(tester);
     });
@@ -232,6 +232,142 @@ void main() {
       expect(find.text('Скопировать журнал'), findsNothing);
       expect(find.textContaining('scan started'), findsNothing);
       expect(find.text('Сообщить о проблеме'), findsNothing);
+      await unmount(tester);
+    });
+  });
+
+  group('BT-32: шаги Stoneridge SE5000', () {
+    testWidgets('начало: VDO по умолчанию; «Stoneridge» — пять шагов SE5000 '
+        'и «ещё не проверен»', (tester) async {
+      await pump(tester, FakeTachographPlatform());
+      expect(find.text('ВАШ ТАХОГРАФ'), findsOneWidget);
+      expect(find.text('DTCO 4.1a'), findsOneWidget);
+      expect(find.textContaining('Bluetooth → сопряжение'), findsOneWidget);
+      await tester.tap(find.text('Stoneridge'));
+      await tester.pump();
+      expect(find.textContaining('Bluetooth → сопряжение'), findsNothing);
+      expect(find.textContaining('личные данные'), findsOneWidget);
+      expect(find.textContaining('Включить Bluetooth'), findsOneWidget);
+      expect(find.textContaining('Сопрячь новое устройство'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('ещё не проверен'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('5'), findsOneWidget);
+      expect(find.textContaining('сопряжение завершено'), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('SE5000 не сопряжён — как сопрячь Stoneridge, хотя выбран '
+        'VDO', (tester) async {
+      await pump(
+        tester,
+        FakeTachographPlatform(devices: const [se5000], bond: BondState.none),
+      );
+      await tester.tap(find.text('Найти тахограф'));
+      await exchange(tester);
+      await tester.tap(find.text(se5000.name));
+      await exchange(tester);
+      expect(
+        find.textContaining('Телефон ещё не сопряжён с тахографом'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Сопрячь новое устройство'), findsOneWidget);
+      expect(platform.connections, isEmpty);
+      await unmount(tester);
+    });
+
+    testWidgets('SE5000 подключён — данные есть, журнал по ним не ведём', (
+      tester,
+    ) async {
+      await pump(tester, FakeTachographPlatform(devices: const [se5000]));
+      await tester.tap(find.text('Найти тахограф'));
+      await exchange(tester);
+      await tester.tap(find.text(se5000.name));
+      await exchange(tester);
+      await exchange(tester);
+      expect(find.text('Вождение'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('журнал по ним вести не будем'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('переключается по тахографу'), findsNothing);
+      await unmount(tester);
+    });
+  });
+
+  group('BT-35: только 4.1a и новее', () {
+    Future<FakeTachographPlatform> connectWith(
+      WidgetTester tester,
+      String? version,
+    ) async {
+      final platform = FakeTachographPlatform(
+        port: () => FakeTachographPort(
+          values: {
+            ...drivingValues(),
+            if (version != null)
+              TachoDid.softwareVersion.id: ascii.encode(version),
+          },
+        ),
+      );
+      await pump(tester, platform);
+      await tester.tap(find.text('Найти тахограф'));
+      await exchange(tester);
+      await tester.tap(find.text('DTCO 4.1a'));
+      await exchange(tester);
+      await exchange(tester);
+      return platform;
+    }
+
+    testWidgets('DTCO 4.1 без обновления — «нужно обновить ПО до DTCO '
+        '4.1a», данных нет, снова — новый поиск', (tester) async {
+      final platform = await connectWith(tester, '04.01.26');
+      expect(
+        find.text('Нужно обновить ПО тахографа до DTCO 4.1a.'),
+        findsOneWidget,
+      );
+      expect(find.text('Версия ПО'), findsNothing);
+      expect(find.text('Второй водитель'), findsNothing);
+      await tester.tap(find.text('Попробовать снова'));
+      await exchange(tester);
+      expect(platform.scans, 2);
+      await unmount(tester);
+    });
+
+    testWidgets('4.1a — данные и версия ПО', (tester) async {
+      await connectWith(tester, '04.01.40');
+      expect(find.text('Второй водитель'), findsOneWidget);
+      expect(find.text('Версия ПО'), findsOneWidget);
+      expect(find.text('04.01.40'), findsOneWidget);
+      expect(find.textContaining('обновить'), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('подключился, а версию не отдал — данные как раньше, без '
+        'строки версии', (tester) async {
+      await connectWith(tester, null);
+      expect(find.text('Второй водитель'), findsOneWidget);
+      expect(find.text('Версия ПО'), findsNothing);
+      expect(find.textContaining('обновить'), findsNothing);
+      expect(find.textContaining('не поддерживается'), findsNothing);
+      await unmount(tester);
+    });
+
+    testWidgets('не подключился — «не поддерживается», без подсказок про '
+        'обновление и при поиске', (tester) async {
+      await pump(
+        tester,
+        FakeTachographPlatform(failure: ConnectFailure.refused),
+      );
+      await tester.tap(find.text('Найти тахограф'));
+      await exchange(tester);
+      expect(find.textContaining('обнов'), findsNothing);
+      await tester.tap(find.text('DTCO 4.1a'));
+      await exchange(tester);
+      expect(find.text('Это устройство не поддерживается.'), findsOneWidget);
+      expect(find.textContaining('обнов'), findsNothing);
       await unmount(tester);
     });
   });
@@ -373,7 +509,7 @@ void main() {
       await exchange(tester);
       await tester.tap(find.text('DTCO 4.1a'));
       await exchange(tester);
-      expect(find.textContaining('Это не тахограф Smart 2'), findsOneWidget);
+      expect(find.text('Это устройство не поддерживается.'), findsOneWidget);
       expect(find.text('Сообщить о проблеме'), findsOneWidget);
       expect(find.textContaining('failed: notTachograph'), findsOneWidget);
       await unmount(tester);

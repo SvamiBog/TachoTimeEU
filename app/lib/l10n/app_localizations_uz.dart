@@ -337,7 +337,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Haftalik dam olishni oldingisi tugaganidan keyin koʻpi bilan 144 soat (6 sutka) ichida boshlash kerak. 561/2006-sonli Reglamentning 8(6)-moddasi.';
+      'Haftalik dam olishni oldingisi tugaganidan keyin koʻpi bilan 144 soat (6 sutka) ichida boshlash kerak.';
 
   @override
   String get cardTitle => 'Kartani oʻqish';
@@ -359,8 +359,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get cardSheetNever => 'Oʻqish hali belgilanmagan.';
 
   @override
-  String get cardSheetRule =>
-      'Kartani kamida 28 kunda bir marta oʻqish kerak. YeI 581/2010 Reglamenti.';
+  String get cardSheetRule => 'Kartani kamida 28 kunda bir marta oʻqish kerak.';
 
   @override
   String get cardMarkToday => 'Bugun oʻqildi';
@@ -772,7 +771,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Dam olishni koʻpi bilan ikki marta, jami 1 soatdan oshirmay toʻxtatish mumkin (9-modda). Parom yurayotganda haydash oʻzi yoqilmaydi.';
+      'Dam olishni koʻpi bilan ikki marta, jami 1 soatdan oshirmay toʻxtatish mumkin. Parom yurayotganda haydash oʻzi yoqilmaydi.';
 
   @override
   String get ferryOn => 'parom';
@@ -957,7 +956,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Smena boshlanishi va yakuni mamlakatini haydovchi taxografga kiritadi (YeI 165/2014 Reglamenti, 34-modda).';
+      'Smena boshlanishi va yakuni mamlakatini haydovchi taxografga kiritadi.';
 
   @override
   String countryName(String code) {
@@ -1582,6 +1581,27 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts smenada',
+      one: '$parts smenada',
+    );
+    return '$date: kunlik haydash $time $_temp0 — 10 soatdan koʻp';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: ish kuni $time — $limit soatdan koʻp. Smenalar orasidagi dam olish $rest, kamida 9 soat kerak';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Hafta $range: haydash $time — 56 soatdan koʻp';
   }
@@ -1955,7 +1975,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Haydash, tanaffus va dam olishni YeI 561/2006 va AETR qoidalari boʻyicha hisoblaymiz va limitlar haqida oldindan ogohlantiramiz.';
+      'Haydash, tanaffus va dam olishni YeI va AETR qoidalari boʻyicha hisoblaymiz va limitlar haqida oldindan ogohlantiramiz.';
 
   @override
   String get onbStart => 'Boshlash';
@@ -2054,7 +2074,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Tanaffus va kun oxiri haqida oldindan ogohlantiramiz. Xato qildingizmi? Vaqtni tuzatish mumkin.';
 
   @override
-  String get guideRules => 'YeI 561/2006 va AETR qoidalari';
+  String get guideRules => 'YeI va AETR qoidalari';
 
   @override
   String get guideContinuous => 'Uzluksiz haydash';
@@ -2244,11 +2264,6 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Istisno: toʻlov va daromadsiz, ish bilan bogʻliq boʻlmagan tashish.';
-
-  @override
-  String guideArticle(String article) {
-    return '561/2006 Reglamenti, $article-modda';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2877,16 +2892,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get tachoFailScan => 'Qidiruv boshlanmadi.';
 
   @override
-  String get tachoFailConnect =>
-      'Ulanib boʻlmadi. Taxografga yaqinroq keling va qayta urinib koʻring.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Bu Smart 2 taxografi emas. Boshqa qurilmani tanlang.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Taxograf javob bermayapti. Ulanish taxografda tasdiqlanganini va unga boshqa telefon ulanmaganini tekshiring.';
+  String get tachoFailUnsupported => 'Bu qurilma qoʻllab-quvvatlanmaydi.';
 
   @override
   String get tachoFailLost => 'Taxograf bilan aloqa uzildi.';
@@ -2902,10 +2908,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get tachoLogCopied => 'Jurnal nusxalandi — uni xabarga qoʻying.';
-
-  @override
-  String get tachoFailRefused =>
-      'Taxograf telefonni maʼlumotlarga kiritmayapti. Toʻxtaganda taxograf menyusida Bluetooth va maʼlumot uzatish (ITS) yoqilganini tekshiring, taxograf uchun boshqa ilovalarni yoping va qayta urinib koʻring.';
 
   @override
   String get tachoFailPairing =>
@@ -3029,6 +3031,45 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi.';
+
+  @override
+  String get tachoMakerTitle => 'Taxografingiz';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Taxograf shaxsiy maʼlumotlarni uzatish mumkinmi deb soʻraganda, «ha» deb javob bering. «Yoʻq» deb javob bergan boʻlsangiz — menyu: Sozlamalar → Haydovchi roziligi.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'Taxograf menyusida Bluetooth funksiyasini yoqing: Sozlamalar → Bluetooth → Bluetoothni yoqish.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Oʻsha yerda «Yangi qurilmani juftlash» bandini tanlang: juftlash uchun 5 daqiqa bor. Telefonning Bluetooth sozlamalarida SE5000-… ni tanlang va juftlashni telefonda ham, taxografda ham tasdiqlang.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Taxograf juftlash tugaganini koʻrsatgach, quyidagi tugmani bosing va taxografni tanlang.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefon hali taxograf bilan juftlanmagan. Taxograf menyusida: Sozlamalar → Bluetooth → Yangi qurilmani juftlash, soʻng 5 daqiqa ichida telefonning Bluetooth sozlamalarida taxografni tanlang. Keyin bu yerga qayting.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Juftlash tugamadi. Telefonning Bluetooth sozlamalarida taxografni, taxografning qurilmalar roʻyxatida esa telefonni oʻchiring va qaytadan juftlang. Haydovchi kartasi almashtirilgach, qaytadan juftlash kerak.';
+
+  @override
+  String get tachoUnverified =>
+      'Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering.';
+
+  @override
+  String get tachoSoftware => 'Dastur versiyasi';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Taxograf dasturini $model gacha yangilash kerak.';
+  }
 
   @override
   String get iosLocationUsage =>

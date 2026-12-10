@@ -28,8 +28,10 @@ import 'package:tachogo/features/export/report_exporter.dart';
 import 'package:tachogo/features/more/problem_report.dart';
 import 'package:tachogo/features/tachograph/card_reconcile_screen.dart';
 import 'package:tachogo/features/tachograph/tachograph_controller.dart';
+import 'package:tachogo/features/tachograph/tachograph_intro.dart';
 import 'package:tachogo/tachograph/exchange_log.dart';
 import 'package:tachogo/tachograph/tachograph_platform.dart';
+import 'package:tachogo/tachograph/tachograph_profile.dart';
 import 'package:tachogo/tachograph/tachograph_providers.dart';
 import 'package:tachogo/tachograph/tachograph_values.dart';
 
@@ -48,8 +50,9 @@ class TachographScreen extends ConsumerWidget {
     final platform = ref.read(tachographPlatformProvider);
     // В сборке разработчика «Сообщить о проблеме» — в разделе журнала
     final logVisible = ref.watch(tachographLogVisibleProvider);
+    final chosen = ref.watch(tachographMakerChoiceProvider);
     final children = switch (state) {
-      TachoStart() => const [_Intro()],
+      TachoStart() => const [TachographIntro()],
       TachoBlocked(:final reason) => [_Banner(_blocked(l, reason))],
       TachoSearching(:final devices, :final showAll) => [
         _Searching(devices: devices, showAll: showAll),
@@ -58,10 +61,14 @@ class TachographScreen extends ConsumerWidget {
         CardGroup(
           children: [_ProgressRow(l.tachoConnecting(_name(l, device)))],
         ),
-        _Note(l.tachoPairHint),
+        TachoNote(l.tachoPairHint),
       ],
-      TachoConnected(:final reading?) => [
-        _Readings(reading, report: !logVisible),
+      TachoConnected(:final device, :final reading?) => [
+        _Readings(
+          reading,
+          report: !logVisible,
+          profile: TachographProfiles.forDevice(device),
+        ),
       ],
       TachoConnected() => [
         CardGroup(children: [_ProgressRow(l.tachoWaiting)]),
@@ -70,10 +77,10 @@ class TachographScreen extends ConsumerWidget {
         CardGroup(
           children: [_ProgressRow(l.tachoCardReading((bytes + 1023) ~/ 1024))],
         ),
-        _Note(l.tachoCardKeep),
+        TachoNote(l.tachoCardKeep),
       ],
-      TachoFailed(:final problem) => [
-        _Banner(_problem(l, problem), tone: Tone.violation),
+      TachoFailed(:final problem, :final device) => [
+        _Banner(_problem(l, problem, device, chosen), tone: Tone.violation),
         if (!logVisible) const _ReportRow(),
       ],
     };
@@ -110,7 +117,7 @@ class TachographScreen extends ConsumerWidget {
             ? platform.openBluetoothSettings
             : null,
         retry: () => unawaited(
-          device != null && problem != TachoProblem.notTachograph
+          device != null && !_searchAgain.contains(problem)
               ? controller.connect(device)
               : controller.search(),
         ),
@@ -138,74 +145,42 @@ String _blocked(AppLocalizations l, BluetoothReadiness reason) =>
       BluetoothReadiness.ready || BluetoothReadiness.unknown => l.tachoFailScan,
     };
 
-String _problem(AppLocalizations l, TachoProblem problem) => switch (problem) {
-  TachoProblem.scan => l.tachoFailScan,
-  TachoProblem.connect => l.tachoFailConnect,
-  TachoProblem.notTachograph => l.tachoFailNotTacho,
-  TachoProblem.noAnswer => l.tachoFailNoAnswer,
-  TachoProblem.lost => l.tachoFailLost,
-  TachoProblem.refused => l.tachoFailRefused,
-  TachoProblem.pairing => l.tachoFailPairing,
-  TachoProblem.notBonded => l.tachoFailNotBonded,
+/// После этих ошибок «Повторить» ищет заново: к тому же устройству
+/// подключаться незачем.
+const Set<TachoProblem> _searchAgain = {
+  TachoProblem.notTachograph,
+  TachoProblem.outdated,
 };
 
-/// How to connect: what the app does and four steps.
-class _Intro extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final steps = [
-      l.tachoStepCard,
-      l.tachoStepConsent,
-      l.tachoStepPair,
-      l.tachoStepConnect,
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _Note(l.tachoLead, top: AppSpacing.s12),
-        const SizedBox(height: AppSpacing.betweenCardsMax),
-        CardGroup(
-          children: [
-            for (final (i, step) in steps.indexed)
-              _StepRow(number: i + 1, text: step),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-/// A numbered step: "1  Insert the driver card…".
-class _StepRow extends StatelessWidget {
-  const new({required this.number, required this.text});
-
-  final int number;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => MergeSemantics(
-    child: CardRow(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 28,
-            child: Text(
-              '$number',
-              style: AppTextStyles.value.copyWith(
-                color: context.colors.textSecondary,
-              ),
-            ),
-          ),
-          Expanded(child: Text(text, style: AppTextStyles.body)),
-        ],
-      ),
-    ),
-  );
-}
+/// Что случилось. Не подключился, не ответил, не тахограф Smart 2 — одно
+/// «не поддерживается» (решение владельца 2026-12-10); как сопрячь — по
+/// руководству тахографа, узнанного по имени [device], иначе выбранного
+/// водителем [chosen].
+String _problem(
+  AppLocalizations l,
+  TachoProblem problem,
+  FoundDevice? device,
+  TachographMaker chosen,
+) => switch (problem) {
+  TachoProblem.scan => l.tachoFailScan,
+  TachoProblem.connect ||
+  TachoProblem.notTachograph ||
+  TachoProblem.noAnswer ||
+  TachoProblem.refused => l.tachoFailUnsupported,
+  TachoProblem.lost => l.tachoFailLost,
+  TachoProblem.outdated => l.tachoUpdateNeeded(
+    (device == null ? null : TachographProfiles.forDevice(device).updateTo) ??
+        '',
+  ),
+  TachoProblem.pairing => switch (pairingMaker(device, chosen)) {
+    TachographMaker.stoneridge => l.tachoSeFailPairing,
+    TachographMaker.vdo || TachographMaker.unknown => l.tachoFailPairing,
+  },
+  TachoProblem.notBonded => switch (pairingMaker(device, chosen)) {
+    TachographMaker.stoneridge => l.tachoSeFailNotBonded,
+    TachographMaker.vdo || TachographMaker.unknown => l.tachoFailNotBonded,
+  },
+};
 
 /// The scan: progress, the devices found, "all devices" and a hint.
 class _Searching extends ConsumerWidget {
@@ -245,7 +220,7 @@ class _Searching extends ConsumerWidget {
             ),
           ],
         ),
-        _Note(l.tachoSearchHint),
+        TachoNote(l.tachoSearchHint),
       ],
     );
   }
@@ -254,12 +229,15 @@ class _Searching extends ConsumerWidget {
 /// What the tachograph reports: the activity now, today, the week and what
 /// is left; a row is shown only if the tachograph gave its value.
 class _Readings extends StatelessWidget {
-  const new(this.reading, {required this.report});
+  const new(this.reading, {required this.report, required this.profile});
 
   final TachographReading reading;
 
   /// Строка «Сообщить о проблеме» под данными.
   final bool report;
+
+  /// Профиль тахографа: проверен ли он и ведёт ли журнал (BT-20).
+  final TachographProfile profile;
 
   @override
   Widget build(BuildContext context) {
@@ -280,6 +258,7 @@ class _Readings extends StatelessWidget {
       (l.tachoShiftLeft, r.shiftDrivingLeft),
       (l.tachoWeekLeft, r.weekDrivingLeft),
     ];
+    final software = r.softwareVersion;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -295,12 +274,15 @@ class _Readings extends StatelessWidget {
               _DurationRow(label: l.tachoCurrentActivity, value: d),
             if (r.driver2Mode case final mode?)
               _TextRow(label: l.tachoCoDriver, value: l.modeName(mode)),
+            if (software != null)
+              _TextRow(label: l.tachoSoftware, value: software, digits: true),
           ],
         ),
         ..._section(l.sectionToday, today),
         ..._section(l.sectionWeek, week),
         ..._section(l.tachoLeftSection, left),
-        _Note(l.tachoNote),
+        // Непроверенный тахограф журнал не ведёт — так и пишем
+        TachoNote(profile.verified ? l.tachoNote : l.tachoUnverified),
         if (report) const _ReportRow(),
       ],
     );
@@ -382,17 +364,23 @@ class _DurationRow extends StatelessWidget {
 
 /// "Label — text".
 class _TextRow extends StatelessWidget {
-  const new({required this.label, required this.value});
+  const new({required this.label, required this.value, this.digits = false});
 
   final String label;
   final String value;
+
+  /// Значение — цифры (версия ПО): моноширинным шрифтом.
+  final bool digits;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
     child: CardRow(
       child: ValueRowLayout(
         text: Text(label, style: AppTextStyles.rowTitle),
-        value: Text(value, style: AppTextStyles.rowTitle),
+        value: Text(
+          value,
+          style: digits ? AppTextStyles.value : AppTextStyles.rowTitle,
+        ),
       ),
     ),
   );
@@ -440,31 +428,6 @@ class _Banner extends StatelessWidget {
       0,
     ),
     child: Semantics(liveRegion: true, child: StatusBanner(text, tone: tone)),
-  );
-}
-
-/// A secondary paragraph under the cards.
-class _Note extends StatelessWidget {
-  const new(this.text, {this.top = AppSpacing.beforeSectionMin});
-
-  final String text;
-  final double top;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(
-      AppSpacing.textInset,
-      top,
-      AppSpacing.textInset,
-      0,
-    ),
-    child: Text(
-      text,
-      style: AppTextStyles.caption.copyWith(
-        color: context.colors.textSecondary,
-        height: 1.45,
-      ),
-    ),
   );
 }
 

@@ -10,6 +10,7 @@ import 'package:tachogo/core/config/app_env.dart';
 import 'package:tachogo/tachograph/exchange_log.dart';
 import 'package:tachogo/tachograph/its_client.dart';
 import 'package:tachogo/tachograph/tachograph_platform.dart';
+import 'package:tachogo/tachograph/tachograph_profile.dart';
 import 'package:tachogo/tachograph/tachograph_reader.dart';
 
 final tachographPlatformProvider = Provider<TachographPlatform>(
@@ -46,23 +47,18 @@ final tachographLogVisibleProvider = Provider<bool>(
 /// Client and reader of one connected tachograph.
 typedef TachographSession = ({ItsClient client, TachographReader reader});
 
-/// Как экран говорит с подключённым тахографом; тесты делают обмен быстрым.
-/// Клиент порта выгрузки карты: ответ на запрос части может идти дольше,
-/// пока тахограф читает карту.
+/// Клиент порта выгрузки карты: паузы и ожидания — из профиля тахографа
+/// ([TachographProfile.download]); тесты делают обмен быстрым.
 final tachographDownloadClientProvider =
-    Provider<ItsClient Function(ItsPort port, ExchangeLog log)>(
+    Provider<
+      ItsClient Function(
+        ItsPort port,
+        ExchangeLog log,
+        TachographProfile profile,
+      )
+    >(
       (ref) =>
-          (port, log) => ItsClient(
-            port,
-            log: log,
-            timeout: const Duration(seconds: 10),
-            // Тахограф читает карту (на его экране — анимация считывания):
-            // после «подождите» ждём до 2 мин, 10 с не хватило (27.11.2026)
-            pendingTimeout: const Duration(minutes: 2),
-            // Части идут подряд: 350 мс после своих кредитов здесь лишние,
-            // Tacho-Command ждал 100 мс (28.11.2026: 269 частей за 5 мин)
-            requestGap: const Duration(milliseconds: 150),
-          ),
+          (port, log, profile) => itsClientFor(port, log, profile.download),
     );
 
 /// Сохранить файл карты байт в байт — в папку приложения, вне журнала;
@@ -98,10 +94,30 @@ final tachographLastCardFileProvider = FutureProvider<String?>((ref) async {
   return files.isEmpty ? null : files.last;
 });
 
+/// Как экран говорит с подключённым тахографом: клиент порта диагностики и
+/// опрос, паузы — из профиля ([TachographProfile.diagnostics]); тесты делают
+/// обмен быстрым.
 final tachographSessionProvider =
-    Provider<TachographSession Function(ItsPort port, ExchangeLog log)>(
-      (ref) => (port, log) {
-        final client = ItsClient(port, log: log);
+    Provider<
+      TachographSession Function(
+        ItsPort port,
+        ExchangeLog log,
+        TachographProfile profile,
+      )
+    >(
+      (ref) => (port, log, profile) {
+        final client = itsClientFor(port, log, profile.diagnostics);
         return (client: client, reader: TachographReader(client, log: log));
       },
+    );
+
+/// Клиент ITS с паузами [timings] из профиля тахографа.
+ItsClient itsClientFor(ItsPort port, ExchangeLog log, ItsTimings timings) =>
+    ItsClient(
+      port,
+      log: log,
+      timeout: timings.timeout,
+      pendingTimeout: timings.pendingTimeout,
+      subscribeSettle: timings.subscribeSettle,
+      requestGap: timings.requestGap,
     );

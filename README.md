@@ -14,7 +14,7 @@ TachoGo helps plan driving and rest time. It does not replace the tachograph and
 |---|---|
 | [`app/`](app/README.md) | The Flutter app (Android): screens, local database, background detection of driving, notifications, export |
 | [`packages/tacho_engine/`](packages/tacho_engine/README.md) | The regulatory engine: pure Dart without Flutter, covered by tests on cases from the regulation |
-| [`docs/`](docs/) | Requirements ([`PRD.md`](docs/PRD.md)), roadmap, the rules the engine follows ([`domain/eu-561-rules.md`](docs/domain/eu-561-rules.md)), the test plan ([`testing.md`](docs/testing.md)), design, beta, store listing |
+| [`docs/`](docs/) | Product vision ([`product/vision.md`](docs/product/vision.md)), requirements ([`PRD.md`](docs/PRD.md)), the backlog of epics with acceptance criteria ([`backlog/`](docs/backlog/README.md)), architecture and its runway plan ([`architecture/`](docs/architecture/README.md)), roadmap, the rules the engine follows ([`domain/eu-561-rules.md`](docs/domain/eu-561-rules.md)), the test plan ([`testing.md`](docs/testing.md)), design, beta, store listing |
 | `site/`, `deploy/site/` | The website `tachogo.eu`: landing, privacy policy and the signed driving ban rules file ([`docs/site/README.md`](docs/site/README.md)) |
 | `src/`, `index.html`, `package.json` | The first web prototype (React). Kept for reference — the app does not use it |
 

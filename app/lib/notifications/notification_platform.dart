@@ -19,14 +19,14 @@ enum AlertChannel {
   rest,
 }
 
-/// A notification in the schedule: the moment and the ready strings.
+/// A notification in the schedule: the moment and the ready strings — the
+/// title and the text, without a reference to the regulation.
 typedef ScheduledAlert = ({
   int id,
   DateTime at,
   AlertChannel channel,
   String title,
   String body,
-  String? article,
 });
 
 /// Channel names in the interface language.
@@ -136,8 +136,9 @@ class NotificationPlatform {
           category: alert.channel == AlertChannel.limits
               ? AndroidNotificationCategory.reminder
               : AndroidNotificationCategory.status,
+          // Без subText: над заголовком не нужна ссылка на регламент —
+          // водителю хватает нарушения и что делать (решение 10.12.2026)
           styleInformation: BigTextStyleInformation(alert.body),
-          subText: alert.article,
           visibility: NotificationVisibility.public,
         ),
       ),

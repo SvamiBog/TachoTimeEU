@@ -1,5 +1,5 @@
 /// "Do the rules apply to your trip" for a 2.5–3.5 t van on the guide screen:
-/// three questions and the engine's answer with the article of the regulation.
+/// three questions and the engine's answer in plain words.
 library;
 
 import 'package:flutter/material.dart';
@@ -17,7 +17,7 @@ import 'package:tachogo/core/widgets/status_chip.dart';
 import 'package:tachogo/data/journal/journal_providers.dart';
 
 /// "Do the rules apply to your trip" for a 2.5–3.5 t van: three questions, the
-/// answer is the engine's `vanRules` with the article of the regulation.
+/// answer is the engine's `vanRules` in plain words.
 /// Answers are not saved: one driver has different trips.
 class VanRulesCheck extends ConsumerStatefulWidget {
   const new({super.key});
@@ -244,7 +244,8 @@ class _MainActivityQuestion extends StatelessWidget {
   }
 }
 
-/// The answer of the check: whether the rules apply, why, the article.
+/// The answer of the check: whether the rules apply and why, in plain words
+/// without the article of the regulation.
 class _VanResult extends StatelessWidget {
   const new(this.result, {required this.date});
 
@@ -276,13 +277,6 @@ class _VanResult extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.s8),
             Text(text, style: AppTextStyles.body.copyWith(height: 1.45)),
-            const SizedBox(height: AppSpacing.s4),
-            Text(
-              l.guideArticle(result.article),
-              style: AppTextStyles.caption.copyWith(
-                color: context.colors.textSecondary,
-              ),
-            ),
           ],
         ),
       ),

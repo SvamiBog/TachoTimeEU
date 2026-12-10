@@ -337,7 +337,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Începeți repausul săptămânal cel târziu la 144 h (6 zile) după sfârșitul celui precedent. Art. 8 alin. (6) din Regulamentul 561/2006.';
+      'Începeți repausul săptămânal cel târziu la 144 h (6 zile) după sfârșitul celui precedent.';
 
   @override
   String get cardTitle => 'Descărcarea cardului';
@@ -360,7 +360,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'Cardul trebuie descărcat cel puțin o dată la 28 de zile. Regulamentul (UE) nr. 581/2010.';
+      'Cardul trebuie descărcat cel puțin o dată la 28 de zile.';
 
   @override
   String get cardMarkToday => 'Descărcat azi';
@@ -777,7 +777,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Repausul se poate întrerupe de cel mult două ori, în total cel mult 1 h (art. 9). Cât timp feribotul merge, conducerea nu pornește singură.';
+      'Repausul se poate întrerupe de cel mult două ori, în total cel mult 1 h. Cât timp feribotul merge, conducerea nu pornește singură.';
 
   @override
   String get ferryOn => 'feribot';
@@ -963,7 +963,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Țara de început și de final a turei o introduce șoferul în tahograf (Regulamentul (UE) nr. 165/2014, art. 34).';
+      'Țara de început și de final a turei o introduce șoferul în tahograf.';
 
   @override
   String countryName(String code) {
@@ -1588,6 +1588,28 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts de ture',
+      few: '$parts ture',
+      one: '$parts tură',
+    );
+    return '$date: conducere zilnică $time în $_temp0 — peste 10 h';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: zi de lucru $time — peste $limit h. Repaus între ture $rest, dar e nevoie de cel puțin 9 h';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Săptămâna $range: conducere $time — peste 56 h';
   }
@@ -1964,7 +1986,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Calculăm conducerea, pauzele și repausul după regulile UE 561/2006 și AETR și avertizăm din timp despre limite.';
+      'Calculăm conducerea, pauzele și repausul după regulile UE și AETR și avertizăm din timp despre limite.';
 
   @override
   String get onbStart => 'Începe';
@@ -2061,7 +2083,7 @@ class AppLocalizationsRo extends AppLocalizations {
       'Vă avertizăm din timp despre pauză și sfârșitul zilei. Ați greșit? Ora se poate corecta.';
 
   @override
-  String get guideRules => 'Regulile UE 561/2006 și AETR';
+  String get guideRules => 'Regulile UE și AETR';
 
   @override
   String get guideContinuous => 'Conducere continuă';
@@ -2252,11 +2274,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Excepție: transport fără plată și venit, fără legătură cu munca.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Regulamentul 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>
@@ -2887,16 +2904,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tachoFailScan => 'Căutarea nu a pornit.';
 
   @override
-  String get tachoFailConnect =>
-      'Conectarea nu a reușit. Apropiați-vă de tahograf și încercați din nou.';
-
-  @override
-  String get tachoFailNotTacho =>
-      'Acesta nu este un tahograf Smart 2. Alegeți alt dispozitiv.';
-
-  @override
-  String get tachoFailNoAnswer =>
-      'Tahograful nu răspunde. Verificați că ați confirmat conectarea pe tahograf și că nu e conectat alt telefon.';
+  String get tachoFailUnsupported => 'Acest dispozitiv nu este acceptat.';
 
   @override
   String get tachoFailLost => 'Legătura cu tahograful s-a întrerupt.';
@@ -2914,10 +2922,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get tachoLogCopied =>
       'Jurnalul a fost copiat — lipiți-l într-un mesaj.';
-
-  @override
-  String get tachoFailRefused =>
-      'Tahograful nu lasă telefonul să citească datele. În parcare, verificați în meniul tahografului că sunt activate Bluetooth și transmiterea datelor (ITS), închideți alte aplicații pentru tahograf și încercați din nou.';
 
   @override
   String get tachoFailPairing =>
@@ -3041,6 +3045,45 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get tachoReconcileImportNote =>
       'Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului.';
+
+  @override
+  String get tachoMakerTitle => 'Tahograful dumneavoastră';
+
+  @override
+  String get tachoSeStepConsent =>
+      'Când tahograful întreabă dacă poate transmite date personale, răspundeți „da”. Ați răspuns „nu” — meniu: Setări → Consimțământul șoferului.';
+
+  @override
+  String get tachoSeStepBluetooth =>
+      'În meniul tahografului porniți Bluetooth: Setări → Bluetooth → Activare Bluetooth.';
+
+  @override
+  String get tachoSeStepPair =>
+      'Tot acolo alegeți „Asociere dispozitiv nou”: aveți 5 minute pentru asociere. În setările Bluetooth ale telefonului alegeți SE5000-… și confirmați asocierea pe telefon și pe tahograf.';
+
+  @override
+  String get tachoSeStepConnect =>
+      'Când tahograful arată că asocierea s-a încheiat, apăsați butonul de mai jos și alegeți tahograful.';
+
+  @override
+  String get tachoSeFailNotBonded =>
+      'Telefonul nu este încă asociat cu tahograful. În meniul tahografului: Setări → Bluetooth → Asociere dispozitiv nou, apoi în 5 minute alegeți tahograful în setările Bluetooth ale telefonului. După aceea reveniți aici.';
+
+  @override
+  String get tachoSeFailPairing =>
+      'Asocierea nu s-a încheiat. Ștergeți tahograful din setările Bluetooth ale telefonului și telefonul din lista de dispozitive a tahografului, apoi asociați-le din nou. După schimbarea cardului de șofer, asocierea trebuie refăcută.';
+
+  @override
+  String get tachoUnverified =>
+      'Acest tahograf nu a fost încă verificat cu TachoGo: vă arătăm datele, dar nu ținem jurnalul după ele. Comparați cifrele cu ecranul tahografului; dacă ceva nu e în regulă, raportați problema.';
+
+  @override
+  String get tachoSoftware => 'Versiune software';
+
+  @override
+  String tachoUpdateNeeded(String model) {
+    return 'Software-ul tahografului trebuie actualizat la $model.';
+  }
 
   @override
   String get iosLocationUsage =>
