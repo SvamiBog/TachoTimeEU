@@ -1,0 +1,15 @@
+{"protocolVersion":"0.1.1","runnerVersion":null,"pid":1494,"type":"start","time":0}
+{"suite":{"id":0,"platform":"vm","path":"/work/TachoTimeEU/app/test/tool/check_page_size_test.dart"},"type":"suite","time":0}
+{"test":{"id":1,"name":"loading /work/TachoTimeEU/app/test/tool/check_page_size_test.dart","suiteID":0,"groupIDs":[],"metadata":{"skip":false,"skipReason":null},"line":null,"column":null,"url":null},"type":"testStart","time":1}
+{"count":1,"time":8,"type":"allSuites"}
+{"testID":1,"result":"success","skipped":false,"hidden":true,"type":"testDone","time":9501}
+{"group":{"id":2,"suiteID":0,"parentID":null,"name":"","metadata":{"skip":false,"skipReason":null},"testCount":4,"line":null,"column":null,"url":null},"type":"group","time":9504}
+{"test":{"id":3,"name":"выравнивание — наименьшее у загружаемых сегментов","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":51,"column":3,"url":"file:///work/TachoTimeEU/app/test/tool/check_page_size_test.dart"},"type":"testStart","time":9504}
+{"testID":3,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9526}
+{"test":{"id":4,"name":"APK и AAB: 64-битные библиотеки по 16 КБ — ок, по 4 КБ — ошибка","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":58,"column":3,"url":"file:///work/TachoTimeEU/app/test/tool/check_page_size_test.dart"},"type":"testStart","time":9526}
+{"testID":4,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9531}
+{"test":{"id":5,"name":"32-битные ABI и файлы не из lib/ не проверяются","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":75,"column":3,"url":"file:///work/TachoTimeEU/app/test/tool/check_page_size_test.dart"},"type":"testStart","time":9531}
+{"testID":5,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9534}
+{"test":{"id":6,"name":"не ELF под видом библиотеки — ошибка","suiteID":0,"groupIDs":[2],"metadata":{"skip":false,"skipReason":null},"line":86,"column":3,"url":"file:///work/TachoTimeEU/app/test/tool/check_page_size_test.dart"},"type":"testStart","time":9535}
+{"testID":6,"result":"success","skipped":false,"hidden":false,"type":"testDone","time":9538}
+{"success":true,"type":"done","time":9550}

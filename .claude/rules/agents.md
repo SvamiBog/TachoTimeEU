@@ -17,7 +17,7 @@ The ECC agents, skills and commands TachoGo uses are copied into `.claude/agents
 
 `play-preflight` and `site-review` are TachoGo's own agents, not from ECC, so they have no prefix. They only read and report; recording `play-preflight` results in `docs/store/play-audit.md` and fixing what `site-review` finds is up to the main session. `site-review` serves the built site through `.claude/launch.json` → `site`, audits it with headless Chrome or Edge (`.claude/agents/site-review/cdp.mjs`, `audit.js`: layout and contrast, screenshots, real key presses, the accessibility tree) and uses the built-in browser pane only for the console and checks by hand.
 
-Commands: `/ecc-plan`, `/ecc-code-review`, `/ecc-flutter-review`, `/ecc-flutter-build`, `/ecc-flutter-test`, `/ecc-test-coverage`, `/ecc-save-session`, `/ecc-resume-session`. Skills: `ecc-tdd-workflow`, `ecc-dart-flutter-patterns`, `ecc-flutter-dart-code-review`, `ecc-context-budget`.
+Commands: `/ecc-plan`, `/ecc-code-review`, `/ecc-flutter-review`, `/ecc-flutter-build`, `/ecc-flutter-test`, `/ecc-test-coverage`, `/ecc-save-session`, `/ecc-resume-session`; TachoGo's own `/epic-night <epic> [stories]` runs one night of a backlog epic by `docs/backlog/night-run.md`, from the readiness check to a draft PR with the morning report. Skills: `ecc-tdd-workflow`, `ecc-dart-flutter-patterns`, `ecc-flutter-dart-code-review`, `ecc-context-budget`.
 
 ## When to delegate
 

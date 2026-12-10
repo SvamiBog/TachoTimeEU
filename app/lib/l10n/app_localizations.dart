@@ -2445,6 +2445,23 @@ abstract class AppLocalizations {
   /// **'{date}: отдых после смены {time} — недостаточный'**
   String reportViolationRest(String date, String time);
 
+  /// Рабочий день из нескольких смен: отдых между ними короче 9 ч, вождение считается за день (ENG-38)
+  ///
+  /// In ru, this message translates to:
+  /// **'{date}: суточное вождение {time} за {parts, plural, one{{parts} смену} few{{parts} смены} many{{parts} смен} other{{parts} смены}} — больше 10 ч'**
+  String reportViolationDayDrive(String date, String time, int parts);
+
+  /// Рабочий день из нескольких смен длиннее лимита; rest — самый долгий отдых между сменами (ENG-38)
+  ///
+  /// In ru, this message translates to:
+  /// **'{date}: рабочий день {time} — больше {limit} ч. Отдых между сменами {rest}, а нужен от 9 ч'**
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  );
+
   /// No description provided for @reportViolationWeek.
   ///
   /// In ru, this message translates to:

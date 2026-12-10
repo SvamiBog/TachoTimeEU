@@ -58,6 +58,13 @@ List<JournalShift> shiftsInRange(
     if (!s.start.isBefore(range.start) && s.start.isBefore(range.end)) s,
 ]..sort((a, b) => a.start.compareTo(b.start));
 
+/// Рабочие дни, начатые в периоде, по возрастанию начала: день из
+/// нескольких смен — по началу первой (ENG-38).
+List<JournalDay> daysInRange(Iterable<JournalDay> days, TimeRange range) => [
+  for (final d in days)
+    if (!d.start.isBefore(range.start) && d.start.isBefore(range.end)) d,
+]..sort((a, b) => a.start.compareTo(b.start));
+
 /// Ячейка CSV: всегда в кавычках, кавычки удваиваются. Текст, который
 /// Excel принял бы за формулу (`=`, `+`, `-`, `@`, таб, CR), экранируется
 /// апострофом — иначе заметка «=HYPERLINK(…)» выполнится у инспектора.

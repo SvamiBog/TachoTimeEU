@@ -1,6 +1,6 @@
 /// The driver's journal: shifts from records and manual shifts grouped into
-/// weeks, with the totals and highlights the journal screen and the report
-/// show.
+/// working days and weeks, with the totals and highlights the journal screen
+/// and the report show.
 library;
 
 import 'package:meta/meta.dart';
@@ -27,17 +27,23 @@ class JournalRest {
     required this.ongoing,
     required this.split,
     required this.status,
+    this.continuesDay = false,
   });
 
   final RestKind kind;
   final Duration duration;
   final bool ongoing;
 
-  /// Раздельный отдых 3 + 9.
+  /// Раздельный отдых 3 + 9: в рабочем дне был отдых от 3 ч.
   final bool split;
 
-  /// null — отдыха нет или он ещё идёт.
+  /// null — отдыха нет, он ещё идёт или день не закончил ([continuesDay]).
   final RestStatus? status;
+
+  /// Отдых после ручной смены короче 9 ч: следующая смена продолжает тот же
+  /// рабочий день (ENG-29). Это перерыв по ст. 7 (от 3 ч — первая часть
+  /// раздельного отдыха), а не суточный отдых, и статуса у него нет.
+  final bool continuesDay;
 
   /// Отдых длится 24 ч и больше — недельный по длительности, какой бы вид ни
   /// выбрал водитель (`RestPeriod.isWeekly`); короче — вид такой, как
@@ -107,6 +113,71 @@ class JournalShift {
   final JournalLevel restLevel;
 }
 
+/// A working day in the journal: one shift, or several when the rest after a
+/// manual shift was shorter than 9 h and the next shift went on with the same
+/// day (ENG-29). Totals and highlights are the day's; the rest after the day
+/// is the rest after its last part. As on the home screen, only a manual
+/// shift is continued: a recorded shift ends with a rest of 9 h or more by
+/// definition. In a corrupted journal with two manual shifts overlapping
+/// before one shift, the farther one keeps a day of its own (`ManualDays`).
+@immutable
+class JournalDay {
+  const new({
+    required this.parts,
+    required this.driveLevel,
+    required this.spanLevel,
+  });
+
+  /// Смены дня по порядку, от первой к последней; хотя бы одна. Отдых после
+  /// каждой, кроме последней, — перерыв ([JournalRest.continuesDay]).
+  final List<JournalShift> parts;
+
+  /// По вождению за день: 10 ч — плохо, больше 9 ч — продление.
+  final JournalLevel driveLevel;
+
+  /// По длительности дня: больше 15 ч — плохо, больше 13 ч — только при
+  /// сокращённом отдыхе (экипаж — 21 ч и 19 ч).
+  final JournalLevel spanLevel;
+
+  JournalShift get last => parts.last;
+
+  /// Начало дня — начало первой части; по нему день относится к неделе
+  /// (ENG-30).
+  DateTime get start => parts.first.start;
+
+  /// Конец последней части; null — она идёт.
+  DateTime? get end => last.end;
+
+  Duration get driving => _sum((p) => p.driving);
+  Duration get otherWork => _sum((p) => p.otherWork);
+  Duration get availability => _sum((p) => p.availability);
+
+  /// Перерывы в частях и отдых между частями.
+  Duration get breaks =>
+      _sum((p) => p.breaks) +
+      parts
+          .take(parts.length - 1)
+          .fold(Duration.zero, (sum, p) => sum + p.rest.duration);
+
+  /// От начала первой части до конца последней (или до сейчас).
+  Duration get span => durationBetween(start, last.start) + last.span;
+
+  Duration get continuousDrivingAtEnd => last.continuousDrivingAtEnd;
+
+  /// Отдых после дня — после последней части, в окне от начала дня.
+  JournalRest get rest => last.rest;
+  JournalLevel get restLevel => last.restLevel;
+
+  /// День идёт или после него идёт отдых.
+  bool get live => last.live;
+
+  /// Конец отдыха после дня (начало следующего), если он завершён.
+  DateTime? get restEnd => last.restEnd;
+
+  Duration _sum(Duration Function(JournalShift p) of) =>
+      parts.fold(Duration.zero, (sum, p) => sum + of(p));
+}
+
 /// A journal week, starting Monday 00:00 UTC.
 @immutable
 class JournalWeek {
@@ -116,6 +187,7 @@ class JournalWeek {
     required this.driving,
     required this.fortnightDriving,
     required this.shifts,
+    required this.days,
     required this.weeklyRests,
   });
 
@@ -141,6 +213,11 @@ class JournalWeek {
 
   /// Смены, начавшиеся на этой неделе, от новых к старым.
   final List<JournalShift> shifts;
+
+  /// Рабочие дни, начавшиеся на этой неделе, от новых к старым. Часть дня
+  /// может начаться на следующей неделе: такая смена — в [shifts] той недели,
+  /// а день — здесь (ENG-30).
+  final List<JournalDay> days;
 
   /// Недельные отдыхи, закончившиеся (или идущие) на этой неделе.
   final List<WeeklyRest> weeklyRests;
@@ -184,13 +261,68 @@ List<JournalWeek> buildJournal({
     ),
     now: now,
   );
-  final shifts = [
+  final days = ManualDays(manual, restOfManual);
+  final recorded = [
     for (final s in timeline.shifts)
-      _recordedShift(s, timeline, crew, levels, now),
-    for (final (i, m) in manual.indexed)
-      _manualShift(m, restOfManual[i], crew, levels, now),
+      _recordedShift(s, timeline, crew, levels, now, days.before(s.start)),
   ];
-  return _weeks(shifts, weeklyRests, timeline, manual, now);
+  final byManual = Map<ManualShift, JournalShift>.identity();
+  for (final (i, m) in manual.indexed) {
+    byManual[m] = _manualShift(
+      m,
+      restOfManual[i],
+      crew,
+      levels,
+      now,
+      days.before(m.start),
+      continuesDay: days.continues(m),
+    );
+  }
+  final shifts = [...recorded, ...byManual.values];
+  return _weeks(
+    shifts,
+    _days(shifts, days, byManual, levels),
+    weeklyRests,
+    timeline,
+    manual,
+    now,
+  );
+}
+
+/// Рабочие дни из смен [shifts]: смена, которая день закончила, вместе с
+/// ручными сменами того же дня перед ней ([ManualDays.before]).
+List<JournalDay> _days(
+  List<JournalShift> shifts,
+  ManualDays days,
+  Map<ManualShift, JournalShift> byManual,
+  _Levels levels,
+) {
+  final claimed = Set<JournalShift>.identity();
+  final parts = <List<JournalShift>>[];
+  for (final s in shifts) {
+    if (s.rest.continuesDay) continue;
+    final chain = [
+      for (final c in days.before(s.start)) ?byManual[c.shift],
+      s,
+    ].where(claimed.add).toList();
+    if (chain.isNotEmpty) parts.add(chain);
+  }
+  // Часть, которую не забрал ни один день (испорченный журнал), — свой день
+  for (final s in shifts) {
+    if (claimed.add(s)) parts.add([s]);
+  }
+  return [
+    for (final p in parts)
+      JournalDay(
+        parts: p,
+        driveLevel: levels.drive(
+          p.fold(Duration.zero, (sum, s) => sum + s.driving),
+        ),
+        spanLevel: levels.span(
+          durationBetween(p.first.start, p.last.start) + p.last.span,
+        ),
+      ),
+  ];
 }
 
 /// Highlights of journal values: the limits of Art. 6(1) and 8(2) for the
@@ -242,25 +374,33 @@ final class _Levels {
 }
 
 /// Смена [s] из записей [timeline] со статусом отдыха после неё: суточный
-/// оценивается по части в окне от начала смены ([shiftRestInWindow]).
+/// оценивается по части в окне от начала рабочего дня ([shiftRestInWindow])
+/// — с ручными сменами того же дня [carried] перед ней.
 JournalShift _recordedShift(
   Shift s,
   Timeline timeline,
   CrewMode crew,
   _Levels levels,
   DateTime now,
+  List<CarriedShift> carried,
 ) {
   final r = s.restAfter;
   final kind = r == null
       ? RestKind.none
       : (r.isWeekly ? RestKind.weekly : RestKind.daily);
+  final split = s.splitFirstPart || splitBefore(carried);
   final status = r == null || r.open
       ? null
       : kind == RestKind.weekly
       ? weeklyRestStatus(r.rest)
       : dailyRestStatus(
-          shiftRestInWindow(timeline.blocks, s, crew),
-          split: s.splitFirstPart,
+          shiftRestInWindow(
+            timeline.blocks,
+            s,
+            crew,
+            from: dayStartOf(carried, s.start),
+          ),
+          split: split,
         );
   final span = durationBetween(s.start, s.end ?? now);
   return JournalShift(
@@ -278,7 +418,7 @@ JournalShift _recordedShift(
       kind: kind,
       duration: r?.rest ?? Duration.zero,
       ongoing: r?.open ?? false,
-      split: s.splitFirstPart,
+      split: split,
       status: status,
     ),
     live: s.isOngoing || (r?.open ?? false),
@@ -292,22 +432,32 @@ JournalShift _recordedShift(
 }
 
 /// Ручная смена [m] с отдыхом [r] после неё (до начала следующей смены):
-/// суточный оценивается по части в окне от начала смены ([restInWindow]).
+/// суточный оценивается по части в окне от начала рабочего дня
+/// ([restInWindow]) — с ручными сменами того же дня [carried] перед ней.
+/// [continuesDay] — отдых короче 9 ч, день продолжает следующая смена: это
+/// перерыв, статуса у него нет.
 JournalShift _manualShift(
   ManualShift m,
   ManualRest? r,
   CrewMode crew,
   _Levels levels,
   DateTime now,
-) {
+  List<CarriedShift> carried, {
+  required bool continuesDay,
+}) {
   final span = durationBetween(m.start, m.end ?? now);
-  final status = r == null || r.ongoing
+  final split = m.splitRest || splitBefore(carried);
+  final status = r == null || r.ongoing || continuesDay
       ? null
       : r.kind == RestKind.weekly
       ? weeklyRestStatus(r.duration)
       : dailyRestStatus(
-          restInWindow(span, r.duration, crew),
-          split: m.splitRest,
+          restInWindow(
+            durationBetween(dayStartOf(carried, m.start), m.end ?? now),
+            r.duration,
+            crew,
+          ),
+          split: split,
         );
   return JournalShift(
     recorded: null,
@@ -324,8 +474,9 @@ JournalShift _manualShift(
       kind: r?.kind ?? RestKind.none,
       duration: r?.duration ?? Duration.zero,
       ongoing: r?.ongoing ?? false,
-      split: m.splitRest,
+      split: split,
       status: status,
+      continuesDay: continuesDay,
     ),
     live: false,
     restEnd: r?.end,
@@ -337,11 +488,13 @@ JournalShift _manualShift(
   );
 }
 
-/// Смены [shifts] по неделям — по началу смены, от новых к старым;
+/// Смены [shifts] и рабочие дни [days] по неделям — по началу смены и дня,
+/// от новых к старым;
 /// вождение недели — точно по отрезкам ([drivingBetween]). Недельный отдых
 /// — в неделе, где он закончился (или идёт).
 List<JournalWeek> _weeks(
   List<JournalShift> shifts,
+  List<JournalDay> days,
   List<WeeklyRest> weeklyRests,
   Timeline timeline,
   List<ManualShift> manual,
@@ -364,6 +517,8 @@ List<JournalWeek> _weeks(
         fortnightDriving:
             drivingInWeek(start) + drivingInWeek(start.subtract(week)),
         shifts: shifts.where((s) => weekStartUtc(s.start) == start).toList()
+          ..sort((a, b) => b.start.compareTo(a.start)),
+        days: days.where((d) => weekStartUtc(d.start) == start).toList()
           ..sort((a, b) => b.start.compareTo(a.start)),
         weeklyRests: weeklyRests
             .where((r) => weekStartUtc(r.end ?? now) == start)

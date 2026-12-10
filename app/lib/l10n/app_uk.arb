@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: щоденне керування {time} — більше 10 год",
   "reportViolationSpan": "{date}: робочий день {time} — більше {limit} год",
   "reportViolationRest": "{date}: відпочинок після зміни {time} — недостатній",
+  "reportViolationDayDrive": "{date}: щоденне керування {time} за {parts, plural, one{{parts} зміну} few{{parts} зміни} many{{parts} змін} other{{parts} зміни}} — більше 10 год",
+  "reportViolationDaySpan": "{date}: робочий день {time} — більше {limit} год. Відпочинок між змінами {rest}, а потрібно від 9 год",
   "reportViolationWeek": "Тиждень {range}: керування {time} — більше 56 год",
   "reportViolationFortnight": "Тиждень {range}: за два тижні {time} — більше 90 год",
   "reportMarks": "Позначки",

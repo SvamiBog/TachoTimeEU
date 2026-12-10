@@ -1574,6 +1574,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts shifts',
+      one: '$parts shift',
+    );
+    return '$date: daily driving $time across $_temp0 — over 10 h';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: working day $time — over $limit h. Rest between shifts was $rest, at least 9 h is needed';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'Week $range: driving $time — over 56 h';
   }

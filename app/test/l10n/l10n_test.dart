@@ -286,6 +286,23 @@ void main() {
       expect(count('pl', 5), '5 zmian w raporcie');
       expect(count('pl', 22), '22 zmiany w raporcie');
     });
+
+    test('смены рабочего дня в нарушении отчёта: ru, uk, pl, cs', () {
+      String drive(String code, int parts) =>
+          lookupAppLocalizations(Locale(code))
+              .reportViolationDayDrive('d', '11:00', parts);
+      expect(
+        drive('ru', 2),
+        'd: суточное вождение 11:00 за 2 смены — больше 10 ч',
+      );
+      expect(drive('ru', 5), contains('за 5 смен —'));
+      expect(drive('ru', 21), contains('за 21 смену —'));
+      expect(drive('uk', 3), contains('за 3 зміни —'));
+      expect(drive('pl', 2), contains('przez 2 zmiany —'));
+      expect(drive('pl', 5), contains('przez 5 zmian —'));
+      expect(drive('cs', 2), contains('za 2 směny —'));
+      expect(drive('cs', 5), contains('za 5 směn —'));
+    });
   });
 
   group('L10N-03: предупреждения движка на каждом языке', () {

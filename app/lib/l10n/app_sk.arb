@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: denná jazda {time} — viac ako 10 h",
   "reportViolationSpan": "{date}: pracovný deň {time} — viac ako {limit} h",
   "reportViolationRest": "{date}: odpočinok po zmene {time} — nedostatočný",
+  "reportViolationDayDrive": "{date}: denná jazda {time} za {parts, plural, one{{parts} zmenu} few{{parts} zmeny} many{{parts} zmeny} other{{parts} zmien}} — viac ako 10 h",
+  "reportViolationDaySpan": "{date}: pracovný deň {time} — viac ako {limit} h. Odpočinok medzi zmenami {rest}, treba aspoň 9 h",
   "reportViolationWeek": "Týždeň {range}: jazda {time} — viac ako 56 h",
   "reportViolationFortnight": "Týždeň {range}: za dva týždne {time} — viac ako 90 h",
   "reportMarks": "Značky",

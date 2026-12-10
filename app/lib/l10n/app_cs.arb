@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: denní řízení {time} — více než 10 h",
   "reportViolationSpan": "{date}: pracovní den {time} — více než {limit} h",
   "reportViolationRest": "{date}: odpočinek po směně {time} — nedostatečný",
+  "reportViolationDayDrive": "{date}: denní řízení {time} za {parts, plural, one{{parts} směnu} few{{parts} směny} many{{parts} směny} other{{parts} směn}} — více než 10 h",
+  "reportViolationDaySpan": "{date}: pracovní den {time} — více než {limit} h. Odpočinek mezi směnami {rest}, potřeba je alespoň 9 h",
   "reportViolationWeek": "Týden {range}: řízení {time} — více než 56 h",
   "reportViolationFortnight": "Týden {range}: za dva týdny {time} — více než 90 h",
   "reportMarks": "Značky",

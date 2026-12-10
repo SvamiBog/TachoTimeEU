@@ -31,7 +31,7 @@ final class Workday {
     final carried = shift == null
         ? const <CarriedShift>[]
         : log.days.before(shift.start);
-    final start = carried.firstOrNull?.shift.start ?? shift?.start;
+    final start = shift == null ? null : dayStartOf(carried, shift.start);
     final breakState = computeBreakState([
       ..._breakBlocks(carried.lastOrNull),
       ...?shift?.blocks,
@@ -39,13 +39,7 @@ final class Workday {
     return Workday._(
       shift: shift,
       start: start,
-      splitFirstPart:
-          (shift?.splitFirstPart ?? false) ||
-          carried.any(
-            (part) =>
-                part.shift.splitRest ||
-                part.rest.duration >= EuLimits.dailyRestSplitFirst,
-          ),
+      splitFirstPart: (shift?.splitFirstPart ?? false) || splitBefore(carried),
       breakState: breakState,
       driving: (shift?.driving ?? Duration.zero) + _drivingOf(carried),
       extensionsUsed: _extensionsUsed(log, shift, start),
@@ -197,15 +191,17 @@ int _extensionsUsed(ComplianceLog log, Shift? current, DateTime? dayStart) {
 }
 
 /// Сокращённые суточные отдыхи с [since] (конец последнего недельного;
-/// null — с начала журнала): после смен из записей и ручных.
+/// null — с начала журнала): после смен из записей и ручных. Отдых
+/// оценивается в окне от начала рабочего дня — с ручными сменами перед
+/// сменой ([ManualDays]), как в журнале.
 int _reducedRestsUsed(ComplianceLog log, CrewMode crew, DateTime? since) {
   bool counts(DateTime t) => since == null || !t.isBefore(since);
   final recorded = log.timeline.shifts.where(
-    (s) => _recordedRestReduced(log.timeline, s, crew, counts),
+    (s) => _recordedRestReduced(log, s, crew, counts),
   );
   final manual = [
     for (final (i, m) in log.manual.indexed)
-      if (_manualRestReduced(m, log.restOfManual[i], crew, counts)) m,
+      if (_manualRestReduced(log, m, log.restOfManual[i], crew, counts)) m,
   ];
   return recorded.length + manual.length;
 }
@@ -213,21 +209,31 @@ int _reducedRestsUsed(ComplianceLog log, CrewMode crew, DateTime? since) {
 /// Законченный суточный отдых после смены [s] из записей сокращён и
 /// начался, когда [counts].
 bool _recordedRestReduced(
-  Timeline timeline,
+  ComplianceLog log,
   Shift s,
   CrewMode crew,
   bool Function(DateTime t) counts,
 ) {
   final r = s.restAfter;
   if (r == null || r.open || !counts(r.start) || r.isWeekly) return false;
-  final inWindow = shiftRestInWindow(timeline.blocks, s, crew);
-  return dailyRestStatus(inWindow, split: s.splitFirstPart) ==
+  final carried = log.days.before(s.start);
+  final inWindow = shiftRestInWindow(
+    log.timeline.blocks,
+    s,
+    crew,
+    from: dayStartOf(carried, s.start),
+  );
+  return dailyRestStatus(
+        inWindow,
+        split: s.splitFirstPart || splitBefore(carried),
+      ) ==
       RestStatus.reduced;
 }
 
 /// Законченный суточный отдых [r] после ручной смены [m] сокращён, а смена
 /// кончилась, когда [counts].
 bool _manualRestReduced(
+  ComplianceLog log,
   ManualShift m,
   ManualRest? r,
   CrewMode crew,
@@ -241,12 +247,17 @@ bool _manualRestReduced(
       !counts(end)) {
     return false;
   }
+  final carried = log.days.before(m.start);
   final inWindow = restInWindow(
-    durationBetween(m.start, end),
+    durationBetween(dayStartOf(carried, m.start), end),
     r.duration,
     crew,
   );
-  return dailyRestStatus(inWindow, split: m.splitRest) == RestStatus.reduced;
+  return dailyRestStatus(
+        inWindow,
+        split: m.splitRest || splitBefore(carried),
+      ) ==
+      RestStatus.reduced;
 }
 
 int _nonNegative(int n) => n < 0 ? 0 : n;

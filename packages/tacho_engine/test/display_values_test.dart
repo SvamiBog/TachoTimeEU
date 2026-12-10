@@ -25,6 +25,7 @@ JournalWeek weekWith(String driving, String fortnight) => JournalWeek(
   driving: dur(driving),
   fortnightDriving: dur(fortnight),
   shifts: const [],
+  days: const [],
   weeklyRests: const [],
 );
 

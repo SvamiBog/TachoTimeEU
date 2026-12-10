@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: jazda dzienna {time} — ponad 10 h",
   "reportViolationSpan": "{date}: dzień pracy {time} — ponad {limit} h",
   "reportViolationRest": "{date}: odpoczynek po zmianie {time} — niewystarczający",
+  "reportViolationDayDrive": "{date}: jazda dzienna {time} przez {parts, plural, one{{parts} zmianę} few{{parts} zmiany} many{{parts} zmian} other{{parts} zmiany}} — ponad 10 h",
+  "reportViolationDaySpan": "{date}: dzień pracy {time} — ponad {limit} h. Odpoczynek między zmianami {rest}, a potrzeba co najmniej 9 h",
   "reportViolationWeek": "Tydzień {range}: jazda {time} — ponad 56 h",
   "reportViolationFortnight": "Tydzień {range}: w dwóch tygodniach {time} — ponad 90 h",
   "reportMarks": "Oznaczenia",

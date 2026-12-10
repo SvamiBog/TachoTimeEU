@@ -1575,6 +1575,27 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
+  String reportViolationDayDrive(String date, String time, int parts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      parts,
+      locale: localeName,
+      other: '$parts ცვლაში',
+      one: '$parts ცვლაში',
+    );
+    return '$date: დღიური მართვა $time $_temp0 — 10 სთ-ზე მეტი';
+  }
+
+  @override
+  String reportViolationDaySpan(
+    String date,
+    String time,
+    int limit,
+    String rest,
+  ) {
+    return '$date: სამუშაო დღე $time — $limit სთ-ზე მეტი. ცვლებს შორის დასვენება $rest, საჭიროა მინიმუმ 9 სთ';
+  }
+
+  @override
   String reportViolationWeek(String range, String time) {
     return 'კვირა $range: მართვა $time — 56 სთ-ზე მეტი';
   }

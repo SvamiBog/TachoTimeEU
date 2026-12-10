@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: Tageslenkzeit {time} — mehr als 10 Std.",
   "reportViolationSpan": "{date}: Arbeitstag {time} — mehr als {limit} Std.",
   "reportViolationRest": "{date}: Ruhezeit nach der Schicht {time} — unzureichend",
+  "reportViolationDayDrive": "{date}: Tageslenkzeit {time} in {parts, plural, one{{parts} Schicht} other{{parts} Schichten}} — mehr als 10 Std.",
+  "reportViolationDaySpan": "{date}: Arbeitstag {time} — mehr als {limit} Std. Ruhezeit zwischen den Schichten {rest}, nötig sind mindestens 9 Std.",
   "reportViolationWeek": "Woche {range}: Lenken {time} — mehr als 56 Std.",
   "reportViolationFortnight": "Woche {range}: in zwei Wochen {time} — mehr als 90 Std.",
   "reportMarks": "Zeichen",

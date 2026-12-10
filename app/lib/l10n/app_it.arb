@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: guida giornaliera {time} — oltre 10 h",
   "reportViolationSpan": "{date}: giornata lavorativa {time} — oltre {limit} h",
   "reportViolationRest": "{date}: riposo dopo il turno {time} — insufficiente",
+  "reportViolationDayDrive": "{date}: guida giornaliera {time} in {parts, plural, one{{parts} turno} other{{parts} turni}} — oltre 10 h",
+  "reportViolationDaySpan": "{date}: giornata lavorativa {time} — oltre {limit} h. Riposo tra i turni {rest}, servono almeno 9 h",
   "reportViolationWeek": "Settimana {range}: guida {time} — oltre 56 h",
   "reportViolationFortnight": "Settimana {range}: in due settimane {time} — oltre 90 h",
   "reportMarks": "Legenda",

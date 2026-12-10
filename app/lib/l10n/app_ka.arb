@@ -386,6 +386,8 @@
   "reportViolationDrive": "{date}: დღიური მართვა {time} — 10 სთ-ზე მეტი",
   "reportViolationSpan": "{date}: სამუშაო დღე {time} — {limit} სთ-ზე მეტი",
   "reportViolationRest": "{date}: ცვლის შემდგომი დასვენება {time} — არასაკმარისი",
+  "reportViolationDayDrive": "{date}: დღიური მართვა {time} {parts, plural, one{{parts} ცვლაში} other{{parts} ცვლაში}} — 10 სთ-ზე მეტი",
+  "reportViolationDaySpan": "{date}: სამუშაო დღე {time} — {limit} სთ-ზე მეტი. ცვლებს შორის დასვენება {rest}, საჭიროა მინიმუმ 9 სთ",
   "reportViolationWeek": "კვირა {range}: მართვა {time} — 56 სთ-ზე მეტი",
   "reportViolationFortnight": "კვირა {range}: ორ კვირაში {time} — 90 სთ-ზე მეტი",
   "reportMarks": "აღნიშვნები",
