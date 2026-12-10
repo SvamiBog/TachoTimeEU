@@ -88,7 +88,7 @@ void main() {
   });
 
   group('NTF-05: тексты', () {
-    test('лимит — заголовок, текст и статья, как на главной', () {
+    test('лимит — заголовок и текст, как на главной', () {
       final n = alertNotifications(
         [
           LimitAlert(
@@ -108,10 +108,52 @@ void main() {
       expect(n.channel, AlertChannel.limits);
       expect(n.title, 'Скоро перерыв');
       expect(n.body, 'До лимита 4:30 осталось 0:30. Нужен перерыв 45 мин.');
-      expect(n.article, 'ЕС 561/2006 · ст. 7');
     });
 
-    test('отдых набран — в своём канале, без статьи', () {
+    test('без ссылок на регламент и статьи — ни в одном виде и языке', () {
+      // Водителю в шторке нужно нарушение и что делать, а не закон
+      // (решение владельца 10.12.2026): статья — в «Нарушениях» и в PDF
+      final reference = RegExp(
+        // \b в Dart — только для латиницы: перед «ст.» — начало или пробел
+        r'\d{3}/20\d\d|(^|[\s(])(ст|Ст|Art|art|čl|Čl|alin)\.\s*\(?\d|'
+        r'\d-modda|მუხ\.\s*\d|მუხლ',
+      );
+      final upcoming = <UpcomingAlert>[
+        for (final type in InfringementType.values)
+          LimitAlert(
+            at,
+            Infringement(
+              type,
+              time: const Duration(minutes: 20),
+              limit: const Duration(hours: 9),
+              requiredBreak: const Duration(minutes: 45),
+              count: 2,
+              days: 5,
+            ),
+          ),
+        for (final milestone in RestMilestone.values)
+          RestAlert(
+            at,
+            milestone,
+            taken: const Duration(hours: 11),
+            drivingUntilBreak: EuLimits.continuousDriving,
+          ),
+      ];
+      for (final locale in AppLocalizations.supportedLocales) {
+        final notifications = alertNotifications(
+          upcoming,
+          all,
+          lookupAppLocalizations(locale),
+        );
+        expect(notifications, isNotEmpty);
+        for (final n in notifications) {
+          expect(n.title, isNot(contains(reference)), reason: '$locale');
+          expect(n.body, isNot(contains(reference)), reason: '$locale');
+        }
+      }
+    });
+
+    test('отдых набран — в своём канале', () {
       final notifications = alertNotifications(
         [
           RestAlert(
@@ -164,7 +206,6 @@ void main() {
         notifications.every((n) => n.channel == AlertChannel.rest),
         isTrue,
       );
-      expect(notifications.every((n) => n.article == null), isTrue);
     });
 
     test('каналы — на языке интерфейса', () {

@@ -336,7 +336,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Inizia il riposo settimanale al più tardi 144 h (6 giorni) dopo la fine del precedente. Art. 8, par. 6, del regolamento 561/2006.';
+      'Inizia il riposo settimanale al più tardi 144 h (6 giorni) dopo la fine del precedente.';
 
   @override
   String get cardTitle => 'Scarico della carta';
@@ -358,8 +358,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cardSheetNever => 'Nessuno scarico segnato.';
 
   @override
-  String get cardSheetRule =>
-      'La carta va scaricata almeno ogni 28 giorni. Regolamento (UE) n. 581/2010.';
+  String get cardSheetRule => 'La carta va scaricata almeno ogni 28 giorni.';
 
   @override
   String get cardMarkToday => 'Scaricata oggi';
@@ -771,7 +770,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Il riposo può essere interrotto fino a due volte, al massimo 1 h in totale (art. 9). Mentre il traghetto viaggia, la guida non si attiva da sola.';
+      'Il riposo può essere interrotto fino a due volte, al massimo 1 h in totale. Mentre il traghetto viaggia, la guida non si attiva da sola.';
 
   @override
   String get ferryOn => 'traghetto';
@@ -956,7 +955,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Il paese di inizio e fine turno lo inserisce il conducente nel tachigrafo (regolamento (UE) n. 165/2014, art. 34).';
+      'Il paese di inizio e fine turno lo inserisce il conducente nel tachigrafo.';
 
   @override
   String countryName(String code) {
@@ -1975,7 +1974,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Calcoliamo guida, pause e riposo secondo le regole UE 561/2006 e AETR e avvisiamo dei limiti in anticipo.';
+      'Calcoliamo guida, pause e riposo secondo le regole UE e AETR e avvisiamo dei limiti in anticipo.';
 
   @override
   String get onbStart => 'Inizia';
@@ -2071,7 +2070,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ti avvisiamo in anticipo della pausa e della fine della giornata. Hai sbagliato? L’orario si può correggere.';
 
   @override
-  String get guideRules => 'Regole UE 561/2006 e AETR';
+  String get guideRules => 'Regole UE e AETR';
 
   @override
   String get guideContinuous => 'Guida senza pausa';
@@ -2262,11 +2261,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Eccezione: trasporto senza pagamento né guadagno, non legato al lavoro.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Regolamento 561/2006, art. $article';
-  }
 
   @override
   String get guideVanNotes =>

@@ -648,7 +648,7 @@ void main() {
           find.widgetWithText(NavRow, formatWeekdayDay(start, 'ru')),
         );
       }
-      await scrollTo(tester, find.textContaining('8(6) Регламента'));
+      await scrollTo(tester, find.textContaining('(6 суток) после конца'));
       await scrollTo(tester, find.text('Недельный отдых'));
       await tester.tap(find.text('Недельный отдых'));
       await tester.pumpAndSettle();

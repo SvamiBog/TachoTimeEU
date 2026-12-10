@@ -335,7 +335,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'კვირეული დასვენება უნდა დაიწყოს წინას დასრულებიდან არაუგვიანეს 144 სთ-ში (6 დღე-ღამე). რეგლამენტ 561/2006-ის მე-8 მუხლის მე-6 პუნქტი.';
+      'კვირეული დასვენება უნდა დაიწყოს წინას დასრულებიდან არაუგვიანეს 144 სთ-ში (6 დღე-ღამე).';
 
   @override
   String get cardTitle => 'ბარათის წაკითხვა';
@@ -358,7 +358,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'ბარათი უნდა წაიკითხოთ სულ მცირე 28 დღეში ერთხელ. რეგულაცია (EU) 581/2010.';
+      'ბარათი უნდა წაიკითხოთ სულ მცირე 28 დღეში ერთხელ.';
 
   @override
   String get cardMarkToday => 'წაკითხულია დღეს';
@@ -768,7 +768,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'დასვენების შეწყვეტა შეიძლება ორჯერ, ჯამში არაუმეტეს 1 სთ-ით (მუხ. 9). სანამ ბორანი მოძრაობს, მართვა თავისით არ ჩაირთვება.';
+      'დასვენების შეწყვეტა შეიძლება ორჯერ, ჯამში არაუმეტეს 1 სთ-ით. სანამ ბორანი მოძრაობს, მართვა თავისით არ ჩაირთვება.';
 
   @override
   String get ferryOn => 'ბორანი';
@@ -953,7 +953,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'ცვლის დაწყებისა და დასრულების ქვეყანას მძღოლი ტაქოგრაფში შეიყვანს (რეგულაცია (EU) 165/2014, მუხ. 34).';
+      'ცვლის დაწყებისა და დასრულების ქვეყანას მძღოლი ტაქოგრაფში შეიყვანს.';
 
   @override
   String countryName(String code) {
@@ -1968,7 +1968,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'ვითვლით მართვას, შესვენებებს და დასვენებას EU 561/2006-ისა და AETR-ის წესებით და წინასწარ გაფრთხილებთ ლიმიტებზე.';
+      'ვითვლით მართვას, შესვენებებს და დასვენებას EU-სა და AETR-ის წესებით და წინასწარ გაფრთხილებთ ლიმიტებზე.';
 
   @override
   String get onbStart => 'დაწყება';
@@ -2065,7 +2065,7 @@ class AppLocalizationsKa extends AppLocalizations {
       'შესვენებასა და დღის დასასრულზე წინასწარ გაგაფრთხილებთ. შეცდით? დრო შეიძლება შესწორდეს.';
 
   @override
-  String get guideRules => 'EU 561/2006-ისა და AETR-ის წესები';
+  String get guideRules => 'EU-სა და AETR-ის წესები';
 
   @override
   String get guideContinuous => 'უწყვეტი მართვა';
@@ -2255,11 +2255,6 @@ class AppLocalizationsKa extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'გამონაკლისი: გადაზიდვა ანაზღაურებისა და შემოსავლის გარეშე, სამუშაოსთან კავშირის გარეშე.';
-
-  @override
-  String guideArticle(String article) {
-    return 'რეგულაცია 561/2006, მუხ. $article';
-  }
 
   @override
   String get guideVanNotes =>

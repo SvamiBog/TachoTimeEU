@@ -337,7 +337,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Haftalik dam olishni oldingisi tugaganidan keyin koʻpi bilan 144 soat (6 sutka) ichida boshlash kerak. 561/2006-sonli Reglamentning 8(6)-moddasi.';
+      'Haftalik dam olishni oldingisi tugaganidan keyin koʻpi bilan 144 soat (6 sutka) ichida boshlash kerak.';
 
   @override
   String get cardTitle => 'Kartani oʻqish';
@@ -359,8 +359,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get cardSheetNever => 'Oʻqish hali belgilanmagan.';
 
   @override
-  String get cardSheetRule =>
-      'Kartani kamida 28 kunda bir marta oʻqish kerak. YeI 581/2010 Reglamenti.';
+  String get cardSheetRule => 'Kartani kamida 28 kunda bir marta oʻqish kerak.';
 
   @override
   String get cardMarkToday => 'Bugun oʻqildi';
@@ -772,7 +771,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Dam olishni koʻpi bilan ikki marta, jami 1 soatdan oshirmay toʻxtatish mumkin (9-modda). Parom yurayotganda haydash oʻzi yoqilmaydi.';
+      'Dam olishni koʻpi bilan ikki marta, jami 1 soatdan oshirmay toʻxtatish mumkin. Parom yurayotganda haydash oʻzi yoqilmaydi.';
 
   @override
   String get ferryOn => 'parom';
@@ -957,7 +956,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Smena boshlanishi va yakuni mamlakatini haydovchi taxografga kiritadi (YeI 165/2014 Reglamenti, 34-modda).';
+      'Smena boshlanishi va yakuni mamlakatini haydovchi taxografga kiritadi.';
 
   @override
   String countryName(String code) {
@@ -1976,7 +1975,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Haydash, tanaffus va dam olishni YeI 561/2006 va AETR qoidalari boʻyicha hisoblaymiz va limitlar haqida oldindan ogohlantiramiz.';
+      'Haydash, tanaffus va dam olishni YeI va AETR qoidalari boʻyicha hisoblaymiz va limitlar haqida oldindan ogohlantiramiz.';
 
   @override
   String get onbStart => 'Boshlash';
@@ -2075,7 +2074,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Tanaffus va kun oxiri haqida oldindan ogohlantiramiz. Xato qildingizmi? Vaqtni tuzatish mumkin.';
 
   @override
-  String get guideRules => 'YeI 561/2006 va AETR qoidalari';
+  String get guideRules => 'YeI va AETR qoidalari';
 
   @override
   String get guideContinuous => 'Uzluksiz haydash';
@@ -2265,11 +2264,6 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Istisno: toʻlov va daromadsiz, ish bilan bogʻliq boʻlmagan tashish.';
-
-  @override
-  String guideArticle(String article) {
-    return '561/2006 Reglamenti, $article-modda';
-  }
 
   @override
   String get guideVanNotes =>

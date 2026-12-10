@@ -338,7 +338,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get workWeekRule =>
-      'Týdenní odpočinek začněte nejpozději 144 h (6 dní) po konci předchozího. Čl. 8 odst. 6 nařízení 561/2006.';
+      'Týdenní odpočinek začněte nejpozději 144 h (6 dní) po konci předchozího.';
 
   @override
   String get cardTitle => 'Stažení karty';
@@ -361,7 +361,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get cardSheetRule =>
-      'Kartu je nutné stahovat alespoň jednou za 28 dní. Nařízení (EU) č. 581/2010.';
+      'Kartu je nutné stahovat alespoň jednou za 28 dní.';
 
   @override
   String get cardMarkToday => 'Staženo dnes';
@@ -781,7 +781,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get ferryHint =>
-      'Odpočinek lze přerušit nejvýše dvakrát, celkem nejdéle na 1 h (čl. 9). Dokud trajekt pluje, řízení se samo nezapne.';
+      'Odpočinek lze přerušit nejvýše dvakrát, celkem nejdéle na 1 h. Dokud trajekt pluje, řízení se samo nezapne.';
 
   @override
   String get ferryOn => 'trajekt';
@@ -967,7 +967,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get countryFooter =>
-      'Zemi začátku a konce směny zadává řidič do tachografu (nařízení (EU) č. 165/2014, čl. 34).';
+      'Zemi začátku a konce směny zadává řidič do tachografu.';
 
   @override
   String countryName(String code) {
@@ -1990,7 +1990,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get onbWelcomeText =>
-      'Počítáme řízení, přestávky a odpočinek podle pravidel EU 561/2006 a AETR a předem upozorňujeme na limity.';
+      'Počítáme řízení, přestávky a odpočinek podle pravidel EU a AETR a předem upozorňujeme na limity.';
 
   @override
   String get onbStart => 'Začít';
@@ -2088,7 +2088,7 @@ class AppLocalizationsCs extends AppLocalizations {
       'Na přestávku a konec dne vás předem upozorníme. Spletli jste se? Čas lze opravit.';
 
   @override
-  String get guideRules => 'Pravidla EU 561/2006 a AETR';
+  String get guideRules => 'Pravidla EU a AETR';
 
   @override
   String get guideContinuous => 'Řízení bez přestávky';
@@ -2279,11 +2279,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get guideVanNonCommercialText =>
       'Výjimka: přeprava bez platby a příjmu, nesouvisí s prací.';
-
-  @override
-  String guideArticle(String article) {
-    return 'Nařízení 561/2006, čl. $article';
-  }
 
   @override
   String get guideVanNotes =>

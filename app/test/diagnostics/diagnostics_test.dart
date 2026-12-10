@@ -159,6 +159,5 @@ final ScheduledAlert _alert = (
   at: now.add(const Duration(hours: 2)),
   title: 'title',
   body: 'body',
-  article: '561/2006',
   channel: AlertChannel.limits,
 );
