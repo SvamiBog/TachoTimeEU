@@ -3073,7 +3073,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'Karta má přednost před deníkem: tu vidí kontrolor. „Přenést do deníku“ nahradí záznamy TachoGo daty z karty.';
+      'Karta má přednost před deníkem: tu vidí kontrolor. „Přenést do deníku“ nahradí záznamy TachoGo za posledních 56 dní daty z karty.';
 
   @override
   String get tachoMakerTitle => 'Váš tachograf';

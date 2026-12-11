@@ -778,7 +778,7 @@
   "tachoImportUndo": "Przywróć poprzedni stan",
   "tachoImportUndone": "Dziennik przywrócono do poprzedniego stanu.",
   "tachoImportForeign": "To karta innego kierowcy: dziennik jest powiązany z inną kartą. Porównanie można obejrzeć, przenieść — nie.",
-  "tachoReconcileImportNote": "Karta jest ważniejsza niż dziennik: to ją widzi kontroler. „Przenieś do dziennika” zastąpi wpisy TachoGo danymi karty.",
+  "tachoReconcileImportNote": "Karta jest ważniejsza niż dziennik: to ją widzi kontroler. „Przenieś do dziennika” zastąpi wpisy TachoGo danymi karty z ostatnich 56 dni.",
   "tachoMakerTitle": "Twój tachograf",
   "tachoSeStepConsent": "Gdy tachograf zapyta, czy może przekazywać dane osobowe, odpowiedz „tak”. Jeśli odpowiedziałeś „nie” — menu: Ustawienia → Zgoda kierowcy.",
   "tachoSeStepBluetooth": "W menu tachografu włącz Bluetooth: Ustawienia → Bluetooth → Włącz Bluetooth.",

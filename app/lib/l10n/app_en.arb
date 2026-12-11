@@ -778,7 +778,7 @@
   "tachoImportUndo": "Undo",
   "tachoImportUndone": "The log is back as it was.",
   "tachoImportForeign": "This is another driver’s card: the log is bound to a different card. You can view the comparison but not move it.",
-  "tachoReconcileImportNote": "The card takes precedence over the log: it is what an inspector sees. “Move into the log” replaces the TachoGo entries with the card data.",
+  "tachoReconcileImportNote": "The card takes precedence over the log: it is what an inspector sees. “Move into the log” replaces the TachoGo entries for the last 56 days with the card data.",
   "tachoMakerTitle": "Your tachograph",
   "tachoSeStepConsent": "When the tachograph asks whether it may share personal data, answer “yes”. If you answered “no”, go to Settings → Driver’s consent in its menu.",
   "tachoSeStepBluetooth": "In the tachograph menu, turn Bluetooth on: Settings → Bluetooth → Enable Bluetooth.",

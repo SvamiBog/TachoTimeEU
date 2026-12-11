@@ -778,7 +778,7 @@
   "tachoImportUndo": "Rückgängig machen",
   "tachoImportUndone": "Das Protokoll ist wieder wie vorher.",
   "tachoImportForeign": "Das ist die Karte eines anderen Fahrers: Das Protokoll gehört zu einer anderen Karte. Den Abgleich ansehen geht, übernehmen nicht.",
-  "tachoReconcileImportNote": "Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge durch die Kartendaten.",
+  "tachoReconcileImportNote": "Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge der letzten 56 Tage durch die Kartendaten.",
   "tachoMakerTitle": "Ihr Fahrtenschreiber",
   "tachoSeStepConsent": "Wenn der Fahrtenschreiber fragt, ob er persönliche Daten weitergeben darf, antworten Sie mit „Ja“. Haben Sie „Nein“ gewählt: Menü Einstellungen → Fahrereinwilligung.",
   "tachoSeStepBluetooth": "Schalten Sie im Menü des Fahrtenschreibers Bluetooth ein: Einstellungen → Bluetooth → Bluetooth aktivieren.",

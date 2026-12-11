@@ -778,7 +778,7 @@
   "tachoImportUndo": "Revino la cum era",
   "tachoImportUndone": "Jurnalul a revenit la cum era.",
   "tachoImportForeign": "Este cardul altui șofer: jurnalul e legat de alt card. Comparația se poate vedea, dar nu se poate muta.",
-  "tachoReconcileImportNote": "Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului.",
+  "tachoReconcileImportNote": "Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului din ultimele 56 de zile.",
   "tachoMakerTitle": "Tahograful dumneavoastră",
   "tachoSeStepConsent": "Când tahograful întreabă dacă poate transmite date personale, răspundeți „da”. Ați răspuns „nu” — meniu: Setări → Consimțământul șoferului.",
   "tachoSeStepBluetooth": "În meniul tahografului porniți Bluetooth: Setări → Bluetooth → Activare Bluetooth.",

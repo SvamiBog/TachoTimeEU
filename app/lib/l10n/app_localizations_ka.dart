@@ -3045,7 +3045,7 @@ class AppLocalizationsKa extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'ბარათი ჟურნალზე მთავარია: მას ინსპექტორი ხედავს. „ჟურნალში გადატანა“ TachoGo-ს ჩანაწერებს ბარათის მონაცემებით შეცვლის.';
+      'ბარათი ჟურნალზე მთავარია: მას ინსპექტორი ხედავს. „ჟურნალში გადატანა“ ბოლო 56 დღის TachoGo-ს ჩანაწერებს ბარათის მონაცემებით შეცვლის.';
 
   @override
   String get tachoMakerTitle => 'თქვენი ტაქოგრაფი';

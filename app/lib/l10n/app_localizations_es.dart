@@ -3067,7 +3067,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'La tarjeta prevalece sobre el registro: es la que ve el inspector. «Pasar al registro» sustituye las entradas de TachoGo por los datos de la tarjeta.';
+      'La tarjeta prevalece sobre el registro: es la que ve el inspector. «Pasar al registro» sustituye las entradas de TachoGo de los últimos 56 días por los datos de la tarjeta.';
 
   @override
   String get tachoMakerTitle => 'Su tacógrafo';

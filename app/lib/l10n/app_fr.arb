@@ -778,7 +778,7 @@
   "tachoImportUndo": "Rétablir comme avant",
   "tachoImportUndone": "Le journal est revenu à son état précédent.",
   "tachoImportForeign": "C’est la carte d’un autre conducteur : le journal est lié à une autre carte. La comparaison est visible, le transfert impossible.",
-  "tachoReconcileImportNote": "La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte.",
+  "tachoReconcileImportNote": "La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo des 56 derniers jours par les données de la carte.",
   "tachoMakerTitle": "Votre tachygraphe",
   "tachoSeStepConsent": "Quand le tachygraphe demande s’il peut transmettre des données personnelles, répondez « oui ». Si vous avez répondu « non » : menu Réglages → Consentement du conducteur.",
   "tachoSeStepBluetooth": "Dans le menu du tachygraphe, activez le Bluetooth : Réglages → Bluetooth → Activer le Bluetooth.",

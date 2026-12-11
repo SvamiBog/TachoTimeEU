@@ -3072,7 +3072,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului.';
+      'Cardul are prioritate față de jurnal: pe el îl vede inspectorul. „Mută în jurnal” înlocuiește înregistrările TachoGo cu datele cardului din ultimele 56 de zile.';
 
   @override
   String get tachoMakerTitle => 'Tahograful dumneavoastră';

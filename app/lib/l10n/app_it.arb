@@ -778,7 +778,7 @@
   "tachoImportUndo": "Ripristina com’era",
   "tachoImportUndone": "Il registro è tornato com’era.",
   "tachoImportForeign": "È la carta di un altro conducente: il registro è legato a un’altra carta. Il confronto si può vedere, trasferire no.",
-  "tachoReconcileImportNote": "La carta prevale sul registro: è quella che vede l’ispettore. «Trasferisci nel registro» sostituisce le voci di TachoGo con i dati della carta.",
+  "tachoReconcileImportNote": "La carta prevale sul registro: è quella che vede l’ispettore. «Trasferisci nel registro» sostituisce le voci di TachoGo degli ultimi 56 giorni con i dati della carta.",
   "tachoMakerTitle": "Il tuo tachigrafo",
   "tachoSeStepConsent": "Quando il tachigrafo chiede se può trasmettere i dati personali, rispondi «sì». Se hai risposto «no»: menu Impostazioni → Consenso del conducente.",
   "tachoSeStepBluetooth": "Nel menu del tachigrafo attiva il Bluetooth: Impostazioni → Bluetooth → Attiva Bluetooth.",

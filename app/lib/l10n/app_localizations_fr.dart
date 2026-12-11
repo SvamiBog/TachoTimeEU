@@ -3075,7 +3075,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo par les données de la carte.';
+      'La carte prime sur le journal : c’est elle que voit le contrôleur. « Transférer dans le journal » remplace les entrées TachoGo des 56 derniers jours par les données de la carte.';
 
   @override
   String get tachoMakerTitle => 'Votre tachygraphe';

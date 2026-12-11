@@ -49,7 +49,11 @@ void main() {
           find.text('Суток: 2 · совпадает: 1 · с расхождениями: 1'),
           findsOneWidget,
         );
-        expect(find.textContaining('Карта главнее журнала'), findsOneWidget);
+        // BT-37: переносим только последние 56 дней карты — так и пишем
+        expect(
+          find.textContaining('данными карты за последние 56 дней'),
+          findsOneWidget,
+        );
         expect(find.text('Перенести в журнал'), findsOneWidget);
         expect(find.text('расходится на 0:30'), findsOneWidget);
         expect(find.text('совпадает'), findsOneWidget);

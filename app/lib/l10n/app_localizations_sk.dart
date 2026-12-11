@@ -3076,7 +3076,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo údajmi z karty.';
+      'Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo za posledných 56 dní údajmi z karty.';
 
   @override
   String get tachoMakerTitle => 'Váš tachograf';

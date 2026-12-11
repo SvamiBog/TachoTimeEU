@@ -3071,7 +3071,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'Карта главнее журнала: её видит инспектор. «Перенести в журнал» заменит записи TachoGo данными карты.';
+      'Карта главнее журнала: её видит инспектор. «Перенести в журнал» заменит записи TachoGo данными карты за последние 56 дней.';
 
   @override
   String get tachoMakerTitle => 'Ваш тахограф';

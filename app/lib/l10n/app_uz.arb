@@ -778,7 +778,7 @@
   "tachoImportUndo": "Avvalgi holatga qaytarish",
   "tachoImportUndone": "Jurnal avvalgi holatiga qaytarildi.",
   "tachoImportForeign": "Bu boshqa haydovchining kartasi: jurnal boshqa kartaga bogʻlangan. Solishtirishni koʻrish mumkin, koʻchirish — yoʻq.",
-  "tachoReconcileImportNote": "Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi.",
+  "tachoReconcileImportNote": "Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» soʻnggi 56 kunlik TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi.",
   "tachoMakerTitle": "Taxografingiz",
   "tachoSeStepConsent": "Taxograf shaxsiy maʼlumotlarni uzatish mumkinmi deb soʻraganda, «ha» deb javob bering. «Yoʻq» deb javob bergan boʻlsangiz — menyu: Sozlamalar → Haydovchi roziligi.",
   "tachoSeStepBluetooth": "Taxograf menyusida Bluetooth funksiyasini yoqing: Sozlamalar → Bluetooth → Bluetoothni yoqish.",
