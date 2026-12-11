@@ -3055,7 +3055,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'La carta prevale sul registro: è quella che vede l’ispettore. «Trasferisci nel registro» sostituisce le voci di TachoGo con i dati della carta.';
+      'La carta prevale sul registro: è quella che vede l’ispettore. «Trasferisci nel registro» sostituisce le voci di TachoGo degli ultimi 56 giorni con i dati della carta.';
 
   @override
   String get tachoMakerTitle => 'Il tuo tachigrafo';

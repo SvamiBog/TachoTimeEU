@@ -1,7 +1,8 @@
 /// "Card reconciliation" screen (developer build): for each day the card and
 /// the TachoGo log as two strips coloured by activity, and how long they
 /// differ; "Move into the log" replaces the log with the card over its period
-/// after a confirmation, "Undo" brings the log back (BT-24).
+/// after a confirmation, "Undo" brings the log back (BT-24). Only the card's
+/// last 56 days are reconciled and moved in (BT-37).
 library;
 
 import 'dart:async';
@@ -24,6 +25,7 @@ import 'package:tachogo/core/widgets/mode_style.dart';
 import 'package:tachogo/core/widgets/sections.dart';
 import 'package:tachogo/data/journal/card_import_repository.dart';
 import 'package:tachogo/data/journal/journal_providers.dart';
+import 'package:tachogo/tachograph/card_merge.dart';
 import 'package:tachogo/tachograph/card_reconcile.dart';
 
 void openCardReconcile(BuildContext context, String path) =>
@@ -31,15 +33,25 @@ void openCardReconcile(BuildContext context, String path) =>
       MaterialPageRoute<void>(builder: (_) => CardReconcileScreen(path: path)),
     );
 
-/// Сверка файла карты по пути с журналом: читается файл, время считывания —
-/// из имени файла, журнал — весь.
+/// Файл карты по пути [path] и его последние [cardRecentDays] суток — то,
+/// что сверяется и переносится в журнал. Время считывания — из имени файла.
+({DriverCard card, RecentCard recent}) _readCard(String path) {
+  final card = DriverCard.parse(File(path).readAsBytesSync());
+  final recent = recentCard(
+    cardPeriods(card.days, until: cardReadAt(path)),
+    places: card.places,
+  );
+  return (card: card, recent: recent);
+}
+
+/// Сверка файла карты по пути с журналом: последние [cardRecentDays] суток
+/// карты, журнал — весь.
 final FutureProviderFamily<CardReconciliation, String> cardReconcileProvider =
     FutureProvider.autoDispose.family<CardReconciliation, String>((
       ref,
       path,
     ) async {
-      final card = DriverCard.parse(File(path).readAsBytesSync());
-      final periods = cardPeriods(card.days, until: cardReadAt(path));
+      final periods = _readCard(path).recent.periods;
       final journal = await ref.read(activityRepositoryProvider).periods();
       return reconcileCard(
         card: periods,
@@ -117,8 +129,8 @@ class CardReconcileScreen extends ConsumerWidget {
   Future<void> _import(BuildContext context, WidgetRef ref) async {
     final l = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final card = DriverCard.parse(File(path).readAsBytesSync());
-    final periods = cardPeriods(card.days, until: cardReadAt(path));
+    final (:card, :recent) = _readCard(path);
+    final periods = recent.periods;
     if (periods.isEmpty) return;
     final holder = card.holder;
     final go = await showConfirmSheet(
@@ -148,7 +160,7 @@ class CardReconcileScreen extends ConsumerWidget {
           periods,
           holder: holder,
           conditions: card.conditions,
-          places: card.places,
+          places: recent.places,
         );
     ref
       ..invalidate(cardReconcileProvider(path))

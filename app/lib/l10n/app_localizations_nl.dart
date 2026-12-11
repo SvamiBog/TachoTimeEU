@@ -3059,7 +3059,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'De kaart gaat voor het logboek: die ziet de controleur. „Naar het logboek overzetten” vervangt de TachoGo-regels door de kaartgegevens.';
+      'De kaart gaat voor het logboek: die ziet de controleur. „Naar het logboek overzetten” vervangt de TachoGo-regels van de laatste 56 dagen door de kaartgegevens.';
 
   @override
   String get tachoMakerTitle => 'Jouw tachograaf';

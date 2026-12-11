@@ -3058,7 +3058,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi.';
+      'Karta jurnaldan ustun: uni inspektor koʻradi. «Jurnalga koʻchirish» soʻnggi 56 kunlik TachoGo yozuvlarini karta maʼlumotlari bilan almashtiradi.';
 
   @override
   String get tachoMakerTitle => 'Taxografingiz';

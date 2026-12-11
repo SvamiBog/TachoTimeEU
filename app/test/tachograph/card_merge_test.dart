@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tacho_engine/card.dart';
 import 'package:tacho_engine/tacho_engine.dart';
+import 'package:tachogo/data/violations/violation_providers.dart';
 import 'package:tachogo/tachograph/card_merge.dart';
 
 DateTime t(int h, [int m = 0]) => DateTime.utc(2026, 11, 10, h, m);
@@ -84,6 +85,58 @@ void main() {
         ],
       );
       expect(m.after.single.ferry, isTrue);
+    });
+  });
+
+  group('BT-37: в сверку и журнал — последние 56 суток карты', () {
+    DateTime day(int d, [int h = 0]) => DateTime.utc(2026, 10, d, h);
+
+    test('старше 56 суток — пропускаем, запись через границу обрезана на '
+        '00:00 UTC первых суток, места — с той же границы', () {
+      // Считана 11.12 в 14:00 UTC: 56 суток — с 17.10 по 11.12
+      final read = DateTime.utc(2026, 12, 11, 14);
+      final recent = recentCard(
+        [
+          card(day(1), day(16, 20), DriverMode.rest),
+          card(day(16, 20), day(17, 3), DriverMode.driving),
+          card(day(17, 3), DateTime.utc(2026, 12, 11, 8), DriverMode.rest),
+          card(DateTime.utc(2026, 12, 11, 8), read, DriverMode.driving),
+        ],
+        places: [
+          (at: day(16, 20), kind: CardPlaceKind.begin, country: 'PL'),
+          (at: day(17), kind: CardPlaceKind.end, country: 'D'),
+          (at: day(18, 6), kind: CardPlaceKind.begin, country: 'D'),
+        ],
+      );
+      expect(recent.periods.first.start, day(17));
+      expect(recent.periods.first.mode, DriverMode.driving);
+      expect(recent.periods.last.end, read);
+      expect(recent.periods, hasLength(3));
+      expect([for (final p in recent.places) p.country], ['D', 'D']);
+    });
+
+    test('карта короче 56 суток — целиком', () {
+      final periods = [
+        card(t(6), t(8), DriverMode.rest),
+        card(t(8), t(12), DriverMode.driving),
+      ];
+      final recent = recentCard(periods);
+      expect(recent.periods, periods);
+      expect(recentCard(const []).periods, isEmpty);
+    });
+
+    test('считана в 00:00 UTC — последние сутки вчерашние', () {
+      final recent = recentCard([
+        card(day(1), DateTime.utc(2026, 12, 11), DriverMode.rest),
+      ]);
+      expect(recent.periods.single.start, day(16));
+    });
+
+    test('столько же суток и та же граница, что у периода проверки', () {
+      final read = DateTime.utc(2026, 12, 11, 14);
+      final recent = recentCard([card(day(1), read, DriverMode.rest)]);
+      expect(cardRecentDays, inspectionDays);
+      expect(recent.periods.single.start, inspectionStart(read));
     });
   });
 }

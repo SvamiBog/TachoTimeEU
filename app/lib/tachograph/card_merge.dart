@@ -2,7 +2,8 @@
 /// the card's period the card replaces the log, minute for minute. Where the
 /// card does not know the activity (card not inserted) the log's own entries
 /// stay; where the log is empty too it is rest. Entries outside the period
-/// are kept, the ones that cross its edges are cut at them.
+/// are kept, the ones that cross its edges are cut at them. Only the card's
+/// last 56 days are moved in (decision 2026-12-11, [recentCard]).
 library;
 
 import 'package:tacho_engine/card.dart';
@@ -15,6 +16,43 @@ typedef CardMerge = ({
   DateTime until,
   List<ActivityPeriod> after,
 });
+
+/// Сколько суток карты идёт в сверку и в журнал: как период проверки на
+/// дороге — сутки UTC вместе с сутками считывания (решение владельца
+/// 11.12.2026). Тахограф отдаёт карту только целиком, поэтому старшие
+/// записи отбрасываются после разбора; файл карты остаётся целым.
+const cardRecentDays = 56;
+
+/// The part of a read card that is reconciled and moved into the log: its
+/// last [cardRecentDays] days, and the places recorded in them.
+typedef RecentCard = ({List<CardPeriod> periods, List<CardPlace> places});
+
+/// Последние [days] суток UTC карты: записи [periods] с 00:00 UTC первых из
+/// этих суток (запись через границу обрезается на ней) и места [places] с
+/// той же границы. Последние сутки — те, в которых кончается последняя
+/// запись, то есть сутки считывания. Карта короче — без изменений.
+RecentCard recentCard(
+  List<CardPeriod> periods, {
+  List<CardPlace> places = const [],
+  int days = cardRecentDays,
+}) {
+  if (periods.isEmpty) return (periods: periods, places: places);
+  final last = periods.last.end.subtract(const Duration(microseconds: 1));
+  final from = DateTime.utc(last.year, last.month, last.day - days + 1);
+  return (
+    periods: [
+      for (final p in periods)
+        if (!p.start.isBefore(from))
+          p
+        else if (p.end.isAfter(from))
+          (start: from, end: p.end, mode: p.mode, crew: p.crew, slot: p.slot),
+    ],
+    places: [
+      for (final p in places)
+        if (!p.at.isBefore(from)) p,
+    ],
+  );
+}
 
 /// Журнал [journal] с картой [card] на её отрезке `from`–`until`: отрезок
 /// карты — от её первой записи до конца последней (момента считывания).

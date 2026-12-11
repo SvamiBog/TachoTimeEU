@@ -3045,7 +3045,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'The card takes precedence over the log: it is what an inspector sees. “Move into the log” replaces the TachoGo entries with the card data.';
+      'The card takes precedence over the log: it is what an inspector sees. “Move into the log” replaces the TachoGo entries for the last 56 days with the card data.';
 
   @override
   String get tachoMakerTitle => 'Your tachograph';

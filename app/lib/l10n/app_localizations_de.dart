@@ -3079,7 +3079,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge durch die Kartendaten.';
+      'Die Karte hat Vorrang vor dem Protokoll: Sie sieht der Kontrolleur. „Ins Protokoll übernehmen“ ersetzt die TachoGo-Einträge der letzten 56 Tage durch die Kartendaten.';
 
   @override
   String get tachoMakerTitle => 'Ihr Fahrtenschreiber';

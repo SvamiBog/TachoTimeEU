@@ -778,7 +778,7 @@
   "tachoImportUndo": "Vrátiť, ako bolo",
   "tachoImportUndone": "Denník je späť, ako bol.",
   "tachoImportForeign": "Je to karta iného vodiča: denník patrí k inej karte. Porovnanie si pozrieť možno, preniesť nie.",
-  "tachoReconcileImportNote": "Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo údajmi z karty.",
+  "tachoReconcileImportNote": "Karta má prednosť pred denníkom: tú vidí kontrolór. „Preniesť do denníka“ nahradí záznamy TachoGo za posledných 56 dní údajmi z karty.",
   "tachoMakerTitle": "Váš tachograf",
   "tachoSeStepConsent": "Keď sa tachograf opýta, či môže odovzdávať osobné údaje, odpovedzte „áno“. Ak ste odpovedali „nie“: menu Nastavenia → Súhlas vodiča.",
   "tachoSeStepBluetooth": "V menu tachografu zapnite Bluetooth: Nastavenia → Bluetooth → Zapnúť Bluetooth.",

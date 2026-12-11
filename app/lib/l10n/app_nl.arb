@@ -778,7 +778,7 @@
   "tachoImportUndo": "Terugzetten",
   "tachoImportUndone": "Het logboek is teruggezet.",
   "tachoImportForeign": "Dit is de kaart van een andere bestuurder: het logboek hoort bij een andere kaart. De vergelijking kun je bekijken, overzetten niet.",
-  "tachoReconcileImportNote": "De kaart gaat voor het logboek: die ziet de controleur. „Naar het logboek overzetten” vervangt de TachoGo-regels door de kaartgegevens.",
+  "tachoReconcileImportNote": "De kaart gaat voor het logboek: die ziet de controleur. „Naar het logboek overzetten” vervangt de TachoGo-regels van de laatste 56 dagen door de kaartgegevens.",
   "tachoMakerTitle": "Jouw tachograaf",
   "tachoSeStepConsent": "Als de tachograaf vraagt of hij persoonlijke gegevens mag delen, antwoord dan ‘ja’. Heb je ‘nee’ gekozen: menu Instellingen → Toestemming bestuurder.",
   "tachoSeStepBluetooth": "Zet in het menu van de tachograaf Bluetooth aan: Instellingen → Bluetooth → Bluetooth inschakelen.",

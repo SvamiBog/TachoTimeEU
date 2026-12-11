@@ -3082,7 +3082,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tachoReconcileImportNote =>
-      'Karta jest ważniejsza niż dziennik: to ją widzi kontroler. „Przenieś do dziennika” zastąpi wpisy TachoGo danymi karty.';
+      'Karta jest ważniejsza niż dziennik: to ją widzi kontroler. „Przenieś do dziennika” zastąpi wpisy TachoGo danymi karty z ostatnich 56 dni.';
 
   @override
   String get tachoMakerTitle => 'Twój tachograf';
