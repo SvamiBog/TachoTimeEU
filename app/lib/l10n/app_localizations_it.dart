@@ -1145,6 +1145,34 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'Ora per ora';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Grafico del turno ora per ora, dalle $start alle $end';
+  }
+
+  @override
+  String get dayHoursFromCard => 'Dalla carta del conducente';
+
+  @override
+  String get dayProblemsTitle => 'Infrazioni nel turno';
+
+  @override
+  String get dayProblemsNone => 'Nessuna infrazione';
+
+  @override
+  String get dayProblemsError => 'Impossibile calcolare le infrazioni.';
+
+  @override
+  String dayProblemSince(String time) {
+    return 'dalle $time';
+  }
+
+  @override
+  String get dayRecords => 'Tutte le registrazioni';
+
+  @override
   String get save => 'Salva';
 
   @override

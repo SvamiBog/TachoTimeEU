@@ -1146,6 +1146,34 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'Soatlar boʻyicha';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Smena diagrammasi soatlar boʻyicha, $start dan $end gacha';
+  }
+
+  @override
+  String get dayHoursFromCard => 'Haydovchi kartasidan';
+
+  @override
+  String get dayProblemsTitle => 'Smenadagi qoidabuzarliklar';
+
+  @override
+  String get dayProblemsNone => 'Qoidabuzarlik yoʻq';
+
+  @override
+  String get dayProblemsError => 'Qoidabuzarliklarni hisoblab boʻlmadi.';
+
+  @override
+  String dayProblemSince(String time) {
+    return '$time dan';
+  }
+
+  @override
+  String get dayRecords => 'Barcha yozuvlar';
+
+  @override
   String get save => 'Saqlash';
 
   @override

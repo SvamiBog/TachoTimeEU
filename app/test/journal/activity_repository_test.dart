@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -213,6 +214,46 @@ void main() {
     ]);
     expect(periods.every((p) => p.start.isUtc), isTrue);
     expect(periods.where((p) => p.isOpen), hasLength(1));
+  });
+
+  group('JRN-18: записи с карты водителя на отрезке смены', () {
+    Future<void> add(DateTime start, DateTime? end, EntrySource source) => db
+        .into(db.activityPeriods)
+        .insert(
+          ActivityPeriodsCompanion.insert(
+            mode: DriverMode.driving,
+            startUtc: start,
+            endUtc: Value(end),
+            utcOffsetMinutes: 60,
+            source: source,
+            createdAt: start,
+            updatedAt: start,
+          ),
+        );
+    DateTime at(int hour) => DateTime.utc(2026, 11, 10, hour);
+
+    test('есть запись с карты на отрезке — да; рядом или из приложения — '
+        'нет', () async {
+      await add(at(8), at(12), EntrySource.card);
+      await add(at(14), at(16), EntrySource.live);
+
+      expect(await repo.hasCardEntries(at(6), at(9)), isTrue);
+      expect(await repo.hasCardEntries(at(11), at(13)), isTrue);
+      // Граница — не пересечение
+      expect(await repo.hasCardEntries(at(12), at(14)), isFalse);
+      expect(await repo.hasCardEntries(at(4), at(8)), isFalse);
+      expect(await repo.hasCardEntries(at(14), at(16)), isFalse);
+    });
+
+    test('идущая смена — до сейчас; открытая запись с карты', () async {
+      await add(at(8), at(12), EntrySource.card);
+      expect(await repo.hasCardEntries(at(10), null), isTrue);
+      expect(await repo.hasCardEntries(at(13), null), isFalse);
+
+      await add(at(13), null, EntrySource.card);
+      expect(await repo.hasCardEntries(at(20), null), isTrue);
+      expect(await repo.hasCardEntries(at(12), at(13)), isFalse);
+    });
   });
 
   group('расчёт по журналу из БД', () {

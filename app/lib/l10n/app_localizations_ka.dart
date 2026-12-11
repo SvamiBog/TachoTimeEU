@@ -1143,6 +1143,34 @@ class AppLocalizationsKa extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'საათების მიხედვით';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'ცვლის დიაგრამა საათების მიხედვით, $start-დან $end-მდე';
+  }
+
+  @override
+  String get dayHoursFromCard => 'მძღოლის ბარათიდან';
+
+  @override
+  String get dayProblemsTitle => 'დარღვევები ცვლაში';
+
+  @override
+  String get dayProblemsNone => 'დარღვევები არ არის';
+
+  @override
+  String get dayProblemsError => 'დარღვევების დათვლა ვერ მოხერხდა.';
+
+  @override
+  String dayProblemSince(String time) {
+    return '$time-დან';
+  }
+
+  @override
+  String get dayRecords => 'ყველა ჩანაწერი';
+
+  @override
   String get save => 'შენახვა';
 
   @override

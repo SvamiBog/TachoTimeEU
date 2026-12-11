@@ -1144,6 +1144,35 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'Per uur';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Grafiek van de dienst per uur, van $start tot $end';
+  }
+
+  @override
+  String get dayHoursFromCard => 'Van de bestuurderskaart';
+
+  @override
+  String get dayProblemsTitle => 'Overtredingen in de dienst';
+
+  @override
+  String get dayProblemsNone => 'Geen overtredingen';
+
+  @override
+  String get dayProblemsError =>
+      'De overtredingen konden niet worden berekend.';
+
+  @override
+  String dayProblemSince(String time) {
+    return 'vanaf $time';
+  }
+
+  @override
+  String get dayRecords => 'Alle registraties';
+
+  @override
   String get save => 'Opslaan';
 
   @override

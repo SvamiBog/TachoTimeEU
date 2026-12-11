@@ -1156,6 +1156,34 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'По годинах';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Діаграма зміни по годинах, з $start до $end';
+  }
+
+  @override
+  String get dayHoursFromCard => 'За карткою водія';
+
+  @override
+  String get dayProblemsTitle => 'Порушення у зміні';
+
+  @override
+  String get dayProblemsNone => 'Порушень немає';
+
+  @override
+  String get dayProblemsError => 'Не вдалося порахувати порушення.';
+
+  @override
+  String dayProblemSince(String time) {
+    return 'з $time';
+  }
+
+  @override
+  String get dayRecords => 'Усі записи';
+
+  @override
   String get save => 'Зберегти';
 
   @override

@@ -1,6 +1,7 @@
 /// Live recording of the activity log: switching activity and the ferry mark.
 library;
 
+import 'package:drift/drift.dart';
 import 'package:tacho_engine/tacho_engine.dart';
 import 'package:tachogo/data/db/app_database.dart';
 import 'package:tachogo/data/db/tables.dart';
@@ -27,6 +28,24 @@ class ActivityRepository {
   Stream<List<ActivityPeriod>> watchPeriods() => enginePeriods(_db).watch();
 
   Future<List<ActivityPeriod>> periods() => enginePeriods(_db).get();
+
+  /// Есть ли на отрезке [from]–[until] записи, перенесённые с карты
+  /// водителя (null — до сейчас): детали смены помечают «По карте
+  /// водителя».
+  Future<bool> hasCardEntries(DateTime from, DateTime? until) async {
+    final t = _db.activityPeriods;
+    final query = _db.selectOnly(t)
+      ..addColumns([t.id])
+      ..where(
+        t.source.equalsValue(EntrySource.card) &
+            (t.endUtc.isNull() | t.endUtc.isBiggerThanValue(from.toUtc())) &
+            (until == null
+                ? const Constant(true)
+                : t.startUtc.isSmallerThanValue(until.toUtc())),
+      )
+      ..limit(1);
+    return (await query.get()).isNotEmpty;
+  }
 
   /// Переключает режим. Повторное нажатие на активный режим ничего не
   /// меняет. [ferry] — водитель на пароме / поезде (ст. 9); без него новая

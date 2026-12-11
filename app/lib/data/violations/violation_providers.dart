@@ -6,6 +6,7 @@ import 'dart:isolate';
 
 import 'package:flutter/foundation.dart' show immutable;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show FutureProviderFamily;
 import 'package:tacho_engine/tacho_engine.dart';
 import 'package:tachogo/data/db/database_provider.dart';
 import 'package:tachogo/data/journal/journal_providers.dart';
@@ -179,6 +180,44 @@ final Provider<AsyncValue<ViolationList>> violationListProvider =
           ].reversed.toList(),
         ),
       );
+    });
+
+/// A shift for [shiftViolationsProvider]: its start, its end (null — it is
+/// going on) and the end of the rest after it (null — not over yet).
+typedef ShiftSpan = ({DateTime start, DateTime? end, DateTime? restEnd});
+
+/// Нарушения, начатые в смене, — для «По часам» в деталях смены: тот же
+/// расчёт движка, что у «Нарушений» ([violationLog]), но для любой даты, не
+/// только за 56 дней. Журнал берётся до конца отдыха после смены: тогда
+/// нарушение дня кончается с началом отдыха, как в общем списке. Пока
+/// смена или отдых после неё идут — пересчёт раз в минуту.
+final FutureProviderFamily<List<LoggedViolation>, ShiftSpan>
+shiftViolationsProvider = FutureProvider.autoDispose
+    .family<List<LoggedViolation>, ShiftSpan>((ref, span) async {
+      if (span.restEnd == null) ref.watch(clockProvider.select(_minuteOf));
+      final clock = ref.read(clockProvider);
+      final restEnd = span.restEnd;
+      final now = restEnd != null && restEnd.isBefore(clock) ? restEnd : clock;
+      final settings = await ref.watch(complianceSettingsProvider.future);
+      final periods = await ref.watch(activityPeriodsProvider.future);
+      final manual = await ref.watch(manualShiftsProvider.future);
+      final meta = await ref.watch(shiftMetaProvider.future);
+      // Минутой раньше начала: нарушение с первой минуты смены — её
+      final from = span.start.subtract(const Duration(minutes: 1));
+      if (!from.isBefore(now)) return const [];
+      final end = span.end ?? now;
+      final violations = await ref.watch(violationLogComputerProvider)((
+        periods: periods,
+        manualShifts: [for (final r in manual) r.shift],
+        settings: settings,
+        routes: shiftRoutesOf(meta, manual),
+        from: from,
+        now: now,
+      ));
+      return [
+        for (final v in violations)
+          if (!v.at.isBefore(span.start) && !v.at.isAfter(end)) v,
+      ];
     });
 
 DateTime _minuteOf(DateTime t) =>

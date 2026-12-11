@@ -1139,6 +1139,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'Hour by hour';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Shift chart hour by hour, from $start to $end';
+  }
+
+  @override
+  String get dayHoursFromCard => 'From the driver card';
+
+  @override
+  String get dayProblemsTitle => 'Infringements in the shift';
+
+  @override
+  String get dayProblemsNone => 'No infringements';
+
+  @override
+  String get dayProblemsError => 'Could not work out the infringements.';
+
+  @override
+  String dayProblemSince(String time) {
+    return 'from $time';
+  }
+
+  @override
+  String get dayRecords => 'All records';
+
+  @override
   String get save => 'Save';
 
   @override

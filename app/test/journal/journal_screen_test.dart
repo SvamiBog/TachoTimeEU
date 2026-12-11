@@ -1,4 +1,5 @@
-// Журнал (экран 2) и детали дня. План тестов: UI-09 в docs/testing.md.
+// Журнал (экран 2) и детали дня. План тестов: UI-09, JRN-18 в
+// docs/testing.md.
 // Данные — журнал с макета «Журнал» (designJournal): суммы недель и
 // подсветка совпадают с макетом.
 
@@ -7,7 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tacho_engine/tacho_engine.dart';
 import 'package:tachogo/core/l10n/format.dart';
 import 'package:tachogo/core/widgets/status_chip.dart';
+import 'package:tachogo/data/journal/journal_providers.dart';
 import 'package:tachogo/data/journal/shift_meta.dart';
+import 'package:tachogo/features/journal/day_hours_section.dart';
 import 'package:tachogo/features/journal/journal_parts.dart';
 import 'package:tachogo/features/journal/journal_screen.dart';
 import 'package:tachogo/features/journal/shift_day_screen.dart';
@@ -244,26 +247,109 @@ void main() {
   });
 
   group('детали дня', () {
-    testWidgets('касание смены — только суммы, без записей по времени', (
-      tester,
-    ) async {
+    testWidgets('JRN-18: касание смены — по часам, нарушения, суммы; записи '
+        'свёрнуты', (tester) async {
+      final handle = tester.ensureSemantics();
       await _pumpJournal(tester);
       await tester.tap(find.text(_span(_u(22, 6, 30), _u(22, 19, 10))));
       await tester.pumpAndSettle();
       expect(find.byType(ShiftDayScreen), findsOneWidget);
       expect(find.text(formatWeekdayFull(_u(22, 6, 30), 'ru')), findsOneWidget);
+      expect(find.text('ПО ЧАСАМ'), findsOneWidget);
+      expect(find.byType(DayHoursChart), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          'Диаграмма смены по часам, с ${formatClock(_u(22, 6, 30))} '
+          'до ${formatClock(_u(22, 19, 10))}',
+        ),
+        findsOneWidget,
+      );
+      // Смена записана кнопками режимов, а не перенесена с карты
+      expect(find.text('По карте водителя'), findsNothing);
+      expect(find.text('НАРУШЕНИЯ В СМЕНЕ'), findsOneWidget);
+      expect(find.text('Нарушений нет'), findsOneWidget);
       expect(find.text('ИТОГИ'), findsOneWidget);
       expect(find.text('Другая работа'), findsOneWidget);
       expect(find.text('Отдых после смены'), findsOneWidget);
-      // Записей режимов «с–по» нет: водителю нужны только суммы
-      expect(find.text('РЕЖИМЫ'), findsNothing);
-      expect(
-        find.text(
-          '${formatClock(_u(22, 6, 30))}–${formatClock(_u(22, 6, 45))}',
-        ),
-        findsNothing,
-      );
       expect(find.text('Изменить смену'), findsOneWidget);
+
+      // Записи «с — по» — только когда водитель раскрыл список
+      final firstRecord =
+          '${formatClock(_u(22, 6, 30))} → ${formatClock(_u(22, 6, 45))}';
+      expect(find.text('Все записи'), findsOneWidget);
+      expect(find.text(firstRecord), findsNothing);
+      await tester.ensureVisible(find.text('Все записи'));
+      await tester.tap(find.text('Все записи'));
+      await tester.pumpAndSettle();
+      expect(find.text(firstRecord), findsOneWidget);
+      await tester.tap(find.text('Все записи'));
+      await tester.pumpAndSettle();
+      expect(find.text(firstRecord), findsNothing);
+      handle.dispose();
+    });
+
+    testWidgets('JRN-18: нарушение в смене — номер, что, когда и на сколько', (
+      tester,
+    ) async {
+      // Вождение 5:00 без перерыва с 05:00: непрерывное превышено с 09:31
+      final start = _u(22, 5, 0);
+      final periods = consecutive(start, [
+        (DriverMode.driving, const Duration(hours: 5)),
+        (DriverMode.rest, const Duration(minutes: 45)),
+        (DriverMode.driving, const Duration(hours: 1)),
+        (DriverMode.otherWork, const Duration(minutes: 30)),
+        (DriverMode.rest, const Duration(hours: 11)),
+      ]);
+      await pumpScreen(
+        tester,
+        ShiftDayScreen(shiftKey: (manualId: null, start: start)),
+        viewport: const Size(412, 2400),
+        overrides: journalOverrides(periods: periods, now: _u(23, 6, 0)),
+      );
+      expect(find.byType(DayHoursChart), findsOneWidget);
+      expect(find.text('Превышено непрерывное вождение'), findsOneWidget);
+      expect(find.text('Превышение 0:30'), findsOneWidget);
+      expect(
+        find.textContaining('${formatClock(_u(22, 9, 31))} → '),
+        findsOneWidget,
+      );
+      expect(find.text('Нарушений нет'), findsNothing);
+      // Смена кончилась — нарушение не «сейчас»
+      expect(find.text('сейчас'), findsNothing);
+    });
+
+    testWidgets('JRN-18: идущая смена — неустранённое нарушение «сейчас»', (
+      tester,
+    ) async {
+      final start = _u(23, 6, 0);
+      final periods = consecutive(start, [
+        (DriverMode.otherWork, const Duration(minutes: 15)),
+        (DriverMode.driving, const Duration(hours: 5)),
+      ], open: true);
+      await pumpScreen(
+        tester,
+        ShiftDayScreen(shiftKey: (manualId: null, start: start)),
+        viewport: const Size(412, 2400),
+        overrides: journalOverrides(periods: periods, now: _u(23, 11, 15)),
+      );
+      expect(find.text('Превышено непрерывное вождение'), findsOneWidget);
+      expect(find.text(formatClock(_u(23, 10, 46))), findsOneWidget);
+      expect(find.text('сейчас'), findsOneWidget);
+    });
+
+    testWidgets('JRN-18: смена с карты водителя — пометка под диаграммой', (
+      tester,
+    ) async {
+      final j = designJournal();
+      await pumpScreen(
+        tester,
+        ShiftDayScreen(shiftKey: (manualId: null, start: _u(22, 6, 30))),
+        overrides: [
+          ...journalOverrides(periods: j.periods, now: j.now),
+          shiftFromCardProvider.overrideWith((ref, _) async => true),
+        ],
+      );
+      expect(find.text('По карте водителя'), findsOneWidget);
     });
 
     testWidgets('ручная смена — итоги, отдых и заметка', (tester) async {
@@ -295,6 +381,9 @@ void main() {
       );
       expect(find.text('до установки'), findsOneWidget);
       expect(find.textContaining('Недельный'), findsOneWidget);
+      // JRN-18: у смены итогами часов нет — и диаграммы нет
+      expect(find.byType(DayHoursChart), findsNothing);
+      expect(find.text('ПО ЧАСАМ'), findsNothing);
     });
 
     testWidgets('смены больше нет — сообщение', (tester) async {

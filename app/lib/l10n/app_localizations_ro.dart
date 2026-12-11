@@ -1153,6 +1153,34 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'Pe ore';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Diagrama turei pe ore, de la $start până la $end';
+  }
+
+  @override
+  String get dayHoursFromCard => 'De pe cardul conducătorului auto';
+
+  @override
+  String get dayProblemsTitle => 'Încălcări în tură';
+
+  @override
+  String get dayProblemsNone => 'Nicio încălcare';
+
+  @override
+  String get dayProblemsError => 'Încălcările nu s-au putut calcula.';
+
+  @override
+  String dayProblemSince(String time) {
+    return 'de la $time';
+  }
+
+  @override
+  String get dayRecords => 'Toate înregistrările';
+
+  @override
   String get save => 'Salvează';
 
   @override
