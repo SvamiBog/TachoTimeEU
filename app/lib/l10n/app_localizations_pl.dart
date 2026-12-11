@@ -1159,6 +1159,34 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'Godzina po godzinie';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Wykres zmiany godzina po godzinie, od $start do $end';
+  }
+
+  @override
+  String get dayHoursFromCard => 'Z karty kierowcy';
+
+  @override
+  String get dayProblemsTitle => 'Naruszenia na zmianie';
+
+  @override
+  String get dayProblemsNone => 'Brak naruszeń';
+
+  @override
+  String get dayProblemsError => 'Nie udało się obliczyć naruszeń.';
+
+  @override
+  String dayProblemSince(String time) {
+    return 'od $time';
+  }
+
+  @override
+  String get dayRecords => 'Wszystkie wpisy';
+
+  @override
   String get save => 'Zapisz';
 
   @override

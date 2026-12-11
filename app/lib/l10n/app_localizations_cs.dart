@@ -1157,6 +1157,34 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'Po hodinách';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Graf směny po hodinách, od $start do $end';
+  }
+
+  @override
+  String get dayHoursFromCard => 'Z karty řidiče';
+
+  @override
+  String get dayProblemsTitle => 'Porušení ve směně';
+
+  @override
+  String get dayProblemsNone => 'Žádná porušení';
+
+  @override
+  String get dayProblemsError => 'Porušení se nepodařilo spočítat.';
+
+  @override
+  String dayProblemSince(String time) {
+    return 'od $time';
+  }
+
+  @override
+  String get dayRecords => 'Všechny záznamy';
+
+  @override
   String get save => 'Uložit';
 
   @override

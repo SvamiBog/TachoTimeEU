@@ -15,6 +15,7 @@ import 'package:tachogo/core/widgets/sections.dart';
 import 'package:tachogo/core/widgets/status_chip.dart';
 import 'package:tachogo/core/widgets/value_row_layout.dart';
 import 'package:tachogo/data/journal/journal_providers.dart';
+import 'package:tachogo/features/journal/day_hours_section.dart';
 import 'package:tachogo/features/journal/journal_parts.dart';
 import 'package:tachogo/features/journal/shift_edit_screen.dart';
 
@@ -22,9 +23,11 @@ Future<void> openShiftDay(BuildContext context, ShiftKey key) => Navigator.of(
   context,
 ).push(MaterialPageRoute<void>(builder: (_) => ShiftDayScreen(shiftKey: key)));
 
-/// Day details: a journal shift — only totals and the rest after it. When what
-/// happened is something drivers do not need (drivers' feedback, 28.09.2026).
-/// Viewing is free, "Edit shift" is Premium.
+/// Day details: a journal shift — its totals and the rest after it, and for a
+/// shift from records (the driver card moved in or the activity buttons)
+/// "Hour by hour": the chart of the activities, the infringements of the
+/// shift and its records (owner's request 11.12.2026; a shift entered as
+/// totals has no hours). Viewing is free, "Edit shift" is Premium.
 class ShiftDayScreen extends ConsumerWidget {
   const new({required this.shiftKey, super.key});
 
@@ -65,6 +68,8 @@ class ShiftDayScreen extends ConsumerWidget {
       ),
       children: [
         _Summary(shift: shift, route: routeOf(meta)),
+        if (shift.recorded case final recorded?)
+          DayHoursSection(shift: shift, recorded: recorded, now: journal.now),
         SectionTitle(l.daySummary),
         _Totals(shift),
         if (note != null) ...[

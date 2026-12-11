@@ -7,7 +7,8 @@ import 'dart:ui' show AppLifecycleState;
 
 import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show ProviderBase;
+import 'package:flutter_riverpod/misc.dart'
+    show FutureProviderFamily, ProviderBase;
 import 'package:tacho_engine/tacho_engine.dart';
 import 'package:tachogo/data/backup/journal_backup.dart';
 import 'package:tachogo/data/db/database_provider.dart';
@@ -82,6 +83,19 @@ final shiftMetaProvider = StreamProvider<Map<DateTime, ShiftMeta>>(
 final activityPeriodsProvider = StreamProvider<List<ActivityPeriod>>(
   (ref) => ref.watch(activityRepositoryProvider).watchPeriods(),
 );
+
+/// A shift as a stretch of time: its start and its end (null — going on).
+typedef ShiftRange = ({DateTime start, DateTime? end});
+
+/// Смена с её начала до конца (null — идёт) перенесена с карты водителя.
+/// Пересчитывается, когда меняется журнал.
+final FutureProviderFamily<bool, ShiftRange> shiftFromCardProvider =
+    FutureProvider.autoDispose.family<bool, ShiftRange>((ref, span) async {
+      await ref.watch(activityPeriodsProvider.future);
+      return await ref
+          .watch(activityRepositoryProvider)
+          .hasCardEntries(span.start, span.end);
+    });
 
 final lastCardDownloadProvider = StreamProvider<DateTime?>(
   (ref) => ref.watch(cardDownloadRepositoryProvider).watchLast(),

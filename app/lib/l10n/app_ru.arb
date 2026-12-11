@@ -1181,6 +1181,51 @@
       }
     }
   },
+  "dayHoursTitle": "По часам",
+  "@dayHoursTitle": {
+    "description": "Раздел деталей смены: диаграмма, как водитель работал по часам"
+  },
+  "dayHoursSpoken": "Диаграмма смены по часам, с {start} до {end}",
+  "@dayHoursSpoken": {
+    "description": "Подпись диаграммы для диктора: начало и конец смены, «06:49», «19:10»",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dayHoursFromCard": "По карте водителя",
+  "@dayHoursFromCard": {
+    "description": "Подпись под диаграммой: записи смены перенесены с карты водителя, считанной через тахограф"
+  },
+  "dayProblemsTitle": "Нарушения в смене",
+  "@dayProblemsTitle": {
+    "description": "Заголовок списка нарушений, начатых в смене, под диаграммой по часам"
+  },
+  "dayProblemsNone": "Нарушений нет",
+  "@dayProblemsNone": {
+    "description": "В смене нарушений нет"
+  },
+  "dayProblemsError": "Не удалось посчитать нарушения.",
+  "@dayProblemsError": {
+    "description": "Расчёт нарушений смены не удался"
+  },
+  "dayProblemSince": "с {time}",
+  "@dayProblemSince": {
+    "description": "Начало нарушения, которое тянется после смены: «с 15:20»",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayRecords": "Все записи",
+  "@dayRecords": {
+    "description": "Свёрнутый список всех записей режимов смены со временем начала и конца; рядом — их число"
+  },
   "save": "Сохранить",
   "cancel": "Отмена",
   "done": "Готово",

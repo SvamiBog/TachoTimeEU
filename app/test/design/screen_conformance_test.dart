@@ -183,7 +183,22 @@ _Open _openTachograph({required bool connect, FoundDevice device = dtco}) =>
 final _journals = <String, _Journal Function()>{
   'Смена · долг по компенсации погашен': _repaidCompensation,
   'Детали дня · сокращённый недельный отдых': _repaidCompensation,
+  'Детали дня · нарушения в смене': _overDriving,
 };
+
+/// Смена с 06:00: 15 мин работы, вождение 5:00 без перерыва и ещё идёт —
+/// непрерывное превышено (нарушение «сейчас»), рядом — по часам.
+final _overDrivingStart = DateTime.utc(2026, 9, 23, 6);
+
+_Journal _overDriving() => (
+  periods: consecutive(_overDrivingStart, [
+    (DriverMode.otherWork, const Duration(minutes: 15)),
+    (DriverMode.driving, const Duration(hours: 4, minutes: 40)),
+    (DriverMode.rest, const Duration(minutes: 10)),
+    (DriverMode.driving, const Duration(hours: 1)),
+  ], open: true),
+  now: DateTime.utc(2026, 9, 23, 12, 5),
+);
 
 /// Прокрутка до строки: проверки видят только то, что ленивый список
 /// построил, — на маленьком экране низ формы ещё не построен.
@@ -274,6 +289,16 @@ final _screens = <String, _Screen>{
       shiftKey: (manualId: null, start: _repaidCompensationStart),
     ),
     open: _scrollToText((l) => l.dayRestAfter),
+  ),
+  // «По часам»: список записей раскрыт, у каждой — время и длительность
+  'Детали дня · все записи': (
+    build: () => ShiftDayScreen(shiftKey: (manualId: null, start: _shiftStart)),
+    open: _tapText((l) => l.dayRecords),
+  ),
+  'Детали дня · нарушения в смене': (
+    build: () =>
+        ShiftDayScreen(shiftKey: (manualId: null, start: _overDrivingStart)),
+    open: _scrollToText((l) => l.infrContinuousExceededTitle),
   ),
   'Смена': (build: _editor, open: null),
   // Чип и длительность отдыха на узком экране с крупным шрифтом уходят

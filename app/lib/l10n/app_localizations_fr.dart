@@ -1149,6 +1149,34 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get dayHoursTitle => 'Heure par heure';
+
+  @override
+  String dayHoursSpoken(String start, String end) {
+    return 'Graphique du poste heure par heure, de $start à $end';
+  }
+
+  @override
+  String get dayHoursFromCard => 'D’après la carte conducteur';
+
+  @override
+  String get dayProblemsTitle => 'Infractions pendant le poste';
+
+  @override
+  String get dayProblemsNone => 'Aucune infraction';
+
+  @override
+  String get dayProblemsError => 'Impossible de calculer les infractions.';
+
+  @override
+  String dayProblemSince(String time) {
+    return 'depuis $time';
+  }
+
+  @override
+  String get dayRecords => 'Tous les enregistrements';
+
+  @override
   String get save => 'Enregistrer';
 
   @override

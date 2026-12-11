@@ -1695,6 +1695,54 @@ abstract class AppLocalizations {
   /// **'до {time}'**
   String dayRestUntil(String time);
 
+  /// Раздел деталей смены: диаграмма, как водитель работал по часам
+  ///
+  /// In ru, this message translates to:
+  /// **'По часам'**
+  String get dayHoursTitle;
+
+  /// Подпись диаграммы для диктора: начало и конец смены, «06:49», «19:10»
+  ///
+  /// In ru, this message translates to:
+  /// **'Диаграмма смены по часам, с {start} до {end}'**
+  String dayHoursSpoken(String start, String end);
+
+  /// Подпись под диаграммой: записи смены перенесены с карты водителя, считанной через тахограф
+  ///
+  /// In ru, this message translates to:
+  /// **'По карте водителя'**
+  String get dayHoursFromCard;
+
+  /// Заголовок списка нарушений, начатых в смене, под диаграммой по часам
+  ///
+  /// In ru, this message translates to:
+  /// **'Нарушения в смене'**
+  String get dayProblemsTitle;
+
+  /// В смене нарушений нет
+  ///
+  /// In ru, this message translates to:
+  /// **'Нарушений нет'**
+  String get dayProblemsNone;
+
+  /// Расчёт нарушений смены не удался
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось посчитать нарушения.'**
+  String get dayProblemsError;
+
+  /// Начало нарушения, которое тянется после смены: «с 15:20»
+  ///
+  /// In ru, this message translates to:
+  /// **'с {time}'**
+  String dayProblemSince(String time);
+
+  /// Свёрнутый список всех записей режимов смены со временем начала и конца; рядом — их число
+  ///
+  /// In ru, this message translates to:
+  /// **'Все записи'**
+  String get dayRecords;
+
   /// No description provided for @save.
   ///
   /// In ru, this message translates to:
