@@ -53,13 +53,17 @@ rec_stop() {
   rec_pid=
 }
 
-# Нажимает кнопку системного диалога по resource-id. Ждёт её до 20 с, затем
+# Нажимает кнопку системного диалога по resource-id. Ждёт её до ~2 мин, затем
 # даёт зрителю 2,5 с прочитать диалог. Нет кнопки — снимок для разбора.
+# uiautomator dump ждёт «тишины» на экране и может зависнуть — поэтому timeout.
 tap_id() {
-  local id=$1 xml bounds
-  for _ in $(seq 1 20); do
-    adb shell uiautomator dump /sdcard/ui.xml </dev/null >/dev/null 2>&1
-    xml=$(adb shell cat /sdcard/ui.xml </dev/null 2>/dev/null)
+  local id=$1 xml bounds attempt dump_out
+  log "ищу $id"
+  for attempt in $(seq 1 30); do
+    # Старая разметка не должна навести на кнопку прошлого диалога
+    adb shell rm -f /sdcard/ui.xml </dev/null
+    dump_out=$(timeout 15 adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>&1)
+    xml=$(timeout 10 adb shell cat /sdcard/ui.xml </dev/null 2>/dev/null)
     bounds=$(grep -o "resource-id=\"$id\"[^>]*bounds=\"[^\"]*\"" <<<"$xml" |
       grep -o 'bounds="[^"]*"' | head -n 1)
     if [ -n "$bounds" ]; then
@@ -67,9 +71,10 @@ tap_id() {
       read -r x1 y1 x2 y2 <<<"$(tr -c '0-9' ' ' <<<"$bounds")"
       sleep 2.5
       adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2)) </dev/null
-      log "нажато $id"
+      log "нажато $id (попытка $attempt)"
       return 0
     fi
+    log "попытка $attempt: ${dump_out//$'\n'/ }"
     sleep 1
   done
   log "кнопки $id нет — снимок в debug/"
@@ -94,7 +99,10 @@ adb logcat -v raw -s flutter:I | while IFS= read -r line; do
     geo\ *) adb emu geo fix "$2" "$3" 100 12 "$4" </dev/null >/dev/null ;;
     "rec start") rec_start "$3" ;;
     "rec stop") rec_stop ;;
-    caption\ *) mark "caption $2" ;;
+    caption\ *)
+      mark "caption $2"
+      log "подпись $2"
+      ;;
     "allow location") tap_id "$dialog/permission_allow_foreground_only_button" ;;
     "allow notifications") tap_id "$dialog/permission_allow_button" ;;
     "shade open") adb shell cmd statusbar expand-notifications </dev/null ;;

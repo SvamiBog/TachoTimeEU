@@ -26,8 +26,14 @@ finish() {
   echo "── помощник хоста ──"
   cat "$OUT/agent.log" || true
   if [ "$status" -ne 0 ]; then
-    echo "── logcat ──"
-    adb logcat -d -t 300 || true
+    echo "── timeline ──"
+    cat "$OUT/timeline.txt" || true
+    echo "── команды теста ──"
+    adb logcat -d -v time -s flutter:I | grep TACHOGO_HOST | tail -n 40 || true
+    echo "── экран (тексты) ──"
+    timeout 20 adb shell uiautomator dump /sdcard/final.xml || true
+    adb shell cat /sdcard/final.xml 2>/dev/null |
+      grep -o '\(text\|resource-id\)="[^"]\+"' | head -n 60 || true
     adb exec-out screencap -p >"$OUT/debug/final.png" 2>/dev/null || true
   fi
 }

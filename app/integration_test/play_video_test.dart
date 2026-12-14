@@ -144,8 +144,8 @@ void main() {
       while (!(await tester.runAsync(
         () => FlutterForegroundTask.isRunningService,
       ))!) {
-        if (started.elapsed > const Duration(seconds: 60)) {
-          fail('Сервис автоопределения не запустился за 60 с');
+        if (started.elapsed > const Duration(seconds: 150)) {
+          fail('Сервис автоопределения не запустился за 150 с');
         }
         await wait(tester, const Duration(seconds: 1));
       }

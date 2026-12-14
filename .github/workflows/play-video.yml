@@ -93,16 +93,23 @@ jobs:
       - name: Ролик с подписями
         run: tool/play_video/compose.sh
       # Черновик выпуска (виден только тем, у кого есть запись в репозиторий):
-      # ролик и кадры скачиваются по одному, без zip-архива артефакта
+      # ролик и кадры скачиваются по одному, без zip-архива артефакта. При
+      # сбое туда же — снимки экрана и журнал помощника для разбора.
       - name: Черновик выпуска play-video
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view play-video >/dev/null 2>&1 ||
             gh release create play-video --draft --title 'Видео для Google Play' \
               --notes 'Ролик для декларации foreground service: workflow «Видео для Google Play».'
-          gh release upload play-video --clobber \
-            build/play_video/tachogo-fgs-location.mp4 build/play_video/stills/*.jpg
+          shopt -s nullglob
+          files=(build/play_video/tachogo-fgs-location.mp4 build/play_video/stills/*.jpg
+            build/play_video/debug/*.png build/play_video/agent.log
+            build/play_video/timeline.txt)
+          existing=()
+          for f in "${files[@]}"; do [ -f "$f" ] && existing+=("$f"); done
+          [ ${#existing[@]} -eq 0 ] || gh release upload play-video --clobber "${existing[@]}"
       - name: Артефакт
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
