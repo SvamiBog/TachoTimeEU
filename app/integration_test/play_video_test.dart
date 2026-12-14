@@ -21,6 +21,7 @@ import 'package:tacho_engine/tacho_engine.dart';
 import 'package:tachogo/app.dart';
 import 'package:tachogo/background/tracking_providers.dart';
 import 'package:tachogo/background/tracking_service.dart';
+import 'package:tachogo/background/tracking_task.dart';
 import 'package:tachogo/core/widgets/mode_style.dart';
 import 'package:tachogo/data/db/database_provider.dart';
 import 'package:tachogo/data/journal/activity_repository.dart';
@@ -51,6 +52,17 @@ Future<void> hold(WidgetTester tester, Duration duration) async {
 /// системный диалог — кадр в это время может не прийти.
 Future<void> wait(WidgetTester tester, Duration duration) =>
     tester.runAsync(() => Future<void>.delayed(duration));
+
+/// Сколько ещё ждать, чтобы уведомление сервиса успело обновиться: задача
+/// обновляет его раз в [TrackingTaskHandler.refreshInterval] от запуска
+/// сервиса, а смену режима автоопределением само не показывает. [sinceStart]
+/// — время с запуска сервиса; запас — на задержку таймера и отрисовку.
+Duration untilNotificationRefresh(Duration sinceStart) {
+  const interval = TrackingTaskHandler.refreshInterval;
+  const margin = Duration(seconds: 6);
+  final ticks = sinceStart.inMilliseconds ~/ interval.inMilliseconds + 1;
+  return interval * ticks + margin - sinceStart;
+}
 
 /// Открывает «Настройки» и прокручивает к переключателю автоопределения.
 Future<Finder> showAutoSwitch(WidgetTester tester) async {
@@ -149,6 +161,7 @@ void main() {
         }
         await wait(tester, const Duration(seconds: 1));
       }
+      final serviceUp = Stopwatch()..start();
       hostCommand('caption service');
       await hold(tester, const Duration(seconds: 3));
       hostCommand('shade open');
@@ -173,27 +186,40 @@ void main() {
         i++;
         await wait(tester, const Duration(seconds: 1));
       }
-      hostCommand('caption detected');
-      // Едем дальше, пока уведомление на экране
-      for (var k = 0; k < 6; k++) {
-        if (k == 1) hostCommand('shade open');
-        hostCommand(
-          'geo $startLon ${(startLat + stepLat * i).toStringAsFixed(6)} '
-          '$driveKnots',
-        );
-        i++;
-        await wait(tester, const Duration(seconds: 1));
+      // Едем дальше: точка в секунду, с кадрами, если приложение на экране
+      Future<void> driveOn(Duration duration, {required bool frames}) async {
+        final watch = Stopwatch()..start();
+        while (watch.elapsed < duration) {
+          hostCommand(
+            'geo $startLon ${(startLat + stepLat * i).toStringAsFixed(6)} '
+            '$driveKnots',
+          );
+          i++;
+          if (frames) {
+            await hold(tester, const Duration(seconds: 1));
+          } else {
+            await wait(tester, const Duration(seconds: 1));
+          }
+        }
       }
-      hostCommand('shade close');
-      hostCommand('caption app');
+
+      hostCommand('caption detected');
       hostCommand('front');
+      await driveOn(const Duration(seconds: 2), frames: false);
+      await tester.tap(find.text(en.navHome));
+      // Главная с «Вождением» — пока не обновится уведомление
+      await driveOn(untilNotificationRefresh(serviceUp.elapsed), frames: true);
+      hostCommand('caption notification');
+      hostCommand('shade open');
+      await driveOn(const Duration(seconds: 6), frames: false);
+      hostCommand('shade close');
+      await driveOn(const Duration(seconds: 1), frames: true);
       final stopLat = (startLat + stepLat * i).toStringAsFixed(6);
       // Машина остановилась: точки без скорости
       for (var k = 0; k < 3; k++) {
         hostCommand('geo $startLon $stopLat 0');
-        await wait(tester, const Duration(seconds: 1));
+        await hold(tester, const Duration(seconds: 1));
       }
-      await hold(tester, const Duration(seconds: 5));
       hostCommand('rec stop');
 
       // Стоим 3 мин — без записи, в видео подпись «через 3 минуты»
@@ -205,14 +231,20 @@ void main() {
         hostCommand('geo $startLon $stopLat 0');
         await hold(tester, const Duration(seconds: 1));
       }
-      await hold(tester, const Duration(seconds: 2));
+      // Уведомление показывает «Другую работу» — запись с этого момента
+      final settled = Stopwatch()..start();
+      final refreshed = untilNotificationRefresh(serviceUp.elapsed);
+      while (settled.elapsed < refreshed) {
+        hostCommand('geo $startLon $stopLat 0');
+        await hold(tester, const Duration(seconds: 1));
+      }
 
       // Часть 2: «Другая работа», выключение
       hostCommand('rec start part2');
       hostCommand('caption stopped');
       await hold(tester, const Duration(seconds: 4));
       hostCommand('shade open');
-      await wait(tester, const Duration(seconds: 4));
+      await wait(tester, const Duration(seconds: 5));
       hostCommand('shade close');
       await hold(tester, const Duration(seconds: 1));
       hostCommand('caption off');

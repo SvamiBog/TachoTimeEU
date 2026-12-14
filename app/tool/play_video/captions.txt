@@ -10,7 +10,7 @@ service|The foreground service starts|with a persistent notification.
 home|The driver leaves the app.|The service keeps running.
 driving|The vehicle starts moving.|GPS speed: 60 km/h
 detected|After 30 s of movement the activity|switches to Driving, like a tachograph.
-app|In the app the activity is now Driving.|
+notification|The persistent notification shows|Driving too. It updates every minute.
 stopped|The vehicle stopped. After 3 minutes|the activity switches to Other work.
 off|The driver turns the feature off|in Settings: the service stops.
 privacy|Only GPS speed is used, on the device.|Coordinates are not stored or sent.
