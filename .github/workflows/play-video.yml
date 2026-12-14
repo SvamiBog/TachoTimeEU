@@ -3,8 +3,9 @@
 # эмулятор Android проходит сценарий integration_test/play_video_test.dart —
 # включение автоопределения, разрешения, уведомление сервиса, поездка по
 # GPS, остановка, выключение. Итог — артефакт play-video с роликом
-# tachogo-fgs-location.mp4 (английские подписи); его владелец загружает на
-# YouTube с доступом по ссылке. Проверкой не является и выпуск не держит.
+# tachogo-fgs-location.mp4 (английские подписи) и черновик выпуска
+# play-video с тем же роликом; его владелец загружает на YouTube с доступом
+# по ссылке. Проверкой не является и выпуск не держит.
 name: Видео для Google Play
 
 on:
@@ -27,6 +28,9 @@ jobs:
     # Как в ci.yml: версия Ubuntu закреплена
     runs-on: ubuntu-24.04
     timeout-minutes: 50
+    # Черновик выпуска play-video с роликом
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: app
@@ -88,6 +92,17 @@ jobs:
           script: tool/play_video/record.sh
       - name: Ролик с подписями
         run: tool/play_video/compose.sh
+      # Черновик выпуска (виден только тем, у кого есть запись в репозиторий):
+      # ролик и кадры скачиваются по одному, без zip-архива артефакта
+      - name: Черновик выпуска play-video
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view play-video >/dev/null 2>&1 ||
+            gh release create play-video --draft --title 'Видео для Google Play' \
+              --notes 'Ролик для декларации foreground service: workflow «Видео для Google Play».'
+          gh release upload play-video --clobber \
+            build/play_video/tachogo-fgs-location.mp4 build/play_video/stills/*.jpg
       - name: Артефакт
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v6
@@ -95,6 +110,7 @@ jobs:
           name: play-video
           path: |
             app/build/play_video/*.mp4
+            app/build/play_video/stills/
             app/build/play_video/timeline.txt
             app/build/play_video/agent.log
             app/build/play_video/debug/

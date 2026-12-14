@@ -7,7 +7,8 @@
 #
 #   tool/play_video/compose.sh [каталог]   # по умолчанию build/play_video
 #
-# Итог — <каталог>/tachogo-fgs-location.mp4. Нужны ffmpeg и ffprobe.
+# Итог — <каталог>/tachogo-fgs-location.mp4 и кадр на каждую подпись в
+# <каталог>/stills/. Нужны ffmpeg и ffprobe.
 
 set -euo pipefail
 
@@ -63,6 +64,8 @@ if [ -z "$parts" ]; then
 fi
 
 : >"$work/list.txt"
+: >"$work/stills.txt"
+offset=0
 for part in $parts; do
   raw=$dir/$part.mp4
   start=$(awk -v p="$part" '$2 == "rec" && $3 == "start" && $4 == p { print $1 }' \
@@ -76,6 +79,7 @@ for part in $parts; do
       for (i = 0; i < n; i++) {
         from = t[i]; to = (i + 1 < n) ? t[i + 1] : len
         if (from < 0) from = 0
+        if (to > len) to = len
         # Подпись с прошлой части, которую сразу сменила новая, — не мелькает
         if (to < from + 0.5 || from >= len) continue
         printf "%s %.2f %.2f\n", id[i], from, to
@@ -90,11 +94,25 @@ for part in $parts; do
     -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -r 30 \
     "$work/$part.mp4"
   echo "file '$work/$part.mp4'" >>"$work/list.txt"
+  # Середина каждой подписи в итоговом ролике — кадр для проверки
+  awk -v o="$offset" '{ printf "%.2f %s\n", o + ($2 + $3) / 2, $1 }' \
+    <<<"$filters" >>"$work/stills.txt"
+  offset=$(awk -v o="$offset" -v l="$length" 'BEGIN { print o + l }')
   echo "$part: $length с, подписи: $(echo "$filters" | awk '{ print $1 }' |
     paste -sd ' ')"
 done
 
 ffmpeg -v error -y -f concat -safe 0 -i "$work/list.txt" -c copy \
   -movflags +faststart "$out"
+# Кадры: <каталог>/stills/NN-<id>.jpg — посмотреть ролик, не скачивая его
+rm -rf "$dir/stills"
+mkdir -p "$dir/stills"
+n=0
+while read -r at id; do
+  n=$((n + 1))
+  ffmpeg -nostdin -v error -y -ss "$at" -i "$out" -frames:v 1 -vf scale=540:-2 \
+    "$dir/stills/$(printf '%02d' "$n")-$id.jpg"
+done <"$work/stills.txt"
+
 echo "Готово: $out ($(du -h "$out" | cut -f1), \
 $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out") с)"
