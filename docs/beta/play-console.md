@@ -72,7 +72,7 @@ Settings → General → Pull Requests — «Allow auto-merge» включено
 
 1. «Контент приложения» (App content) — все разделы ниже. Для закрытого теста нужны Data safety и политика конфиденциальности (раздел ниже): у приложения есть геолокация и отправка отчётов о падениях. Внутреннее тестирование (internal) от Data safety освобождено — там можно работать, пока формы на проверке.
 2. Страница в магазине: название, краткое и полное описание, значок 512 × 512, картинка 1024 × 500 и 8 скриншотов на 13 языках — артефакт `store-listing` workflow «Страница в Google Play» или его загрузка в Play с галочкой «Загрузить» (`docs/store/listing/README.md`). Категория — «Автомобили и транспорт» (решение 2026-10-13, `docs/store/play-audit.md`, раздел 11), адрес почты для связи.
-3. «Тестирование» → «Закрытое тестирование» → трек Alpha: страны (ЕС и страны ЕСТР, где работают тестировщики); тестировщики — группа Google (водитель вступает сам по ссылке на группу, адреса собирать не нужно) или список адресов; канал обратной связи — адрес или ссылка на чат беты.
+3. «Тестирование» → «Закрытое тестирование» → трек Alpha (в него CI выпускает теги беты, `PLAY_BETA_TRACK`; свой закрытый трек не заводить — решение 14.12.2026): страны (ЕС и страны ЕСТР, где работают тестировщики); тестировщики — группа Google (водитель вступает сам по ссылке на группу, адреса собирать не нужно) или список адресов; канал обратной связи — адрес или ссылка на чат беты.
 4. Первый выпуск в Alpha — тег `v0.2.0-beta.1` (`README.md`, «Как выпустить бету») или «Продвинуть выпуск» из внутреннего теста в Play Console. Первая проверка Google может занять несколько дней.
 5. Ссылку-приглашение со вкладки «Тестировщики» — водителям вместе с [инструкцией](tester-guide.md). С этого дня идут 14 дней.
 
@@ -89,8 +89,8 @@ Settings → General → Pull Requests — «Allow auto-merge» включено
 | Целевая аудитория | 18+ (водители), приложение не для детей |
 | Новостное приложение | Нет |
 | Приложение для здоровья, финансовые функции, государственное | Нет. Правила ЕС и запреты — государственная информация: источник и оговорка «не связано с властями» — в описании и в приложении (`docs/store/play-audit.md`, п. 12) |
-| Разрешения foreground service | Тип `location` — текст ниже, нужно видео |
-| Точная геолокация (`ACCESS_FINE_LOCATION`) | Форма появится в ноябре 2026, обязательна с 27.01.2027 (`docs/store/play-audit.md`, п. 7). Обоснование — как у foreground service: скорость для автоопределения считается по GPS, по приблизительной геолокации её не посчитать; координаты не сохраняются и не передаются |
+| Разрешения на использование активных служб (foreground service) | Тип `location` — раздел ниже: галочка и ссылка на видео |
+| Разрешения на доступ к данным о местоположении (`ACCESS_FINE_LOCATION`) | Заполнена 14.12.2026, обязательна с 27.01.2027 (`docs/store/play-audit.md`, п. 7). Видео не просит. Функция — «Отслеживание в реальном времени», обоснование — раздел «Декларация точной геолокации» ниже. Вопрос о фоновом доступе для Android 9 и ниже форма не задаёт: target 36 |
 | Точные будильники (`SCHEDULE_EXACT_ALARM`) | Отдельной декларации для `SCHEDULE_EXACT_ALARM` сейчас нет (декларация — для `USE_EXACT_ALARM`, его не используем). Приложение разрешение не запрашивает (2026-10-13). Если Play Console спросит — текст ниже |
 
 ## Data safety
@@ -119,9 +119,9 @@ Settings → General → Pull Requests — «Allow auto-merge» включено
 
 ## Декларация foreground service: location
 
-Play Console → Контент приложения → Разрешения foreground service. Для каждого типа — описание, что будет, если система отложит задачу, и ссылка на видео.
+Play Console → «Контент приложения» → «Разрешения на использование активных служб». Форма на 14.12.2026 — только галочки и ссылка на видео: в группе «Обновление данных о местоположении в фоновом режиме» отметить «Другое» (передачи геоданных по команде, навигации и геозонирования у нас нет), под ней — ссылка на видео. Текстов ниже форма не спрашивает; они пригодятся, если проверяющий Google задаст вопрос.
 
-**Функция** (англ., как принимает форма):
+**Функция** (англ.):
 
 > TachoGo helps professional truck, bus and van drivers follow EU driving and rest time rules (Regulation (EC) 561/2006). When the driver turns on "Detect driving automatically", a foreground service with a persistent notification reads GPS speed to switch the driver's activity to "Driving" when the vehicle starts moving and to "Other work" after it stops for 3 minutes, as a tachograph does. The notification shows the current activity and the time left until the mandatory break. Location is used only on the device: coordinates are not stored or transmitted. The feature is off by default and can be turned off in Settings.
 
@@ -129,7 +129,19 @@ Play Console → Контент приложения → Разрешения fo
 
 > If the service is deferred or stopped, driving is not recorded when the vehicle moves. The driver's timers (time until the mandatory 45-minute break and the end of the working day) become wrong, and the driver may exceed legal limits and be fined at a roadside check. The start of driving must be recorded within seconds, so the work cannot be deferred to a background job.
 
-**Видео (30–60 с, снять на телефоне с бетой):** онбординг — шаг «Автоопределение» → разрешение геолокации «при использовании» → уведомление сервиса с таймером → поездка (или эмулятор с маршрутом) → режим сам стал «Вождение» → остановка → «Другая работа» → «Настройки» → выключение автоопределения. Загрузить на YouTube с доступом по ссылке.
+**Видео** снимает workflow «Видео для Google Play» (`.github/workflows/play-video.yml`, запуск вручную или правка сценария на ветке `claude/**`): эмулятор Android проходит `app/integration_test/play_video_test.dart` — «Настройки» → «Определять вождение по GPS» → системные запросы геолокации («при использовании») и уведомлений → уведомление сервиса → приложение свёрнуто → поездка по GPS 60 км/ч → «Вождение» → остановка, через 3 мин «Другая работа» → выключение в «Настройках». Экран пишет и диалоги нажимает `app/tool/play_video/video_agent.sh`, английские подписи — `app/tool/play_video/captions.txt`, ролик с подписями собирает `compose.sh`. Итог — артефакт `play-video`, файл `tachogo-fgs-location.mp4`: загрузить на YouTube с доступом по ссылке. Поменялся путь включения или уведомление — перезапустить и заменить ссылку в декларации.
+
+## Декларация точной геолокации
+
+Play Console → «Контент приложения» → «Разрешения на доступ к данным о местоположении». Функция — «Отслеживание в реальном времени». Обоснование (заполнено 14.12.2026):
+
+> TachoGo is a working-time logbook for professional truck, bus and van drivers in the EU (Regulation (EC) 561/2006 and the AETR agreement). Its core feature, "Detect driving automatically", switches the driver's activity to "Driving" as soon as the vehicle starts moving and to "Other work" after the vehicle has been stationary for 3 minutes, the same way a tachograph does. The driver turns the feature on; it runs as a foreground service of type location with a persistent notification and can be turned off at any time in Settings.
+>
+> The detector needs the vehicle's speed and the exact moments it starts and stops, continuously, for the whole working day. ACCESS_COARSE_LOCATION is not enough: approximate location is only accurate to a few kilometres and updates rarely, so it cannot give the speed and cannot tell a moving vehicle from a stopped one (traffic jams, border queues, loading bays). A wrong start or stop time changes the driver's legal driving and break limits, which can lead to fines at roadside checks.
+>
+> The location button is not suitable either: it gives one-time access for a single user action, while driving has to be detected continuously without the driver touching the phone (drivers must not use the phone while driving).
+>
+> Location is processed only on the device and only speed is used. Coordinates are not stored, not shown and not sent anywhere.
 
 **Точные будильники (если спросят):**
 
