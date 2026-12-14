@@ -45,15 +45,6 @@ adb shell cmd time_zone_detector set_auto_detection_enabled false || true
 adb shell cmd time_zone_detector suggest_manual_time_zone \
   --zone_id Europe/Warsaw || true
 
-# Системные уведомления эмулятора («Serial console enabled», раскладка
-# клавиатуры) — не про TachoGo: откладываем их на 2 ч, чтобы в шторке
-# было видно только уведомление сервиса
-adb shell cmd notification list 2>/dev/null | tr -d '\r' |
-  grep '^0|android|' | while IFS= read -r key; do
-  adb shell "cmd notification snooze --for 7200000 '$key'" </dev/null ||
-    echo "не отложено: $key"
-done
-
 timeout 30m flutter test -r expanded \
   --dart-define-from-file=env/staging.json \
   integration_test/play_video_test.dart

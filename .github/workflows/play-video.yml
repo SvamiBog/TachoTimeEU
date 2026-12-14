@@ -108,7 +108,8 @@ jobs:
             build/play_video/debug/*.png build/play_video/agent.log
             build/play_video/timeline.txt)
           existing=()
-          for f in "${files[@]}"; do [ -f "$f" ] && existing+=("$f"); done
+          # Пустой файл GitHub не принимает
+          for f in "${files[@]}"; do [ -s "$f" ] && existing+=("$f"); done
           [ ${#existing[@]} -eq 0 ] || gh release upload play-video --clobber "${existing[@]}"
       - name: Артефакт
         if: ${{ !cancelled() }}

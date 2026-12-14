@@ -31,8 +31,26 @@ mark() { echo "$(now_ms) $*" >>"$timeline"; }
 rec_pid=
 rec_name=
 
+# Системные уведомления эмулятора («Serial console enabled», раскладка
+# клавиатуры) — не про TachoGo: откладываем их на 2 ч перед записью, чтобы в
+# шторке было только уведомление сервиса
+quiet_system_notifications() {
+  local keys key
+  keys=$(adb shell cmd notification list </dev/null 2>/dev/null | tr -d '\r' |
+    grep '^0|android|' || true)
+  for key in $keys; do
+    if adb shell "cmd notification snooze --for 7200000 '$key'" </dev/null \
+      >/dev/null 2>&1; then
+      log "отложено $key"
+    else
+      log "не отложено $key"
+    fi
+  done
+}
+
 rec_start() {
   rec_name=$1
+  quiet_system_notifications
   adb shell rm -f "/sdcard/$rec_name.mp4" </dev/null
   adb shell screenrecord --bit-rate 8000000 --time-limit 180 \
     "/sdcard/$rec_name.mp4" </dev/null &
