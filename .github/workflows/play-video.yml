@@ -1,0 +1,126 @@
+# Видео для декларации foreground service в Google Play
+# (docs/beta/play-console.md, «Декларация foreground service: location»):
+# эмулятор Android проходит сценарий integration_test/play_video_test.dart —
+# включение автоопределения, разрешения, уведомление сервиса, поездка по
+# GPS, остановка, выключение. Итог — артефакт play-video с роликом
+# tachogo-fgs-location.mp4 (английские подписи) и черновик выпуска
+# play-video с тем же роликом; его владелец загружает на YouTube с доступом
+# по ссылке. Проверкой не является и выпуск не держит.
+name: Видео для Google Play
+
+on:
+  workflow_dispatch:
+  # Правка сценария на ветке — сразу новый ролик, без merge в main
+  push:
+    branches: ['claude/**']
+    paths:
+      - .github/workflows/play-video.yml
+      - app/integration_test/play_video_test.dart
+      - app/tool/play_video/**
+
+concurrency:
+  group: play-video-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  video:
+    name: Запись на эмуляторе
+    # Как в ci.yml: версия Ubuntu закреплена
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    # Черновик выпуска play-video с роликом
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      # Как в ci.yml («Эмулятор Android»)
+      - name: Место на диске
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL"
+          df -h /
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          # Как FLUTTER_VERSION в ci.yml
+          flutter-version: '3.47.5'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: KVM для эмулятора
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Память Gradle рядом с эмулятором
+        run: |
+          mkdir -p ~/.gradle
+          cat >> ~/.gradle/gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G
+          org.gradle.daemon=false
+          org.gradle.workers.max=2
+          kotlin.compiler.execution.strategy=in-process
+          EOF
+      - name: Зеркало Maven Central
+        run: tool/maven_mirror.sh
+      - name: Зависимости Gradle
+        run: tool/gradle_deps.sh
+      # Анимации не выключены: в ролике интерфейс — как у водителя
+      - name: Запись
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 2048M
+          disable-animations: false
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+            -camera-back none
+          working-directory: app
+          script: tool/play_video/record.sh
+      - name: Ролик с подписями
+        run: tool/play_video/compose.sh
+      # Черновик выпуска (виден только тем, у кого есть запись в репозиторий):
+      # ролик и кадры скачиваются по одному, без zip-архива артефакта. При
+      # сбое туда же — снимки экрана и журнал помощника для разбора.
+      - name: Черновик выпуска play-video
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view play-video >/dev/null 2>&1 ||
+            gh release create play-video --draft --title 'Видео для Google Play' \
+              --notes 'Ролик для декларации foreground service: workflow «Видео для Google Play».'
+          shopt -s nullglob
+          files=(build/play_video/tachogo-fgs-location.mp4 build/play_video/stills/*.jpg
+            build/play_video/debug/*.png build/play_video/agent.log
+            build/play_video/timeline.txt)
+          existing=()
+          # Пустой файл GitHub не принимает
+          for f in "${files[@]}"; do [ -s "$f" ] && existing+=("$f"); done
+          [ ${#existing[@]} -eq 0 ] || gh release upload play-video --clobber "${existing[@]}"
+      - name: Артефакт
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: play-video
+          path: |
+            app/build/play_video/*.mp4
+            app/build/play_video/stills/
+            app/build/play_video/timeline.txt
+            app/build/play_video/agent.log
+            app/build/play_video/debug/
+          retention-days: 7
+          if-no-files-found: warn

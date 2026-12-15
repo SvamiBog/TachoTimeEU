@@ -1,0 +1,16 @@
+# Подписи к видео для Google Play: id|строка 1|строка 2. Сценарий
+# (integration_test/play_video_test.dart) включает подпись командой
+# `caption <id>`, она держится до следующей. Строки — до 40 знаков: при
+# ширине кадра 1080 и кегле 42 длиннее не помещаются.
+intro|TachoGo: automatic driving detection|Foreground service, type location
+settings|The driver opens Settings and turns on|"Detect driving by GPS"
+location|Android asks for location access.|Allowed only while using the app.
+notifications|Android asks to allow notifications|for the service status.
+service|The foreground service starts|with a persistent notification.
+home|The driver leaves the app.|The service keeps running.
+driving|The vehicle starts moving.|GPS speed: 60 km/h
+detected|After 30 s of movement the activity|switches to Driving, like a tachograph.
+notification|The persistent notification shows|Driving too. It updates every minute.
+stopped|The vehicle stopped. After 3 minutes|the activity switches to Other work.
+off|The driver turns the feature off|in Settings: the service stops.
+privacy|Only GPS speed is used, on the device.|Coordinates are not stored or sent.
