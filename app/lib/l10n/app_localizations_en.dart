@@ -389,7 +389,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'The rest must end within 24 h of the start of the shift. You may cut it to 9 h at most three times between weekly rests.';
+      'Shift and rest together must fit within 24 h. You can reduce the rest to 9 h up to three times between weekly rests.';
 
   @override
   String get dailyRestOngoing => 'Rest in progress';
@@ -444,7 +444,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Regular rest: 11 h in a row. Reduced: 9 h, up to three times between weekly rests. Split: 3 + 9 h. The rest must end within 24 h of the start of the shift.';
+      'A regular rest can be split: first 3 h, then 9 h. You can reduce it to 9 h up to three times between weekly rests. Shift and rest together must fit within 24 h.';
 
   @override
   String get drivingCorrect => 'Correct today’s driving';
@@ -1991,11 +1991,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Know how long you can still drive';
+  String get onbWelcomeTitle => 'How much longer you can drive';
 
   @override
   String get onbWelcomeText =>
-      'We count driving, breaks and rest under EU and AETR rules and warn about limits in advance.';
+      'We count driving, breaks and rest under EU rules and warn you before you reach a limit.';
 
   @override
   String get onbStart => 'Start';
@@ -2180,7 +2180,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Insert the card at the start of the shift and remove it at the end. What you did without the card — work, availability or rest — enter manually the next time you insert it.';
+      'Insert the card when your shift starts and remove it when it ends. Next time you insert it, enter manually any work, availability or rest done without the card.';
 
   @override
   String get guideNewbieApp => 'The app does not replace the tachograph';
@@ -2212,7 +2212,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'The rules are the same as for trucks. From $date they apply to vans over 2.5 t including the trailer — in international carriage of goods and cabotage. Such a van has a second-generation smart tachograph, the driver has a card.';
+    return 'From $date, the rules for trucks also apply to vans over 2.5 t including the trailer, in international goods transport and cabotage. You need a second-generation smart tachograph and a driver card.';
   }
 
   @override
@@ -2697,7 +2697,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'A working day has driving or other work, and abroad also availability. Other days are rest days. Countries come from the shifts on the home screen. Working days are filled, grey means no data.';
+      'A working day is a day with driving or other work, and abroad also with availability. Other days are rest days. Working days are filled, grey means no data.';
 
   @override
   String get violationsTitle => 'Infringements';
@@ -2731,7 +2731,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'At a roadside check, records for 56 days are examined — that is how long an infringement stays on this list. Add an explanation while you remember the reason: traffic jam, no parking space, delayed loading. This is a note for yourself: the inspector checks the tachograph, and the official reason is written by hand on a printout.';
+      'A roadside check covers the last 56 days, and that is how long an infringement stays on this list. Write down the reason while you remember it: traffic jam, no parking space, slow loading. This note is for you. For the inspector, the reason is handwritten on the printout.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2789,7 +2789,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'The app reads the activity and times from a Smart 2 tachograph (VDO DTCO 4.1a or newer). It saves nothing and changes nothing in the tachograph.';
+      'We read the activity and times from a Smart 2 tachograph (VDO DTCO 4.1a or newer). We do not change anything in the tachograph.';
 
   @override
   String get tachoStepCard => 'Insert the driver card into the tachograph.';

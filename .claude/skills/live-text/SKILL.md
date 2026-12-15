@@ -106,7 +106,9 @@ Before/after table of what changed and why, which languages were updated, what w
 
 **No law references** (owner's decision 2026-12-10). No regulation numbers or articles (“561/2006”, “ст. 8(6)”, “Art. 9”) in notifications, home cards, hints, rules footers, onboarding or the van check: the driver needs what happened and what to do, not the law. The article stays only where it is looked up for a check: «Нарушения» (`infrArticle`) and the PDF report; the guide keeps the official-text link and the disclaimer (Google Play). L10N-10 in `test/l10n/l10n_test.dart` fails on any other string with a reference.
 
-**No slogans or praise.** Not “под контролем”, “настроим под вас”, “легко”, “удобно”, “умное решение”. (“Умный тахограф” is the legal name of the device and stays.) A heading says what the screen is for: “Знайте, сколько ещё можно ехать”, “Пара настроек”.
+**The Google Play page** (`docs/store/listing/`) follows the same rules (owner's decision 2026-12-15): the driver's questions first (how much longer, when the break, when to end the shift), short bullets, no regulation numbers. “561/2006” and the EUR-Lex link stay only in the «Источники» paragraph, which Play's policy on government information needs (STORE-01).
+
+**No slogans or praise.** Not “под контролем”, “настроим под вас”, “легко”, “удобно”, “умное решение”. (“Умный тахограф” is the legal name of the device and stays.) A heading says what the screen is for: “Сколько ещё можно ехать”, “Пара настроек”. No calqued ad imperatives (“Знайте, …”, “Откройте для себя”, “Увидьте …”, “Know how…”): they are the first thing that makes a text read as machine-written.
 
 **Do not overpromise.** “Всё”, “всегда”, “никогда” only when literally true. Journal edits, export and transfer are Premium (`docs/premium.md`): a free-tier text must not promise them.
 

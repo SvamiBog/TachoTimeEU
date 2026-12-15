@@ -1,36 +1,27 @@
-TachoGo počítá dobu řízení a odpočinku podle nařízení EU 561/2006 a dohody AETR – pro řidiče nákladních aut, autobusů a dodávek 2,5–3,5 t. Přepínejte činnost jako na tachografu a aplikace ukáže, kolik zbývá do přestávky, konce směny a týdenního odpočinku, a včas upozorní.
+TachoGo počítá dobu řízení a odpočinku: jak dlouho ještě smíte řídit, kdy potřebujete přestávku a kdy ukončit směnu. Pro řidiče nákladních aut, autobusů a dodávek 2,5–3,5 t na cestách po Evropě. Přepínejte činnost jako na tachografu, zbytek spočítá TachoGo.
 
-Kolik zbývá – na hlavní obrazovce
-• Nepřetržité řízení 4:30 a přestávka 45 minut, i 15 + 30
-• Denní doba řízení 9 hodin, dvakrát týdně 10
-• 56 hodin za týden a 90 za dva týdny
-• Pracovní den: kolik zbývá do 13 a do 15 hodin
-• Denní odpočinek 11 hodin, zkrácený 9, rozdělený 3 + 9
-• Týdenní odpočinek 45 hodin nebo zkrácený 24, dlužná náhrada a její lhůta
+Na hlavní obrazovce
+• Kolik zbývá do přestávky: 45 minut v kuse nebo 15 + 30
+• Jak dlouho ještě smíte řídit dnes, tento týden a za dva týdny
+• Kdy ukončit pracovní den a jak dlouho odpočívat
+• Kdy je čas na týdenní odpočinek
 • Osádka dvou řidičů, trajekt a vlak
 
-Včas upozorní
-15, 30 nebo 60 minut před přestávkou a koncem pracovního dne, při překročení limitu, když je odpočinek splněn a když je čas stáhnout kartu řidiče. Upozornění přicházejí i při zavřené aplikaci.
+Upozorníme vás 15, 30 nebo 60 minut před přestávkou a koncem pracovního dne, i když je aplikace zavřená.
 
 Deník a výkaz
-Celá historie po týdnech a dnech: řízení, práce, odpočinek, země začátku a konce směny podle balíčku mobility. Nepřepínali jste činnosti? Na konci dne zadejte celkovou dobu řízení. Výkaz PDF nebo CSV za týden, 28 nebo 56 dní – v potřebném jazyce, například v jazyce země kontroly.
+Všechny směny po dnech a týdnech. Zapomněli jste přepnout činnost? Na konci dne zadejte celkovou dobu řízení. Výkaz PDF nebo CSV za 28 nebo 56 dní v jazyce země, kde vás kontrolují.
 
-Automatické rozpoznání řízení
-Volitelně. Rozjedete se – „Řízení“, stojíte 3 minuty – „Jiná práce“. Semafor ani kolona řízení nepřeruší. Poloha se neukládá ani neodesílá.
+Řízení se může zapínat samo: když se rozjedete, zapne se „Řízení“, a když 3 minuty stojíte, „Jiná práce“. Poloha se neukládá.
 
-Zákazy jízdy nákladních aut
-Mapa Evropy: kde platí zákaz teď a dnes, pravidla 31 zemí – víkendy, svátky, letní zákazy – v místním čase země. Pravidla se kontrolují jednou denně, bez internetu platí naposledy stažená.
+Zákazy jízdy nákladních aut: mapa Evropy, kde zákaz platí teď a kde začne brzy. Víkendy, svátky a letní zákazy 31 zemí.
 
-Jednoduše a spolehlivě
-• Bez internetu, bez účtu, bez reklam
-• Velká tlačítka – pohodlná i v rukavicích
-• 14 jazyků: čeština, slovenština, polština, angličtina, němčina, francouzština, španělština, italština, nizozemština, rumunština, ukrajinština, ruština, gruzínština, uzbečtina
-• Pravidla jednoduchými slovy a kontrola, zda se týkají vaší dodávky
+Bez internetu, bez účtu a bez reklam. Velká tlačítka – dají se mačkat i v rukavicích. 14 jazyků, mezi nimi čeština, slovenština, ukrajinština, polština a rumunština.
 
 Zdarma a Premium
-Zdarma: činnosti, všechny časovače a upozornění, „Ukončit den“, deník, dnešní zákazy. Premium: úpravy deníku, výkazy PDF a CSV, přenos do jiného telefonu, kalendář zákazů. Během uzavřeného testu je Premium pro všechny zdarma.
+Zdarma: činnosti, časovače, upozornění, „Ukončit den“, deník, dnešní zákazy. Premium: úpravy deníku, výkazy PDF a CSV, přenos do jiného telefonu, kalendář zákazů. Během uzavřeného testu je Premium pro všechny zdarma.
 
 Zdroje
-TachoGo je nezávislá aplikace: není spojena s orgány EU ani evropských států a nezastupuje je. Limity se řídí nařízením (ES) č. 561/2006 (úřední text: https://eur-lex.europa.eu/eli/reg/2006/561/oj) a dohodou AETR. Zákazy jízdy se řídí oficiálními stránkami států, odkazy na ně najdete v aplikaci.
+TachoGo je nezávislá aplikace: není spojena s orgány veřejné moci a nezastupuje je. Pravidla vycházejí z nařízení (ES) č. 561/2006 a dohody AETR, úřední text: https://eur-lex.europa.eu/eli/reg/2006/561/oj. Zákazy jízdy pocházejí z oficiálních stránek států, odkazy najdete v aplikaci.
 
-TachoGo pomáhá plánovat čas, ale nenahrazuje tachograf a není oficiálním záznamem. Při kontrole platí údaje z tachografu a karty řidiče.
+TachoGo pomáhá plánovat čas, ale nenahrazuje tachograf. Není to oficiální záznam: při kontrole platí údaje z tachografu a karty řidiče.

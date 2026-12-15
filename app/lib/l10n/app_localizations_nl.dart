@@ -391,7 +391,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'De rust moet uiterlijk 24 u na het begin van de dienst eindigen. Inkorten tot 9 u mag maximaal drie keer tussen twee wekelijkse rusttijden.';
+      'Dienst en rust samen moeten binnen 24 u vallen. De rust inkorten tot 9 u mag maximaal drie keer tussen twee wekelijkse rusttijden.';
 
   @override
   String get dailyRestOngoing => 'Rust loopt';
@@ -447,7 +447,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Normale rust: 11 u aaneengesloten. Verkort: 9 u, tot drie keer tussen twee wekelijkse rusttijden. Gesplitst: 3 + 9 u. De rust moet uiterlijk 24 u na het begin van de dienst eindigen.';
+      'De normale rust mag u splitsen: eerst 3 u, daarna 9 u. Inkorten tot 9 u mag maximaal drie keer tussen twee wekelijkse rusttijden. Dienst en rust samen moeten binnen 24 u vallen.';
 
   @override
   String get drivingCorrect => 'Rijtijd van vandaag corrigeren';
@@ -2000,11 +2000,11 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Weet hoe lang u nog mag rijden';
+  String get onbWelcomeTitle => 'Hoe lang u nog mag rijden';
 
   @override
   String get onbWelcomeText =>
-      'We berekenen rijtijd, pauzes en rust volgens de EU- en AETR-regels en waarschuwen tijdig voor limieten.';
+      'We berekenen rijtijd, pauzes en rust volgens de EU-regels en waarschuwen u op tijd voor de limieten.';
 
   @override
   String get onbStart => 'Beginnen';
@@ -2189,7 +2189,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Steek de kaart erin bij het begin van de dienst en haal hem eruit aan het einde. Wat u zonder kaart deed — werk, beschikbaarheid of rust — voert u handmatig in bij de volgende keer insteken.';
+      'Steek de kaart erin bij het begin van de dienst en haal hem eruit aan het einde. Werk, beschikbaarheid en rust zonder kaart voert u handmatig in zodra u de kaart weer insteekt.';
 
   @override
   String get guideNewbieApp => 'De app vervangt de tachograaf niet';
@@ -2221,7 +2221,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'De regels zijn dezelfde als voor vrachtwagens. Vanaf $date gelden ze voor bestelwagens zwaarder dan 2,5 t inclusief aanhanger — in internationaal goederenvervoer en cabotage. Zo’n bestelwagen heeft een slimme tachograaf van de tweede generatie, de bestuurder heeft een kaart.';
+    return 'Vanaf $date gelden de regels voor vrachtwagens ook voor bestelwagens zwaarder dan 2,5 t inclusief aanhanger, in internationaal goederenvervoer en cabotage. U hebt een slimme tachograaf van de tweede generatie en een bestuurderskaart nodig.';
   }
 
   @override
@@ -2711,7 +2711,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Een werkdag heeft rijden of ander werk, in het buitenland ook beschikbaarheid. De overige dagen zijn rustdagen. De landen komen uit de diensten op het startscherm. Werkdagen zijn gevuld, grijs betekent geen gegevens.';
+      'Een werkdag is een dag met rijden of ander werk, in het buitenland ook met beschikbaarheid. De andere dagen zijn rustdagen. Werkdagen zijn ingekleurd, grijs betekent geen gegevens.';
 
   @override
   String get violationsTitle => 'Overtredingen';
@@ -2745,7 +2745,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'Bij een wegcontrole worden de registraties van 56 dagen bekeken — zo lang blijft een overtreding in de lijst. Voeg een toelichting toe zolang u de reden nog weet: file, geen parkeerplaats, vertraging bij het laden. Dit is een geheugensteun voor uzelf: de inspecteur controleert de tachograaf, en officieel wordt de reden met de hand op een afdruk geschreven.';
+      'Bij een wegcontrole kijken ze 56 dagen terug: zo lang blijft een overtreding in de lijst. Schrijf de reden op zolang u die nog weet: file, volle parkeerplaats, lang wachten bij het laden. Dit is een geheugensteun voor uzelf. Voor de inspecteur schrijft u de reden met de hand op de afdruk.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2803,7 +2803,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'De app leest activiteit en tijden van een Smart 2-tachograaf (VDO DTCO 4.1a of nieuwer). Hij slaat niets op en verandert niets in de tachograaf.';
+      'We lezen activiteit en tijden uit een Smart 2-tachograaf (VDO DTCO 4.1a of nieuwer). In de tachograaf veranderen we niets.';
 
   @override
   String get tachoStepCard => 'Steek de bestuurderskaart in de tachograaf.';

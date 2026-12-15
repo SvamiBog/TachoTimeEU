@@ -1,36 +1,27 @@
-TachoGo berechnet Lenk- und Ruhezeiten nach der EU-Verordnung 561/2006 und dem AETR – für Fahrer von Lkw, Bussen und Transportern von 2,5–3,5 t. Wechseln Sie die Tätigkeit wie am Fahrtenschreiber, und die App zeigt, wie viel Zeit bis zur Pause, zum Schichtende und zur wöchentlichen Ruhezeit bleibt – und warnt rechtzeitig.
+TachoGo berechnet Ihre Lenk- und Ruhezeiten: wie lange Sie noch fahren dürfen, wann die nächste Pause fällig ist und wann die Schicht enden muss. Für Fahrer von Lkw, Bussen und Transportern von 2,5–3,5 t auf Touren durch Europa. Wechseln Sie die Tätigkeit wie am Fahrtenschreiber, alles andere rechnet TachoGo aus.
 
-Restzeiten auf dem Startbildschirm
-• Ununterbrochene Lenkzeit 4:30 und 45 Minuten Pause, auch 15 + 30
-• Tageslenkzeit 9 Stunden, zweimal pro Woche 10
-• 56 Stunden pro Woche und 90 in zwei Wochen
-• Arbeitstag: Restzeit bis 13 und bis 15 Stunden
-• Tägliche Ruhezeit 11 Stunden, verkürzt 9, aufgeteilt 3 + 9
-• Wöchentliche Ruhezeit 45 Stunden oder verkürzt 24, offener Ausgleich und Frist
+Auf dem Startbildschirm
+• Zeit bis zur Pause: 45 Minuten am Stück oder 15 + 30
+• Wie lange Sie heute, diese Woche und in zwei Wochen noch fahren dürfen
+• Wann der Arbeitstag endet und wie lange Sie ruhen müssen
+• Wann die wöchentliche Ruhezeit fällig ist
 • Doppelbesatzung, Fähre und Zug
 
-Warnt rechtzeitig
-15, 30 oder 60 Minuten vor der Pause und dem Ende des Arbeitstags, bei Überschreitungen, wenn die Ruhezeit erreicht ist und wenn die Fahrerkarte ausgelesen werden muss. Benachrichtigungen kommen auch bei geschlossener App.
+Wir warnen 15, 30 oder 60 Minuten vor der Pause und dem Ende des Arbeitstags, auch bei geschlossener App.
 
 Protokoll und Bericht
-Der ganze Verlauf nach Wochen und Tagen: Lenken, Arbeit, Ruhe, Länder bei Schichtbeginn und -ende nach dem Mobilitätspaket. Keine Tätigkeiten gewechselt? Am Ende des Tages einfach die Lenkzeit des Tages eingeben. Bericht als PDF oder CSV für eine Woche, 28 oder 56 Tage – in der gewünschten Sprache, zum Beispiel in der Sprache des Kontrolllands.
+Alle Schichten nach Tagen und Wochen. Umschalten vergessen? Tragen Sie am Ende des Tages die Lenkzeit als Summe ein. Bericht als PDF oder CSV für 28 oder 56 Tage, in der Sprache des Landes, in dem kontrolliert wird.
 
-Automatische Lenkerkennung
-Optional. Sie fahren los – „Lenken“, Sie stehen 3 Minuten – „Andere Arbeit“. Ampel und Stau unterbrechen das Lenken nicht. Der Standort wird weder gespeichert noch gesendet.
+Die Tätigkeit kann automatisch wechseln: beim Losfahren auf Lenken, nach 3 Minuten Stillstand auf andere Arbeit. Der Standort wird nicht gespeichert.
 
-Lkw-Fahrverbote
-Europakarte: wo jetzt und heute ein Fahrverbot gilt, die Regeln von 31 Ländern – Wochenenden, Feiertage, Sommerfahrverbote – in der Ortszeit des Landes. Die Regeln werden einmal täglich geprüft, offline gelten die zuletzt geladenen.
+Lkw-Fahrverbote: Auf der Europakarte sehen Sie, wo jetzt ein Verbot gilt und wo bald eins beginnt. Wochenend-, Feiertags- und Sommerfahrverbote in 31 Ländern.
 
-Einfach und zuverlässig
-• Offline, ohne Konto, ohne Werbung
-• Große Tasten – bequem auch mit Handschuhen
-• 14 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Tschechisch, Slowakisch, Polnisch, Rumänisch, Ukrainisch, Russisch, Georgisch, Usbekisch
-• Regeln in einfachen Worten und Prüfung, ob sie für Ihren Transporter gelten
+Ohne Internet, ohne Konto und ohne Werbung. Große Tasten, die Sie auch mit Handschuhen drücken können. 14 Sprachen, darunter Deutsch, Ukrainisch, Polnisch und Rumänisch.
 
 Kostenlos und Premium
-Kostenlos: Tätigkeiten, alle Timer und Warnungen, „Tag beenden“, Protokoll, Fahrverbote für heute. Premium: Protokoll bearbeiten, Berichte als PDF und CSV, Übertragung auf ein anderes Handy, Fahrverbotskalender. Während des geschlossenen Tests ist Premium für alle kostenlos.
+Kostenlos: Tätigkeiten, Timer, Warnungen, „Tag beenden“, Protokoll, Fahrverbote für heute. Premium: Protokoll bearbeiten, Berichte als PDF und CSV, Übertragung auf ein anderes Handy, Fahrverbotskalender. Während des geschlossenen Tests ist Premium für alle kostenlos.
 
 Quellen
-TachoGo ist eine unabhängige App: Sie steht in keiner Verbindung zu Behörden der EU oder europäischer Staaten und vertritt diese nicht. Die Grenzen folgen der Verordnung (EG) Nr. 561/2006 (amtlicher Text: https://eur-lex.europa.eu/eli/reg/2006/561/oj) und dem AETR-Übereinkommen. Fahrverbote folgen den offiziellen Websites der Länder, die Links stehen in der App.
+TachoGo ist eine unabhängige App: Sie steht in keiner Verbindung zu Behörden und vertritt keine. Die Regeln folgen der Verordnung (EG) Nr. 561/2006 und dem AETR-Übereinkommen, amtlicher Text: https://eur-lex.europa.eu/eli/reg/2006/561/oj. Fahrverbote stammen von den offiziellen Websites der Länder, die Links finden Sie in der App.
 
-TachoGo hilft bei der Zeitplanung, ersetzt aber nicht den Fahrtenschreiber und ist keine amtliche Aufzeichnung. Bei einer Kontrolle gelten die Daten von Fahrtenschreiber und Fahrerkarte.
+TachoGo hilft bei der Zeitplanung, ersetzt aber nicht den Fahrtenschreiber. Die App ist keine amtliche Aufzeichnung: Bei einer Kontrolle gelten die Daten von Fahrtenschreiber und Fahrerkarte.

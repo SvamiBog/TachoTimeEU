@@ -113,7 +113,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeLoadError =>
-      'No se pudo abrir el registro. Reinicie la aplicación; si no ayuda, escríbanos desde «Más».';
+      'No se pudo abrir el registro. Reinicie la aplicación y, si no se soluciona, escríbanos desde «Más».';
 
   @override
   String get heroUntilBreak => 'Hasta la pausa';
@@ -392,7 +392,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'El descanso debe terminar como muy tarde 24 h después del inicio de la jornada. Puede reducirlo a 9 h como máximo tres veces entre dos descansos semanales.';
+      'La jornada y el descanso juntos deben caber en 24 h. Puede reducir el descanso a 9 h hasta tres veces entre dos descansos semanales.';
 
   @override
   String get dailyRestOngoing => 'Descanso en curso';
@@ -448,7 +448,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Descanso normal: 11 h seguidas. Reducido: 9 h, hasta tres veces entre dos descansos semanales. Fraccionado: 3 + 9 h. El descanso debe terminar como muy tarde 24 h después del inicio de la jornada.';
+      'El descanso normal se puede fraccionar: primero 3 h y luego 9 h. Puede reducirlo a 9 h hasta tres veces entre dos descansos semanales. La jornada y el descanso juntos deben caber en 24 h.';
 
   @override
   String get drivingCorrect => 'Corregir la conducción del día';
@@ -1102,7 +1102,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get journalLoadError =>
-      'No se pudo abrir el registro. Reinicie la aplicación; si no ayuda, escríbanos desde «Más».';
+      'No se pudo abrir el registro. Reinicie la aplicación y, si no se soluciona, escríbanos desde «Más».';
 
   @override
   String get dayTitle => 'Jornada';
@@ -2004,11 +2004,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Sepa cuánto puede conducir todavía';
+  String get onbWelcomeTitle => 'Cuánto puede conducir todavía';
 
   @override
   String get onbWelcomeText =>
-      'Calculamos la conducción, las pausas y el descanso según las normas de la UE y del AETR y avisamos de los límites con antelación.';
+      'Calculamos la conducción, las pausas y el descanso según las normas de la UE y le avisamos de los límites con antelación.';
 
   @override
   String get onbStart => 'Empezar';
@@ -2192,7 +2192,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Inserte la tarjeta al inicio de la jornada y retírela al final. Lo que hizo sin tarjeta —trabajo, disponibilidad o descanso— introdúzcalo a mano en la siguiente inserción.';
+      'Inserte la tarjeta al inicio de la jornada y retírela al final. En la siguiente inserción, introduzca a mano el trabajo, la disponibilidad y el descanso sin tarjeta.';
 
   @override
   String get guideNewbieApp => 'La aplicación no sustituye al tacógrafo';
@@ -2224,7 +2224,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'Las normas son las mismas que para camiones. Desde el $date se aplican a furgonetas de más de 2,5 t incluido el remolque, en transporte internacional de mercancías y cabotaje. Esa furgoneta lleva un tacógrafo inteligente de segunda generación y el conductor tiene tarjeta.';
+    return 'Desde el $date, las normas de los camiones se aplican también a las furgonetas de más de 2,5 t incluido el remolque, en transporte internacional de mercancías y cabotaje. Hacen falta un tacógrafo inteligente de segunda generación y la tarjeta del conductor.';
   }
 
   @override
@@ -2715,7 +2715,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Un día de trabajo tiene conducción u otro trabajo, y en el extranjero también disponibilidad. Los demás días son de descanso. Los países salen de las jornadas de la pantalla de inicio. Los días de trabajo están rellenos y el gris significa sin datos.';
+      'Un día de trabajo es un día con conducción u otro trabajo, y en el extranjero también con disponibilidad. Los demás días son de descanso. Los días de trabajo aparecen rellenos y los grises no tienen datos.';
 
   @override
   String get violationsTitle => 'Infracciones';
@@ -2749,7 +2749,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'En un control en carretera se revisan los registros de 56 días: ese es el tiempo que una infracción sigue en la lista. Añada una explicación mientras recuerde el motivo: atasco, sin plaza de aparcamiento, retraso en la carga. Es una nota para usted: el inspector revisa el tacógrafo y el motivo oficial se escribe a mano en una impresión.';
+      'En un control en carretera se revisan los últimos 56 días: ese es el tiempo que una infracción sigue en la lista. Anote el motivo mientras lo recuerde: atasco, sin sitio para aparcar, espera larga en la carga. Es una nota para usted. Para el inspector, el motivo se escribe a mano en la impresión.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2808,7 +2808,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'La aplicación lee la actividad y los tiempos de un tacógrafo Smart 2 (VDO DTCO 4.1a o posterior). No guarda nada ni cambia nada en el tacógrafo.';
+      'Leemos la actividad y los tiempos de un tacógrafo Smart 2 (VDO DTCO 4.1a o posterior). No cambiamos nada en el tacógrafo.';
 
   @override
   String get tachoStepCard =>

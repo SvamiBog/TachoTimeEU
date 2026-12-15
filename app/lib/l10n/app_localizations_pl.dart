@@ -396,7 +396,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'Odpoczynek musi się skończyć najpóźniej 24 h po początku zmiany. Skrócić go do 9 h można najwyżej trzy razy między odpoczynkami tygodniowymi.';
+      'Zmiana razem z odpoczynkiem musi się zmieścić w 24 h. Odpoczynek możesz skrócić do 9 h najwyżej trzy razy między tygodniowymi.';
 
   @override
   String get dailyRestOngoing => 'Odpoczynek trwa';
@@ -451,7 +451,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Pełny odpoczynek — 11 h bez przerwy. Skrócony — 9 h, do trzech razy między tygodniowymi. Dzielony — 3 + 9 h. Odpoczynek musi się skończyć najpóźniej 24 h po początku zmiany.';
+      'Pełny odpoczynek możesz podzielić: najpierw 3 h, potem 9 h. Skrócić go do 9 h możesz najwyżej trzy razy między tygodniowymi. Zmiana razem z odpoczynkiem musi się zmieścić w 24 h.';
 
   @override
   String get drivingCorrect => 'Popraw jazdę z dnia';
@@ -2020,11 +2020,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Wiedz, ile jeszcze możesz jechać';
+  String get onbWelcomeTitle => 'Ile jeszcze możesz jechać';
 
   @override
   String get onbWelcomeText =>
-      'Liczymy jazdę, przerwy i odpoczynek według przepisów UE i AETR i z wyprzedzeniem ostrzegamy o limitach.';
+      'Liczymy jazdę, przerwy i odpoczynek według przepisów UE i z wyprzedzeniem ostrzegamy o limitach.';
 
   @override
   String get onbStart => 'Zacznij';
@@ -2212,7 +2212,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Włóż kartę na początku zmiany i wyjmij na końcu. Co robiłeś bez karty — pracę, dyspozycyjność czy odpoczynek — wprowadź ręcznie przy następnym włożeniu.';
+      'Włóż kartę na początku zmiany i wyjmij na końcu. Pracę, dyspozycyjność i odpoczynek bez karty wpisz ręcznie, gdy znów ją włożysz.';
 
   @override
   String get guideNewbieApp => 'Aplikacja nie zastępuje tachografu';
@@ -2244,7 +2244,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'Przepisy są takie same jak dla ciężarówek. Od $date obowiązują busy cięższe niż 2,5 t razem z przyczepą — w międzynarodowym przewozie towarów i kabotażu. W takim busie — inteligentny tachograf drugiej generacji, kierowca ma kartę.';
+    return 'Od $date przepisy dla ciężarówek obejmują też busy cięższe niż 2,5 t razem z przyczepą w międzynarodowym przewozie towarów i kabotażu. Potrzebne są inteligentny tachograf drugiej generacji i karta kierowcy.';
   }
 
   @override
@@ -2730,7 +2730,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Dzień roboczy to dzień z jazdą lub inną pracą, a za granicą także z dyspozycyjnością. Pozostałe dni to dni odpoczynku. Kraje bierzemy ze zmian na ekranie głównym. Zamalowane są dni robocze, szare — brak danych.';
+      'Dzień roboczy to dzień z jazdą lub inną pracą, a za granicą także z dyspozycyjnością. Pozostałe dni to dni odpoczynku. Zamalowane są dni robocze, szare — brak danych.';
 
   @override
   String get violationsTitle => 'Naruszenia';
@@ -2766,7 +2766,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'Podczas kontroli drogowej sprawdza się zapisy z 56 dni — tyle naruszenie zostaje na liście. Dodaj wyjaśnienie, póki pamiętasz przyczynę: korek, brak miejsca na parkingu, opóźniony załadunek. To notatka dla Ciebie: inspektor sprawdza tachograf, a oficjalnie przyczynę wpisuje się odręcznie na wydruku.';
+      'Podczas kontroli drogowej sprawdzają ostatnie 56 dni — tyle naruszenie zostaje na liście. Zapisz przyczynę, póki pamiętasz: korek, brak miejsca na parkingu, długi załadunek. To notatka dla Ciebie, a dla inspektora przyczynę wpisuje się odręcznie na wydruku.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2826,7 +2826,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'Aplikacja odczytuje tryb i czas z tachografu Smart 2 (VDO DTCO 4.1a i nowsze). Niczego nie zapisuje i niczego nie zmienia w tachografie.';
+      'Odczytujemy tryb i czas z tachografu Smart 2 (VDO DTCO 4.1a i nowsze). W tachografie niczego nie zmieniamy.';
 
   @override
   String get tachoStepCard => 'Włóż kartę kierowcy do tachografu.';
@@ -3113,7 +3113,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get tachoUnverified =>
-      'Ten tachograf nie został jeszcze sprawdzony z TachoGo: pokażemy dane, ale nie będziemy według nich prowadzić dziennika. Porównaj liczby z ekranem tachografu; jeśli coś się nie zgadza, zgłoś problem.';
+      'Tego tachografu jeszcze nie sprawdzano z TachoGo: pokażemy dane, ale nie będziemy według nich prowadzić dziennika. Porównaj liczby z ekranem tachografu. Jeśli się nie zgadzają, zgłoś problem.';
 
   @override
   String get tachoSoftware => 'Wersja oprogramowania';

@@ -1,36 +1,27 @@
-TachoGo calculează timpul de conducere și de repaus după regulile UE 561/2006 și AETR — pentru șoferii de camioane, autocare și dube de 2,5–3,5 t. Schimbați activitatea ca pe tahograf, iar aplicația arată cât a mai rămas până la pauză, sfârșitul turei și repausul săptămânal și vă avertizează din timp.
+TachoGo calculează timpul de conducere și de repaus: cât mai puteți conduce, când aveți nevoie de pauză și când să încheiați tura. Pentru șoferii de camioane, autocare și dube de 2,5–3,5 t în curse prin Europa. Schimbați activitatea ca pe tahograf, restul îl calculează TachoGo.
 
-Cât a mai rămas — pe ecranul principal
-• Conducere continuă 4:30 și pauză de 45 de minute, se poate 15 + 30
-• Conducere zilnică 9 ore, de două ori pe săptămână 10
-• 56 de ore pe săptămână și 90 în două săptămâni
-• Ziua de lucru: cât a mai rămas până la 13 și până la 15 ore
-• Repaus zilnic 11 ore, redus 9, fracționat 3 + 9
-• Repaus săptămânal 45 de ore sau redus 24, compensarea datorată și termenul ei
+Pe ecranul principal
+• Cât mai e până la pauză: 45 de minute continuu sau 15 + 30
+• Cât mai puteți conduce azi, săptămâna aceasta și pe două săptămâni
+• Când să încheiați ziua de lucru și cât să vă odihniți
+• Când e timpul pentru repausul săptămânal
 • Echipaj de doi șoferi, feribot și tren
 
-Avertizează din timp
-Cu 15, 30 sau 60 de minute înainte de pauză și de sfârșitul zilei de lucru, la depășirea unei limite, când repausul este complet și când trebuie descărcat cardul șoferului. Notificările vin chiar dacă aplicația este închisă.
+Vă avertizăm cu 15, 30 sau 60 de minute înainte de pauză și de sfârșitul zilei de lucru, chiar dacă aplicația este închisă.
 
 Jurnal și raport
-Tot istoricul pe săptămâni și zile: conducere, muncă, repaus, țările de început și de sfârșit ale turei conform Pachetului mobilitate. Nu ați schimbat activitățile? La sfârșitul zilei introduceți totalul de conducere. Raport PDF sau CSV pentru o săptămână, 28 sau 56 de zile — în limba dorită, de exemplu în limba țării în care sunteți controlat.
+Toate turele pe zile și săptămâni. Ați uitat să schimbați activitatea? La sfârșitul zilei introduceți totalul de conducere. Raport PDF sau CSV pentru 28 sau 56 de zile, în limba țării în care sunteți controlat.
 
-Detectarea automată a conducerii
-Opțional. Porniți — „Conducere”, stați 3 minute — „Altă muncă”. Semaforul și ambuteiajul nu întrerup conducerea. Coordonatele nu se salvează și nu se trimit nicăieri.
+Activitatea se poate schimba singură: porniți — conducere. Stați 3 minute — altă muncă. Coordonatele nu se salvează.
 
-Restricții de circulație pentru camioane
-Harta Europei: unde e restricție acum și astăzi, regulile din 31 de țări — weekenduri, sărbători, restricții de vară — după ora locală a țării. Regulile se verifică o dată pe zi; fără internet se folosesc ultimele descărcate.
+Restricții de circulație pentru camioane: harta Europei, unde e restricție acum și unde urmează. Weekenduri, sărbători și restricții de vară în 31 de țări.
 
-Simplu și sigur
-• Fără internet, fără cont, fără reclame
-• Butoane mari — comode și cu mănuși
-• 14 limbi: română, rusă, ucraineană, poloneză, georgiană, uzbecă, engleză, germană, franceză, spaniolă, italiană, neerlandeză, cehă, slovacă
-• Reguli pe înțelesul tuturor și verificarea: se aplică dubei dumneavoastră?
+Fără internet, fără cont și fără reclame. Butoane mari — le puteți apăsa și cu mănuși. 14 limbi, printre care română, ucraineană, poloneză, georgiană și uzbecă.
 
 Gratuit și Premium
-Gratuit: activitățile, toate cronometrele și avertizările, „Încheie ziua”, jurnalul, restricțiile de azi. Premium: editarea jurnalului, rapoarte PDF și CSV, transfer pe alt telefon, calendarul restricțiilor. Cât timp durează testul închis, Premium este gratuit pentru toți.
+Gratuit: activitățile, cronometrele, avertizările, „Încheie ziua”, jurnalul, restricțiile de azi. Premium: editarea jurnalului, rapoarte PDF și CSV, transfer pe alt telefon, calendarul restricțiilor. Cât timp durează testul închis, Premium este gratuit pentru toți.
 
 Surse
-TachoGo este o aplicație independentă: nu este afiliată autorităților UE sau ale statelor europene și nu le reprezintă. Limitele urmează Regulamentul (CE) nr. 561/2006 (textul oficial: https://eur-lex.europa.eu/eli/reg/2006/561/oj) și Acordul AETR. Restricțiile de circulație urmează site-urile oficiale ale țărilor, linkurile sunt în aplicație.
+TachoGo este o aplicație independentă: nu este afiliată autorităților și nu le reprezintă. Regulile urmează Regulamentul (CE) nr. 561/2006 și Acordul AETR, textul oficial: https://eur-lex.europa.eu/eli/reg/2006/561/oj. Restricțiile sunt preluate de pe site-urile oficiale ale țărilor, linkurile sunt în aplicație.
 
-TachoGo vă ajută să vă planificați timpul, dar nu înlocuiește tahograful și nu este o înregistrare oficială. La control contează datele tahografului și ale cardului șoferului.
+TachoGo vă ajută să vă planificați timpul, dar nu înlocuiește tahograful. Nu este o înregistrare oficială: la control contează datele tahografului și ale cardului șoferului.

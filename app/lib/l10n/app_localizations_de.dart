@@ -393,7 +393,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'Die Ruhezeit muss spätestens 24 Std. nach Schichtbeginn enden. Auf 9 Std. reduzieren dürfen Sie sie höchstens dreimal zwischen zwei wöchentlichen Ruhezeiten.';
+      'Schicht und Ruhezeit müssen zusammen in 24 Std. passen. Auf 9 Std. reduzieren dürfen Sie die Ruhezeit höchstens dreimal zwischen zwei wöchentlichen Ruhezeiten.';
 
   @override
   String get dailyRestOngoing => 'Ruhezeit läuft';
@@ -449,7 +449,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Regelmäßige Ruhezeit: 11 Std. am Stück. Reduziert: 9 Std., bis zu dreimal zwischen zwei wöchentlichen Ruhezeiten. Aufgeteilt: 3 + 9 Std. Die Ruhezeit muss spätestens 24 Std. nach Schichtbeginn enden.';
+      'Die regelmäßige Ruhezeit dürfen Sie aufteilen: erst 3 Std., dann 9 Std. Eine Reduzierung auf 9 Std. ist höchstens dreimal zwischen zwei wöchentlichen Ruhezeiten erlaubt. Schicht und Ruhezeit müssen zusammen in 24 Std. passen.';
 
   @override
   String get drivingCorrect => 'Tageslenkzeit korrigieren';
@@ -2010,11 +2010,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Wissen, wie lange Sie noch fahren dürfen';
+  String get onbWelcomeTitle => 'Wie lange Sie noch fahren dürfen';
 
   @override
   String get onbWelcomeText =>
-      'Wir berechnen Lenkzeit, Pausen und Ruhezeiten nach den EU- und AETR-Regeln und warnen rechtzeitig vor Limits.';
+      'Wir berechnen Lenkzeit, Pausen und Ruhezeiten nach EU-Regeln und warnen rechtzeitig vor Limits.';
 
   @override
   String get onbStart => 'Los geht’s';
@@ -2202,7 +2202,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Stecken Sie die Karte bei Schichtbeginn ein und ziehen Sie sie am Ende. Was Sie ohne Karte gemacht haben — Arbeit, Bereitschaft oder Ruhe —, tragen Sie beim nächsten Einstecken manuell nach.';
+      'Stecken Sie die Karte bei Schichtbeginn ein und ziehen Sie sie am Ende. Arbeit, Bereitschaft und Ruhe ohne Karte tragen Sie beim nächsten Einstecken manuell nach.';
 
   @override
   String get guideNewbieApp => 'Die App ersetzt den Fahrtenschreiber nicht';
@@ -2234,7 +2234,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'Die Regeln sind dieselben wie für Lkw. Ab $date gelten sie für Transporter über 2,5 t einschließlich Anhänger — im grenzüberschreitenden Güterverkehr und in der Kabotage. In einem solchen Transporter ist ein intelligenter Fahrtenschreiber der zweiten Generation, der Fahrer hat eine Fahrerkarte.';
+    return 'Ab $date gelten die Regeln für Lkw auch für Transporter über 2,5 t einschließlich Anhänger, im grenzüberschreitenden Güterverkehr und in der Kabotage. Nötig sind ein intelligenter Fahrtenschreiber der zweiten Generation und eine Fahrerkarte.';
   }
 
   @override
@@ -2725,7 +2725,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Ein Arbeitstag hat Lenken oder andere Arbeit, im Ausland auch Bereitschaft. Die übrigen Tage sind Ruhetage. Die Länder kommen aus den Schichten auf dem Startbildschirm. Arbeitstage sind ausgefüllt, grau heißt keine Daten.';
+      'Ein Arbeitstag ist ein Tag mit Lenken oder anderer Arbeit, im Ausland auch mit Bereitschaft. Die übrigen Tage sind Ruhetage. Arbeitstage sind ausgefüllt, grau heißt keine Daten.';
 
   @override
   String get violationsTitle => 'Verstöße';
@@ -2759,7 +2759,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'Bei einer Straßenkontrolle werden die Aufzeichnungen von 56 Tagen geprüft — so lange bleibt ein Verstoß in der Liste. Fügen Sie eine Erklärung hinzu, solange Sie den Grund noch wissen: Stau, kein Parkplatz, Verzögerung beim Beladen. Das ist eine Notiz für Sie selbst: Der Kontrolleur prüft den Tachografen, offiziell wird der Grund handschriftlich auf einem Ausdruck vermerkt.';
+      'Bei einer Straßenkontrolle werden die letzten 56 Tage geprüft, und so lange bleibt ein Verstoß in der Liste. Notieren Sie den Grund, solange Sie ihn noch wissen: Stau, kein Parkplatz, lange Ladezeit. Die Notiz ist für Sie selbst. Für die Kontrolle schreibt man den Grund von Hand auf den Ausdruck.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2817,7 +2817,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'Die App liest Tätigkeit und Zeiten aus einem Smart-2-Fahrtenschreiber (VDO DTCO 4.1a oder neuer). Sie speichert nichts und ändert nichts am Fahrtenschreiber.';
+      'Wir lesen Tätigkeit und Zeiten aus einem Smart-2-Fahrtenschreiber (VDO DTCO 4.1a oder neuer). Am Fahrtenschreiber ändern wir nichts.';
 
   @override
   String get tachoStepCard =>

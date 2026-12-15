@@ -1,5 +1,5 @@
 Cuánto falta para la pausa|y para el final de la jornada, en la pantalla principal
-Jornada: hasta 13 y 15 horas|Sepa cuándo terminar la jornada
+Jornada: hasta 13 y 15 horas|Cuándo terminar la jornada
 Cuánto puede conducir aún|Hoy, esta semana y en dos semanas
 Pausa de 45 minutos o 15 + 30|Vea qué parte ya cuenta
 Registro por semanas y días|¿Sin cambios? Introduzca el total del día
