@@ -393,7 +393,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'Le repos doit se terminer au plus tard 24 h après le début du poste. Vous pouvez le réduire à 9 h au plus trois fois entre deux repos hebdomadaires.';
+      'Le poste et le repos doivent tenir ensemble en 24 h. Vous pouvez réduire le repos à 9 h jusqu’à trois fois entre deux repos hebdomadaires.';
 
   @override
   String get dailyRestOngoing => 'Repos en cours';
@@ -449,7 +449,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Repos normal : 11 h d’affilée. Réduit : 9 h, jusqu’à trois fois entre deux repos hebdomadaires. Fractionné : 3 + 9 h. Le repos doit se terminer au plus tard 24 h après le début du poste.';
+      'Le repos normal peut se fractionner : d’abord 3 h, puis 9 h. Vous pouvez le réduire à 9 h jusqu’à trois fois entre deux repos hebdomadaires. Le poste et le repos doivent tenir ensemble en 24 h.';
 
   @override
   String get drivingCorrect => 'Corriger la conduite du jour';
@@ -2005,12 +2005,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle =>
-      'Sachez combien de temps vous pouvez encore conduire';
+  String get onbWelcomeTitle => 'Le temps de conduite qu’il vous reste';
 
   @override
   String get onbWelcomeText =>
-      'Nous calculons la conduite, les pauses et le repos selon les règles de l’UE et de l’AETR et avertissons des limites à l’avance.';
+      'Nous calculons la conduite, les pauses et le repos selon les règles de l’UE et vous prévenons avant chaque limite.';
 
   @override
   String get onbStart => 'Commencer';
@@ -2198,7 +2197,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Insérez la carte au début du poste et retirez-la à la fin. Ce que vous avez fait sans carte — travail, disponibilité ou repos — saisissez-le manuellement à la prochaine insertion.';
+      'Insérez la carte au début du poste et retirez-la à la fin. À la prochaine insertion, saisissez à la main le travail, la disponibilité et le repos effectués sans carte.';
 
   @override
   String get guideNewbieApp => 'L’application ne remplace pas le tachygraphe';
@@ -2230,7 +2229,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'Les règles sont les mêmes que pour les camions. Depuis le $date, elles s’appliquent aux utilitaires de plus de 2,5 t remorque comprise — en transport international de marchandises et en cabotage. Un tel utilitaire a un tachygraphe intelligent de deuxième génération, le conducteur a une carte.';
+    return 'Depuis le $date, les règles des camions s’appliquent aussi aux utilitaires de plus de 2,5 t remorque comprise, en transport international de marchandises et en cabotage. Il faut un tachygraphe intelligent de deuxième génération et une carte conducteur.';
   }
 
   @override
@@ -2722,7 +2721,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Un jour de travail comporte de la conduite ou un autre travail, et à l’étranger aussi de la disponibilité. Les autres jours sont des jours de repos. Les pays viennent des postes de l’écran d’accueil. Les jours de travail sont pleins, le gris signifie pas de données.';
+      'Un jour de travail est un jour de conduite ou d’autre travail, et à l’étranger aussi de disponibilité. Les autres jours sont des jours de repos. Les jours de travail sont remplis, les jours gris n’ont pas de données.';
 
   @override
   String get violationsTitle => 'Infractions';
@@ -2756,7 +2755,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'Lors d’un contrôle routier, on vérifie les enregistrements de 56 jours — c’est le temps qu’une infraction reste dans la liste. Ajoutez une explication tant que vous vous souvenez de la raison : embouteillage, pas de place de stationnement, retard au chargement. C’est un pense-bête pour vous : le contrôleur vérifie le tachygraphe, et la raison officielle s’écrit à la main sur un ticket imprimé.';
+      'Lors d’un contrôle routier, on vérifie les 56 derniers jours : c’est le temps qu’une infraction reste dans la liste. Notez la raison tant que vous vous en souvenez : embouteillage, pas de place sur le parking, chargement trop long. C’est un pense-bête pour vous. Pour le contrôleur, la raison s’écrit à la main sur le ticket imprimé.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2814,7 +2813,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'L’application lit l’activité et les temps d’un tachygraphe Smart 2 (VDO DTCO 4.1a ou plus récent). Elle n’enregistre rien et ne modifie rien dans le tachygraphe.';
+      'Nous lisons l’activité et les temps d’un tachygraphe Smart 2 (VDO DTCO 4.1a ou plus récent). Nous ne modifions rien dans le tachygraphe.';
 
   @override
   String get tachoStepCard =>

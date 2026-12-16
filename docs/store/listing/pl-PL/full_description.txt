@@ -1,36 +1,27 @@
-TachoGo liczy czas jazdy i odpoczynku kierowcy według przepisów UE 561/2006 i umowy AETR — dla kierowców ciężarówek, autobusów i busów 2,5–3,5 t. Przełączaj czynności jak na tachografie, a aplikacja pokaże, ile zostało do przerwy, końca zmiany i odpoczynku tygodniowego, i ostrzeże z wyprzedzeniem.
+TachoGo liczy czas jazdy i odpoczynku kierowcy: ile jeszcze możesz jechać, kiedy potrzebna przerwa i kiedy kończyć zmianę. Dla kierowców ciężarówek, autobusów i busów 2,5–3,5 t w trasach po Europie. Przełączaj czynności jak na tachografie, a resztę policzy TachoGo.
 
-Ile zostało — na ekranie głównym
-• Jazda ciągła 4:30 i przerwa 45 minut, można 15 + 30
-• Dzienny czas jazdy 9 godzin, dwa razy w tygodniu 10
-• 56 godzin w tygodniu i 90 w dwóch tygodniach
-• Dzień pracy: ile zostało do 13 i do 15 godzin
-• Odpoczynek dobowy 11 godzin, skrócony 9, dzielony 3 + 9
-• Odpoczynek tygodniowy 45 godzin lub skrócony 24, rekompensata i jej termin
+Na ekranie głównym
+• Ile do przerwy: 45 minut ciągiem lub 15 + 30
+• Ile jeszcze możesz jechać dziś, w tym tygodniu i w ciągu dwóch tygodni
+• Kiedy kończyć dzień pracy i ile odpoczywać
+• Kiedy czas na odpoczynek tygodniowy
 • Załoga dwuosobowa, prom i pociąg
 
-Ostrzega z wyprzedzeniem
-15, 30 lub 60 minut przed przerwą i końcem dnia pracy, przy naruszeniu, gdy odpoczynek jest zaliczony i gdy trzeba zgrać kartę kierowcy. Powiadomienia przychodzą, nawet gdy aplikacja jest zamknięta.
+Ostrzeżemy 15, 30 lub 60 minut przed przerwą i końcem dnia pracy, nawet gdy aplikacja jest zamknięta.
 
 Dziennik i raport
-Cała historia według tygodni i dni: jazda, praca, odpoczynek, kraje rozpoczęcia i zakończenia zmiany zgodnie z pakietem mobilności. Nie przełączałeś czynności — na koniec dnia wpisz łączny czas jazdy. Raport PDF lub CSV za tydzień, 28 lub 56 dni — w wybranym języku, np. w języku kraju kontroli.
+Wszystkie zmiany według dni i tygodni. Zapomniałeś przełączyć czynność? Na koniec dnia wpisz łączny czas jazdy. Raport PDF lub CSV za 28 lub 56 dni, w języku kraju, w którym jest kontrola.
 
-Automatyczne wykrywanie jazdy
-Opcjonalnie. Ruszasz — „Jazda”, stoisz 3 minuty — „Inna praca”. Światła i korek nie przerywają jazdy. Współrzędne nie są zapisywane ani nigdzie wysyłane.
+Czynność może przełączać się sama: ruszasz — jazda. Stoisz 3 minuty — inna praca. Współrzędne nie są zapisywane.
 
-Zakazy ruchu ciężarówek
-Mapa Europy: gdzie zakaz obowiązuje teraz i dziś, przepisy 31 krajów — weekendy, święta, zakazy wakacyjne — według czasu lokalnego kraju. Przepisy są sprawdzane raz na dobę, bez internetu działają ostatnio pobrane.
+Zakazy ruchu ciężarówek: mapa Europy, gdzie zakaz obowiązuje teraz i gdzie wkrótce. Weekendy, święta i zakazy wakacyjne w 31 krajach.
 
-Prosto i niezawodnie
-• Bez internetu, bez konta, bez reklam
-• Duże przyciski — wygodne w rękawicach
-• 14 języków: polski, ukraiński, rosyjski, rumuński, gruziński, uzbecki, angielski, niemiecki, francuski, hiszpański, włoski, niderlandzki, czeski, słowacki
-• Przepisy prostymi słowami i sprawdzenie, czy dotyczą Twojego busa
+Bez internetu, bez konta i bez reklam. Duże przyciski — można je naciskać w rękawicach. 14 języków, w tym polski, ukraiński, rumuński, gruziński i uzbecki.
 
 Za darmo i Premium
-Za darmo: czynności, wszystkie liczniki i ostrzeżenia, „Zakończ dzień”, dziennik, zakazy na dziś. Premium: edycja dziennika, raporty PDF i CSV, przeniesienie na inny telefon, kalendarz zakazów. Dopóki trwa test zamknięty, Premium jest dla wszystkich za darmo.
+Za darmo: czynności, liczniki, ostrzeżenia, „Zakończ dzień”, dziennik, zakazy na dziś. Premium: edycja dziennika, raporty PDF i CSV, przeniesienie na inny telefon, kalendarz zakazów. Dopóki trwa test zamknięty, Premium jest dla wszystkich za darmo.
 
 Źródła
-TachoGo to niezależna aplikacja: nie jest powiązana z organami władzy UE ani państw Europy i ich nie reprezentuje. Limity — według rozporządzenia (WE) nr 561/2006 (tekst urzędowy: https://eur-lex.europa.eu/eli/reg/2006/561/oj) i umowy AETR. Zakazy ruchu — według oficjalnych stron państw, linki do nich są w aplikacji.
+TachoGo to niezależna aplikacja: nie jest powiązana z organami władzy i ich nie reprezentuje. Przepisy — według rozporządzenia (WE) nr 561/2006 i umowy AETR, tekst urzędowy: https://eur-lex.europa.eu/eli/reg/2006/561/oj. Zakazy — z oficjalnych stron państw, linki są w aplikacji.
 
-TachoGo pomaga planować czas, ale nie zastępuje tachografu i nie jest oficjalnym zapisem. Podczas kontroli liczą się dane z tachografu i karty kierowcy.
+TachoGo pomaga planować czas, ale nie zastępuje tachografu. To nie jest oficjalny zapis: podczas kontroli liczą się dane z tachografu i karty kierowcy.

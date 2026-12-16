@@ -391,7 +391,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'Il riposo deve terminare al più tardi 24 h dopo l’inizio del turno. Puoi ridurlo a 9 h al massimo tre volte tra due riposi settimanali.';
+      'Turno e riposo insieme devono rientrare in 24 h. Puoi ridurre il riposo a 9 h fino a tre volte tra due riposi settimanali.';
 
   @override
   String get dailyRestOngoing => 'Riposo in corso';
@@ -447,7 +447,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Riposo regolare: 11 h consecutive. Ridotto: 9 h, fino a tre volte tra due riposi settimanali. Frazionato: 3 + 9 h. Il riposo deve terminare al più tardi 24 h dopo l’inizio del turno.';
+      'Il riposo regolare si può frazionare: prima 3 h, poi 9 h. Puoi ridurlo a 9 h fino a tre volte tra due riposi settimanali. Turno e riposo insieme devono rientrare in 24 h.';
 
   @override
   String get drivingCorrect => 'Correggi la guida del giorno';
@@ -1998,11 +1998,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Sai sempre quanto puoi ancora guidare';
+  String get onbWelcomeTitle => 'Quanto puoi ancora guidare';
 
   @override
   String get onbWelcomeText =>
-      'Calcoliamo guida, pause e riposo secondo le regole UE e AETR e avvisiamo dei limiti in anticipo.';
+      'Calcoliamo guida, pause e riposo secondo le regole UE e ti avvisiamo in anticipo dei limiti.';
 
   @override
   String get onbStart => 'Inizia';
@@ -2187,7 +2187,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Inserisci la carta a inizio turno e toglila alla fine. Quello che hai fatto senza carta — lavoro, disponibilità o riposo — inseriscilo a mano al prossimo inserimento.';
+      'Inserisci la carta a inizio turno e toglila alla fine. Quando la reinserisci, aggiungi a mano lavoro, disponibilità e riposo fatti senza carta.';
 
   @override
   String get guideNewbieApp => 'L’app non sostituisce il tachigrafo';
@@ -2219,7 +2219,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'Le regole sono le stesse dei camion. Dal $date valgono per i furgoni oltre 2,5 t compreso il rimorchio — nel trasporto internazionale di merci e nel cabotaggio. Un furgone così ha un tachigrafo intelligente di seconda generazione, il conducente ha la carta.';
+    return 'Dal $date le regole dei camion valgono anche per i furgoni oltre 2,5 t rimorchio compreso, nel trasporto internazionale di merci e nel cabotaggio. Servono un tachigrafo intelligente di seconda generazione e la carta del conducente.';
   }
 
   @override
@@ -2705,7 +2705,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Un giorno lavorativo ha guida o altro lavoro, e all’estero anche disponibilità. Gli altri giorni sono di riposo. I paesi vengono dai turni nella schermata principale. I giorni lavorativi sono pieni, il grigio significa senza dati.';
+      'È lavorativo un giorno con guida o altre mansioni, all’estero anche con disponibilità. Gli altri sono giorni di riposo. I giorni lavorativi sono colorati, quelli grigi sono senza dati.';
 
   @override
   String get violationsTitle => 'Infrazioni';
@@ -2739,7 +2739,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'In un controllo su strada si guardano le registrazioni di 56 giorni: per questo tempo un’infrazione resta nell’elenco. Aggiungi una spiegazione finché ricordi il motivo: coda, nessun posto nel parcheggio, ritardo al carico. È un promemoria per te: l’ispettore controlla il tachigrafo, e il motivo ufficiale si scrive a mano su una stampa.';
+      'Ai controlli su strada si guardano gli ultimi 56 giorni: per tutto questo tempo l’infrazione resta nell’elenco. Scrivi il motivo finché lo ricordi: coda, parcheggio pieno, lunga attesa al carico. È un promemoria per te, mentre per l’ispettore il motivo si scrive a mano sulla stampa.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2797,7 +2797,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'L’app legge attività e tempi da un tachigrafo Smart 2 (VDO DTCO 4.1a o successivo). Non salva nulla e non modifica nulla nel tachigrafo.';
+      'Leggiamo attività e tempi da un tachigrafo Smart 2 (VDO DTCO 4.1a o successivo). Nel tachigrafo non cambiamo nulla.';
 
   @override
   String get tachoStepCard =>
@@ -3086,7 +3086,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tachoUnverified =>
-      'Questo tachigrafo non è ancora stato provato con TachoGo: mostriamo i suoi dati, ma non teniamo il registro in base a essi. Confronta i valori con il display del tachigrafo e, se qualcosa non torna, segnala un problema.';
+      'Questo tachigrafo non è ancora stato provato con TachoGo: mostriamo i dati, ma non li usiamo per il registro. Confronta i valori con il display del tachigrafo e, se qualcosa non torna, segnala un problema.';
 
   @override
   String get tachoSoftware => 'Versione software';

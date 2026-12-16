@@ -394,7 +394,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'Odpočinek musí skončit nejpozději 24 h od začátku směny. Zkrátit ho na 9 h můžete nejvýše třikrát mezi dvěma týdenními odpočinky.';
+      'Směna i s odpočinkem se musí vejít do 24 h. Zkrátit odpočinek na 9 h můžete nejvýše třikrát mezi dvěma týdenními odpočinky.';
 
   @override
   String get dailyRestOngoing => 'Odpočinek probíhá';
@@ -450,7 +450,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Běžný odpočinek: 11 h v kuse. Zkrácený: 9 h, až třikrát mezi dvěma týdenními odpočinky. Rozdělený: 3 + 9 h. Odpočinek musí skončit nejpozději 24 h od začátku směny.';
+      'Běžný odpočinek můžete rozdělit: nejdřív 3 h, pak 9 h. Zkrátit ho na 9 h můžete nejvýše třikrát mezi dvěma týdenními odpočinky. Směna i s odpočinkem se musí vejít do 24 h.';
 
   @override
   String get drivingCorrect => 'Opravit řízení za den';
@@ -2014,11 +2014,11 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Víte, jak dlouho ještě smíte řídit';
+  String get onbWelcomeTitle => 'Jak dlouho ještě smíte řídit';
 
   @override
   String get onbWelcomeText =>
-      'Počítáme řízení, přestávky a odpočinek podle pravidel EU a AETR a předem upozorňujeme na limity.';
+      'Počítáme řízení, přestávky a odpočinek podle pravidel EU a předem upozorňujeme na limity.';
 
   @override
   String get onbStart => 'Začít';
@@ -2206,7 +2206,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Kartu vložte na začátku směny a vyjměte na konci. Co jste dělali bez karty — práci, pohotovost nebo odpočinek — zadejte ručně při dalším vložení.';
+      'Kartu vložte na začátku směny a vyjměte na konci. Práci, pohotovost a odpočinek bez karty zadejte ručně při dalším vložení.';
 
   @override
   String get guideNewbieApp => 'Aplikace nenahrazuje tachograf';
@@ -2238,7 +2238,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'Pravidla jsou stejná jako pro nákladní vozy. Od $date platí pro dodávky těžší než 2,5 t včetně přívěsu — v mezinárodní přepravě zboží a v kabotáži. V takové dodávce je inteligentní tachograf druhé generace, řidič má kartu.';
+    return 'Od $date platí pravidla pro nákladní vozy i pro dodávky těžší než 2,5 t včetně přívěsu, a to v mezinárodní přepravě zboží a v kabotáži. Potřebujete inteligentní tachograf druhé generace a kartu řidiče.';
   }
 
   @override
@@ -2724,7 +2724,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Pracovní den je den s řízením nebo jinou prací, v zahraničí i s pohotovostí. Ostatní dny jsou dny volna. Země bereme ze směn na hlavní obrazovce. Pracovní dny jsou vyplněné, šedé znamenají žádná data.';
+      'Pracovní den je den s řízením nebo jinou prací, v zahraničí i s pohotovostí. Ostatní dny jsou dny volna. Pracovní dny jsou vybarvené, šedé jsou bez dat.';
 
   @override
   String get violationsTitle => 'Porušení';
@@ -2759,7 +2759,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'Při silniční kontrole se kontrolují záznamy za 56 dní — tak dlouho zůstává porušení v seznamu. Připište vysvětlení, dokud si pamatujete důvod: kolona, žádné místo na parkovišti, zdržení při nakládce. Je to poznámka pro vás: inspektor kontroluje tachograf a oficiálně se důvod píše ručně na výtisk.';
+      'Při silniční kontrole se dívají na posledních 56 dní — tak dlouho zůstává porušení v seznamu. Zapište si důvod, dokud si ho pamatujete: kolona, plné parkoviště, dlouhá nakládka. Je to poznámka pro vás. Pro inspektora se důvod píše ručně na výtisk.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2819,7 +2819,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'Aplikace čte režim a časy z tachografu Smart 2 (VDO DTCO 4.1a a novější). Nic neukládá a v tachografu nic nemění.';
+      'Čteme režim a časy z tachografu Smart 2 (VDO DTCO 4.1a a novější). V tachografu nic neměníme.';
 
   @override
   String get tachoStepCard => 'Vložte kartu řidiče do tachografu.';

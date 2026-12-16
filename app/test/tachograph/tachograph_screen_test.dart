@@ -57,7 +57,7 @@ void main() {
       await pump(tester, FakeTachographPlatform());
       expect(find.text('Тахограф по Bluetooth'), findsOneWidget);
       expect(find.text('Бета · только чтение'), findsOneWidget);
-      expect(find.textContaining('Ничего не сохраняет'), findsOneWidget);
+      expect(find.textContaining('ничего не меняем'), findsOneWidget);
       expect(find.textContaining('карту водителя'), findsOneWidget);
       // Порядок из руководства DTCO: сопряжение в настройках, потом поиск
       expect(find.textContaining('Bluetooth → сопряжение'), findsOneWidget);
@@ -238,7 +238,7 @@ void main() {
 
   group('BT-32: шаги Stoneridge SE5000', () {
     testWidgets('начало: VDO по умолчанию; «Stoneridge» — пять шагов SE5000 '
-        'и «ещё не проверен»', (tester) async {
+        'и «ещё не проверяли»', (tester) async {
       await pump(tester, FakeTachographPlatform());
       expect(find.text('ВАШ ТАХОГРАФ'), findsOneWidget);
       expect(find.text('DTCO 4.1a'), findsOneWidget);
@@ -250,7 +250,7 @@ void main() {
       expect(find.textContaining('Включить Bluetooth'), findsOneWidget);
       expect(find.textContaining('Сопрячь новое устройство'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.textContaining('ещё не проверен'),
+        find.textContaining('ещё не проверяли'),
         200,
         scrollable: find.byType(Scrollable).first,
       );

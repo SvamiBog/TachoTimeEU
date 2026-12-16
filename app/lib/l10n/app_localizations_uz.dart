@@ -392,7 +392,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'Dam olish smena boshlanganidan koʻpi bilan 24 soat ichida tugashi kerak. Uni 9 soatgacha haftalik dam olishlar orasida koʻpi bilan uch marta qisqartirish mumkin.';
+      'Smena dam olish bilan birga 24 soatga sigʻishi kerak. Dam olishni haftalik dam olishlar orasida uch martagacha 9 soatga qisqartirish mumkin.';
 
   @override
   String get dailyRestOngoing => 'Dam olish davom etmoqda';
@@ -448,7 +448,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Toʻliq dam olish — ketma-ket 11 soat. Qisqartirilgan — 9 soat, haftalik dam olishlar orasida uch martagacha. Boʻlingan — 3 + 9 soat. Dam olish smena boshlanganidan koʻpi bilan 24 soat ichida tugashi kerak.';
+      'Toʻliq dam olishni boʻlish mumkin: avval 3 soat, keyin 9 soat. Haftalik dam olishlar orasida uni uch martagacha 9 soatga qisqartirish mumkin. Smena dam olish bilan birga 24 soatga sigʻishi kerak.';
 
   @override
   String get drivingCorrect => 'Kunlik haydashni tuzatish';
@@ -1999,11 +1999,11 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Yana qancha haydash mumkinligini biling';
+  String get onbWelcomeTitle => 'Yana qancha haydash mumkin';
 
   @override
   String get onbWelcomeText =>
-      'Haydash, tanaffus va dam olishni YeI va AETR qoidalari boʻyicha hisoblaymiz va limitlar haqida oldindan ogohlantiramiz.';
+      'Haydash, tanaffus va dam olishni YeI qoidalari boʻyicha hisoblaymiz va limitlar haqida oldindan ogohlantiramiz.';
 
   @override
   String get onbStart => 'Boshlash';
@@ -2190,7 +2190,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Kartani smena boshida qoʻying va oxirida chiqaring. Kartasiz nima qilganingizni — ish, tayyorlik yoki dam olishni — keyingi qoʻyishda qoʻlda kiriting.';
+      'Kartani smena boshida qoʻying va oxirida chiqaring. Kartasiz ish, tayyorlik va dam olishni keyingi qoʻyishda qoʻlda kiriting.';
 
   @override
   String get guideNewbieApp => 'Ilova taxograf oʻrnini bosmaydi';
@@ -2222,7 +2222,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'Qoidalar yuk mashinalari bilan bir xil. $date dan ular tirkama bilan birga 2,5 t dan ogʻir furgonlarga amal qiladi — xalqaro yuk tashish va kabotajda. Bunday furgonda — ikkinchi avlod aqlli taxografi, haydovchida — karta.';
+    return '$date dan xalqaro yuk tashish va kabotajda yuk mashinalari qoidalari tirkama bilan birga 2,5 t dan ogʻir furgonlarga ham amal qiladi. Ikkinchi avlod aqlli taxografi va haydovchi kartasi kerak.';
   }
 
   @override
@@ -2711,7 +2711,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Ish kuni — haydash yoki boshqa ish boʻlgan kun, chet elda esa tayyorlik ham. Qolgan kunlar — dam olish kunlari. Mamlakatlarni bosh ekrandagi smenalardan olamiz. Ish kunlari boʻyalgan, kulrang — maʼlumot yoʻq.';
+      'Ish kuni — haydash yoki boshqa ish boʻlgan kun, chet elda esa tayyorlik ham. Qolgan kunlar — dam olish kunlari. Ish kunlari boʻyalgan, kulrang — maʼlumot yoʻq.';
 
   @override
   String get violationsTitle => 'Qoidabuzarliklar';
@@ -2745,7 +2745,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'Yoʻldagi tekshiruvda 56 kunlik yozuvlar koʻriladi — qoidabuzarlik roʻyxatda shuncha turadi. Sababi esingizda ekan, izoh qoʻshing: tirbandlik, toʻxtash joyida joy yoʻq edi, yuklashda kechikish. Bu oʻzingiz uchun eslatma: inspektor taxografni tekshiradi, rasman esa sabab taxograf chiqargan qogʻozga qoʻlda yoziladi.';
+      'Yoʻldagi tekshiruvda oxirgi 56 kun koʻriladi — qoidabuzarlik roʻyxatda shuncha turadi. Sababini esingizdan chiqmasidan yozib qoʻying: tirbandlik, toʻxtash joyi band edi, yuklash choʻzildi. Bu oʻzingiz uchun eslatma, inspektorga esa sabab taxograf chiqargan qogʻozga qoʻlda yoziladi.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2803,7 +2803,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'Ilova Smart 2 taxografidan (VDO DTCO 4.1a va yangilari) rejim va vaqtni oʻqiydi. Hech narsani saqlamaydi va taxografda hech narsani oʻzgartirmaydi.';
+      'Smart 2 taxografidan (VDO DTCO 4.1a va yangilari) rejim va vaqtni oʻqiymiz. Taxografda hech narsani oʻzgartirmaymiz.';
 
   @override
   String get tachoStepCard => 'Haydovchi kartasini taxografga qoʻying.';
@@ -3089,7 +3089,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get tachoUnverified =>
-      'Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring; nimadir notoʻgʻri boʻlsa, muammo haqida xabar bering.';
+      'Bu taxograf TachoGo bilan hali tekshirilmagan: maʼlumotlarni koʻrsatamiz, lekin ular boʻyicha jurnal yuritmaymiz. Raqamlarni taxograf ekrani bilan solishtiring. Mos kelmasa, muammo haqida xabar bering.';
 
   @override
   String get tachoSoftware => 'Dastur versiyasi';

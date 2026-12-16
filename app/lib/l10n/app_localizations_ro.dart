@@ -393,7 +393,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get workdayRule =>
-      'Repausul trebuie să se încheie cel târziu la 24 h după începutul turei. Îl puteți reduce la 9 h de cel mult trei ori între repausurile săptămânale.';
+      'Tura împreună cu repausul trebuie să încapă în 24 h. Puteți reduce repausul la 9 h de cel mult trei ori între repausurile săptămânale.';
 
   @override
   String get dailyRestOngoing => 'Repaus în curs';
@@ -449,7 +449,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get dailyRestRule =>
-      'Repaus complet — 11 h fără întrerupere. Redus — 9 h, de până la trei ori între repausurile săptămânale. Fracționat — 3 + 9 h. Repausul trebuie să se încheie cel târziu la 24 h după începutul turei.';
+      'Puteți împărți repausul complet: întâi 3 h, apoi 9 h. Îl puteți reduce la 9 h de cel mult trei ori între repausurile săptămânale. Tura împreună cu repausul trebuie să încapă în 24 h.';
 
   @override
   String get drivingCorrect => 'Corectează conducerea pe zi';
@@ -2010,11 +2010,11 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get onbWelcomeTitle => 'Știți cât mai puteți conduce';
+  String get onbWelcomeTitle => 'Cât mai puteți conduce';
 
   @override
   String get onbWelcomeText =>
-      'Calculăm conducerea, pauzele și repausul după regulile UE și AETR și avertizăm din timp despre limite.';
+      'Calculăm conducerea, pauzele și repausul după regulile UE și vă avertizăm din timp despre limite.';
 
   @override
   String get onbStart => 'Începe';
@@ -2200,7 +2200,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get guideNewbieCardText =>
-      'Introduceți cardul la începutul turei și scoateți-l la final. Ce ați făcut fără card — muncă, disponibilitate sau repaus — introduceți manual la următoarea introducere.';
+      'Introduceți cardul la începutul turei și scoateți-l la final. Munca, disponibilitatea și repausul fără card introduceți-le manual data viitoare când puneți cardul.';
 
   @override
   String get guideNewbieApp => 'Aplicația nu înlocuiește tahograful';
@@ -2232,7 +2232,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String guideVanText(String date) {
-    return 'Regulile sunt aceleași ca pentru camioane. De la $date se aplică dubelor de peste 2,5 t împreună cu remorca — în transportul internațional de mărfuri și cabotaj. Într-o astfel de dubă — tahograf inteligent de a doua generație, șoferul are card.';
+    return 'De la $date regulile pentru camioane se aplică și dubelor de peste 2,5 t împreună cu remorca, în transportul internațional de mărfuri și cabotaj. E nevoie de un tahograf inteligent de a doua generație și de cardul șoferului.';
   }
 
   @override
@@ -2721,7 +2721,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get workDaysRule =>
-      'Zi lucrătoare — zi cu conducere sau altă muncă, iar în străinătate și cu disponibilitate. Celelalte zile sunt zile de repaus. Țările le luăm din turele de pe ecranul principal. Zilele lucrătoare sunt colorate, cele gri — fără date.';
+      'Zi lucrătoare — zi cu conducere sau altă muncă, iar în străinătate și cu disponibilitate. Celelalte zile sunt zile de repaus. Zilele lucrătoare sunt colorate, cele gri — fără date.';
 
   @override
   String get violationsTitle => 'Încălcări';
@@ -2755,7 +2755,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get violationsRule =>
-      'La controlul în trafic se verifică înregistrările din 56 de zile — atât rămâne o încălcare în listă. Adăugați o explicație cât vă amintiți motivul: ambuteiaj, niciun loc în parcare, întârziere la încărcare. Este o notiță pentru dvs.: inspectorul verifică tahograful, iar oficial motivul se scrie de mână pe o imprimare.';
+      'La controlul în trafic se verifică 56 de zile — atât rămâne o încălcare în listă. Notați motivul cât încă vi-l amintiți: ambuteiaj, niciun loc în parcare, încărcare care a durat mult. Este o notiță pentru dvs., iar pentru inspector motivul se scrie de mână pe imprimare.';
 
   @override
   String violationsDaysLeft(int days) {
@@ -2814,7 +2814,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get tachoLead =>
-      'Aplicația citește activitatea și timpul din tahograful Smart 2 (VDO DTCO 4.1a și mai noi). Nu salvează nimic și nu schimbă nimic în tahograf.';
+      'Citim activitatea și timpul din tahograful Smart 2 (VDO DTCO 4.1a și mai noi). Nu schimbăm nimic în tahograf.';
 
   @override
   String get tachoStepCard =>
@@ -3103,7 +3103,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get tachoUnverified =>
-      'Acest tahograf nu a fost încă verificat cu TachoGo: vă arătăm datele, dar nu ținem jurnalul după ele. Comparați cifrele cu ecranul tahografului; dacă ceva nu e în regulă, raportați problema.';
+      'Acest tahograf nu a fost încă verificat cu TachoGo: vă arătăm datele, dar nu ținem jurnalul după ele. Comparați cifrele cu ecranul tahografului. Dacă nu se potrivesc, raportați problema.';
 
   @override
   String get tachoSoftware => 'Versiune software';

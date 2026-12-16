@@ -80,7 +80,7 @@ void main() {
     await pump(tester);
 
     // 1. Приветствие (экран 13) и язык
-    expect(find.text('Знайте, сколько ещё можно ехать'), findsOneWidget);
+    expect(find.text('Сколько ещё можно ехать'), findsOneWidget);
     expect(find.text('4:30'), findsOneWidget);
     expect(find.bySemanticsLabel('Шаг 1 из 5'), findsOneWidget);
     await tap(tester, 'Русский');
@@ -199,7 +199,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('Знайте, сколько ещё можно ехать'), findsOneWidget);
+    expect(find.text('Сколько ещё можно ехать'), findsOneWidget);
     expect(find.byTooltip('Назад'), findsNothing);
     await unmount(tester);
   });
