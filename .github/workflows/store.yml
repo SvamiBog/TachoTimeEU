@@ -75,6 +75,10 @@ jobs:
         if: ${{ inputs.upload }}
         env:
           PLAY_KEY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          # supply и без сборки ищет выпуск в треке (по умолчанию production)
+          # и без него падает «Could not find release». Берём трек беты: в нём
+          # есть выпуск. Сам выпуск и примечания к нему не меняются.
+          TRACK: ${{ vars.PLAY_BETA_TRACK || 'alpha' }}
         run: |
           if [ -z "$PLAY_KEY" ]; then
             echo "::error::Нет секрета PLAY_SERVICE_ACCOUNT_JSON (docs/beta/play-console.md, шаг 5)"
@@ -83,6 +87,7 @@ jobs:
           sudo gem install fastlane --no-document
           fastlane supply --package_name eu.tachogo.app \
             --json_key_data "$PLAY_KEY" \
+            --track "$TRACK" \
             --metadata_path "$RUNNER_TEMP/store/metadata/android" \
             --skip_upload_apk true --skip_upload_aab true \
             --skip_upload_changelogs true \
