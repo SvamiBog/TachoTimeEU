@@ -173,11 +173,11 @@ void main() {
     const res = 'android/app/src/main/res';
     String read(String path) => File('$res/$path').readAsStringSync();
 
-    test('иконка — адаптивная: знак на цвете бренда и монохромный слой '
+    test('иконка — адаптивная: знак на янтарном фоне и монохромный слой '
         'для тематических значков Android 13+', () {
       final icon = read('mipmap-anydpi-v26/ic_launcher.xml');
       for (final layer in [
-        '<background android:drawable="@color/brand_navy" />',
+        '<background android:drawable="@color/brand_amber" />',
         '<foreground android:drawable="@drawable/ic_launcher_foreground" />',
         '<monochrome android:drawable="@drawable/ic_launcher_monochrome" />',
       ]) {
@@ -186,6 +186,7 @@ void main() {
       for (final drawable in [
         'ic_launcher_foreground',
         'ic_launcher_monochrome',
+        'ic_splash',
       ]) {
         expect(File('$res/drawable/$drawable.xml').existsSync(), isTrue);
       }
@@ -233,11 +234,11 @@ void main() {
       expect(colors, {'#FFFFFF'});
     });
 
-    test('сплэш — знак на цвете иконки до Android 12 и с 12, в светлой и '
+    test('сплэш — светлый знак на Navy до Android 12 и с 12, в светлой и '
         'тёмной теме', () {
       final launch = read('drawable/launch_background.xml');
       expect(launch, contains('@color/brand_navy'));
-      expect(launch, contains('@drawable/ic_launcher_foreground'));
+      expect(launch, contains('@drawable/ic_splash'));
       // При minSdk 24 drawable-v21 перекрыл бы общий файл на всех версиях
       expect(
         File('$res/drawable-v21/launch_background.xml').existsSync(),
@@ -246,7 +247,7 @@ void main() {
       final v31 = read('values-v31/styles.xml');
       for (final (name, value) in [
         ('windowSplashScreenBackground', '@color/brand_navy'),
-        ('windowSplashScreenAnimatedIcon', '@drawable/ic_launcher_foreground'),
+        ('windowSplashScreenAnimatedIcon', '@drawable/ic_splash'),
       ]) {
         expect(v31, contains('<item name="android:$name">$value</item>'));
       }
