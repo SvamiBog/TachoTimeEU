@@ -2,8 +2,8 @@
 <!-- Значок уведомлений в строке состояния: белый знак (Android рисует его
      по альфа-каналу, цветная иконка стала бы белым пятном). Уведомления о
      лимитах и сервиса автоопределения; имя — в AndroidManifest.xml.
-     Холст 24 dp, знак 69 × 69 из координат 100 × 100 — в середине 22 dp
-     (×22/69). -->
+     Холст 24 dp, знак 72,5 × 72,5 из координат 100 × 100 — в середине 22 dp
+     (×22/72,5). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -12,24 +12,36 @@
     <group
         android:pivotX="50"
         android:pivotY="50"
-        android:scaleX="0.3188"
-        android:scaleY="0.3188"
+        android:scaleX="0.3034"
+        android:scaleY="0.3034"
         android:translateX="-38"
         android:translateY="-38">
         <path
-            android:pathData="M63.61 24.39A29 29 0 1 0 78.72 45.96"
-            android:strokeWidth="11"
+            android:pathData="M50 18A32 32 0 1 1 18 50"
+            android:strokeWidth="8.5"
             android:strokeColor="#FFFFFF"
             android:strokeLineCap="round" />
         <path
-            android:pathData="M54.98 51.19L81.95 27.63L50.59 44.91Z"
-            android:fillColor="#FFFFFF"
-            android:strokeWidth="1.5"
-            android:strokeColor="#FFFFFF"
-            android:strokeLineJoin="round" />
-        <path
             android:fillType="evenOdd"
-            android:pathData="M42.5 50a7.5 7.5 0 1 0 15 0a7.5 7.5 0 1 0-15 0ZM47.6 50a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0-4.8 0Z"
+            android:pathData="M36.25 28.1H63.75A3.3 3.3 0 0 1 67.05 31.4V60.55A1.65 1.65 0 0 1 65.4 62.2H34.6A1.65 1.65 0 0 1 32.95 60.55V31.4A3.3 3.3 0 0 1 36.25 28.1ZM37.46 32.28H62.54A1.76 1.76 0 0 1 64.3 34.04V42.4A1.76 1.76 0 0 1 62.54 44.16H37.46A1.76 1.76 0 0 1 35.7 42.4V34.04A1.76 1.76 0 0 1 37.46 32.28Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M36.25 61.1H43.4V65.5A2.2 2.2 0 0 1 41.2 67.7H38.45A2.2 2.2 0 0 1 36.25 65.5V61.1Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M56.6 61.1H63.75V65.5A2.2 2.2 0 0 1 61.55 67.7H58.8A2.2 2.2 0 0 1 56.6 65.5V61.1Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M30.86 34.48H30.86A1.54 1.54 0 0 1 32.4 36.02V43.5A1.54 1.54 0 0 1 30.86 45.04H30.86A1.54 1.54 0 0 1 29.32 43.5V36.02A1.54 1.54 0 0 1 30.86 34.48Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M69.14 34.48H69.14A1.54 1.54 0 0 1 70.68 36.02V43.5A1.54 1.54 0 0 1 69.14 45.04H69.14A1.54 1.54 0 0 1 67.6 43.5V36.02A1.54 1.54 0 0 1 69.14 34.48Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M32.18 34.92H33.17A0.88 0.88 0 0 1 34.05 35.8V35.8A0.88 0.88 0 0 1 33.17 36.68H32.18A0.88 0.88 0 0 1 31.3 35.8V35.8A0.88 0.88 0 0 1 32.18 34.92Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M66.83 34.92H67.82A0.88 0.88 0 0 1 68.7 35.8V35.8A0.88 0.88 0 0 1 67.82 36.68H66.83A0.88 0.88 0 0 1 65.95 35.8V35.8A0.88 0.88 0 0 1 66.83 34.92Z"
             android:fillColor="#FFFFFF" />
     </group>
 </vector>
